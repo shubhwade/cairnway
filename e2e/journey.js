@@ -40,7 +40,7 @@ async function main() {
   const shoot = async (name, options = {}) => {
     if (!SHOOT) return;
     await page.waitForFunction(() => !document.querySelector("#toasts p"));
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => (document.documentElement.scrollTo({ top: 0, behavior: "instant" }), document.fonts.ready));
     await page.screenshot({ path: path.join(IMAGES, `${name}.png`), ...options });
   };
   const says = (text) => page.locator("#toasts p", { hasText: text }).first().waitFor();
@@ -219,7 +219,10 @@ async function main() {
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
       if (width > 390) throw new Error(`${url} is ${width}px wide on a 390px phone`);
       if (url === "/dashboard") await shoot("phone-dashboard");
-      if (url === "/finance") await shoot("phone-loan");
+      if (url === "/finance") {
+        await page.locator("#chart svg").waitFor();
+        await shoot("phone-loan");
+      }
     }
   });
   await step("the account can be erased", async () => {

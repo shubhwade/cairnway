@@ -109,3 +109,16 @@ export function strip(values, own, format, less) {
   const rank = mine ? known.filter((v) => (less ? v.value < mine.value : v.value > mine.value)).length + 1 : null;
   return html`<div class="strip"><i>${known.map((v) => html`<a class="${v.code === own ? "own" : ""}" href="${v.href}" style="left:${at(v.value)}%" title="${v.name}: ${format(v.value)}"><span class="hide">${v.name}: ${format(v.value)}</span></a>`)}</i><p><span>${format(low)}</span><span>${rank ? `${rank === 1 ? "" : `Number ${rank}, `}${less ? "lowest" : "highest"}${rank === 1 ? "" : " first"} of ${known.length}` : "No fixed figure"}</span><span>${format(high)}</span></p></div>`;
 }
+
+/** Chances on one scale from 0 to 100%, ruled where Dream, Reach, Moderate and Safety meet. Rows are { name, href, note, chance, was, end }. */
+export function chanceAxis(rows) {
+  const at = (v) => (v * 100).toFixed(1);
+  return html`<div class="axis ${rows.some((r) => r.end) ? "ends" : ""}"><div class="axis-head" aria-hidden="true"><div>${[["Dream", 0], ["Reach", 20], ["Moderate", 40], ["Safety", 70]].map(([name, n]) => html`<span style="--n:${n}">${name}</span>`)}</div></div>
+    <ul>${rows.map((r) => html`<li style="--n:${at(r.chance)};--was:${at(r.was ?? r.chance)}"><div><h3>${r.href ? html`<a href="${r.href}">${r.name}</a>` : r.name}</h3><p>${r.note}</p></div><i>${r.was === undefined ? "" : html`<em></em><s></s>`}<u></u></i><b>${Math.round(r.chance * 100)}%${r.under ? html`<small>${r.under}</small>` : ""}</b>${r.end || ""}</li>`)}</ul></div>`;
+}
+
+/** What each course costs against the money there is. Rows are { name, note, cost }. */
+export function costBars(rows, funds, format) {
+  const top = Math.max(funds, ...rows.map((r) => r.cost)) * 1.02, share = (v) => ((v / top) * 100).toFixed(1);
+  return html`<ul class="costs" style="--have:${share(funds)}">${rows.map((r) => html`<li><h3>${r.name}</h3><span>${format(r.cost)}<small>${!funds ? "" : r.cost > funds ? `${format(r.cost - funds)} short` : "covered"}</small></span><i style="--n:${share(r.cost)}"><u></u><s></s>${funds ? html`<em></em>` : ""}</i></li>`)}</ul>${funds ? html`<p class="key-line"><span style="--c:var(--ink)">Covered</span><span style="--c:var(--line2)">Short</span><span style="--c:var(--accent)">Your savings and largest loan, ${format(funds)}</span></p>` : ""}`;
+}

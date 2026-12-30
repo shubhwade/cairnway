@@ -1,11 +1,11 @@
 import { $, addToShortlist, ago, api, dialog, draw, empty, failed, html, on, percent, post, run, still, toast } from "./core.js";
 import { estimateView } from "./estimate.js";
 import { lab } from "./lab.js";
+import { chanceAxis } from "./plots.js";
 
 const picked = new Map();
 const found = new Map();
 let results = {};
-const ADVICE = { Safety: "Likely, if the course suits you.", Moderate: "A fair chance. Build most of your list here.", Reach: "Possible, but plan for a no.", Dream: "Apply to one or two at most." };
 
 function drawPicked() {
   $("#tally").textContent = `${picked.size} of 10`;
@@ -38,12 +38,18 @@ on("click", "[data-drop]", (el) => {
 async function loadHistory() {
   const { predictions } = await api("/api/predictions");
   draw($("#history"), predictions.length
-    ? html`${predictions.slice(0, 20).map((p) => html`<li><div><h3><a href="/course-detail?id=${p.course_id}">${p.course_name}</a></h3><p>${p.university_name}, ${ago(p.created_at)}</p></div><div class="side-note">${percent(p.admit_probability)}<span class="tag ${p.admit_category}">${p.admit_category}</span></div></li>`)}`
+    ? chanceAxis([...new Map([...predictions].reverse().map((p) => [p.course_id, p])).values()].reverse().slice(0, 10).map((p) => ({ name: p.university_name, href: `/course-detail?id=${p.course_id}`, note: `${p.course_name}, ${ago(p.created_at)}`, chance: p.admit_probability, under: p.admit_category })))
     : empty("None yet", "Your estimates are kept here."));
+  return predictions;
 }
 $("#run").addEventListener("click", (e) => run(e.target, async () => {
   ({ results } = await post("/api/predictions/shortlist", { courseIds: [...picked.keys()] }));
-  draw($("#results"), html`<h2 style="margin-bottom:8px">Your list, from safe to dream</h2>${Object.entries(results).filter(([, list]) => list.length).map(([name, list]) => html`<h3 style="margin:28px 0 10px"><span class="tag ${name}">${name}</span> <span class="quiet">${ADVICE[name]}</span></h3><ul class="list">${list.map((p) => html`<li><div><h3>${p.course_name}</h3><p>${p.university_name}</p></div><div class="side-note">About ${percent(p.probability)}<span class="acts"><button class="btn line small" type="button" data-why="${p.id}">See why</button><button class="btn line small" type="button" data-keep="${p.id}">Add to shortlist</button></span></div></li>`)}</ul>`)}`);
+  const rows = Object.values(results).flat().sort((a, b) => b.probability - a.probability);
+  draw($("#results"), html`<div class="title"><h2>Your list, from safe to dream</h2><span class="quiet">Build most of a list from Moderate, with one or two Dreams.</span></div>${chanceAxis(rows.map((p) => ({
+    name: p.university_name, note: p.course_name, chance: p.probability, under: p.category,
+    end: html`<span class="acts"><button class="btn line small" type="button" data-why="${p.id}">See why</button><button class="btn line small" type="button" data-keep="${p.id}">Shortlist</button></span>`,
+  })))}`);
+  $("#results").hidden = false;
   const basis = await api(`/api/predictions/basis?courses=${[...picked.keys()].join(",")}`);
   lab($("#lab"), basis);
   $("#lab").hidden = false;
@@ -59,4 +65,11 @@ on("click", "[data-keep]", (el) => {
 
 drawPicked();
 search("").catch((err) => failed($("#found"), err));
-loadHistory().catch((err) => failed($("#history"), err));
+// Someone with earlier estimates can start with the comparison straight away.
+async function start() {
+  const ids = [...new Set((await loadHistory()).map((p) => p.course_id))].slice(0, 6);
+  if (!ids.length || Object.keys(results).length) return;
+  lab($("#lab"), await api(`/api/predictions/basis?courses=${ids.join(",")}`));
+  $("#lab").hidden = false;
+}
+start().catch((err) => failed($("#history"), err));

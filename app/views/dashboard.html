@@ -1,9 +1,12 @@
-      <div class="head"><div><h1 id="hello">Your plan</h1><p>Six stones make a plan that holds. Place them in any order.</p></div></div>
-      <div class="plan"><svg id="cairn" viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Your plan so far"></svg><div class="next" id="next" aria-busy="true"></div></div>
-      <section id="facts" hidden></section>
+      <div class="head"><div><h1 id="hello">Your plan</h1><p id="lead">Six decisions, in any order.</p></div><div class="done-count" id="count"></div></div>
+      <section id="facts" aria-busy="true"><div class="ghost"></div></section>
       <div class="split">
-        <section><div class="title"><h2>Recent estimates</h2><a href="/predict">Estimate a course</a></div><div id="estimates" class="list" aria-busy="true"><div class="ghost"></div></div></section>
-        <section class="panel"><div class="title"><h2>Profile score</h2><strong class="big-number" id="overall"></strong></div><div id="scores"></div></section>
+        <section><div class="title"><h2>Your chances</h2><a href="/predict">Estimate more courses</a></div><div id="estimates" aria-busy="true"><div class="ghost"></div></div></section>
+        <section><div id="next" class="next" aria-busy="true"><div class="ghost"></div></div><ul class="steps-list" id="steps"></ul></section>
+      </div>
+      <div class="split">
+        <section><div class="title"><h2>What two years would cost</h2><a href="/finance">Plan the loan</a></div><div id="costs"></div></section>
+        <section><div class="title"><h2>Profile score</h2><a href="/profile">Edit profile</a></div><div id="scores"></div></section>
       </div>
       <div class="split">
         <section><div class="title"><h2>Scholarships for you</h2><a href="/scholarships?view=matched">See all matches</a></div><div id="awards" class="list" aria-busy="true"><div class="ghost"></div></div></section>

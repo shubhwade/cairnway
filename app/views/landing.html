@@ -9,7 +9,7 @@
     <meta property="og:description" content="Plan your degree abroad: where to go, whether you could get in and how you would pay." />
     <meta property="og:image" content="https://cairnway.vercel.app/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#b8d6ea" />
+    <meta name="theme-color" content="#0a0c0e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/touch.png" />
     <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -26,9 +26,10 @@
       </nav>
     </header>
 
+    <canvas id="cairn" aria-hidden="true"></canvas>
     <main id="main">
       <div class="story" id="story">
-        <div class="stage"><div id="globe"></div></div>
+        
         <section class="step hero">
           <div class="wrap">
             <h1>Plan your degree abroad.</h1>
@@ -47,18 +48,23 @@
         <section class="step"><div class="wrap"><h2>Borrow what you can repay.</h2><p>Find scholarships first. Then see what a loan costs each month and what graduates of your course earn.</p></div></section>
       </div>
 
-      <section class="wrap numbers" aria-label="What is inside">
-        <p class="huge"><strong data-count="courses">13,720</strong> <span>master's programmes in the US</span></p>
-        <p><strong data-count="universities">4,596</strong> <span>universities</span></p>
-        <p><strong data-count="countries">13</strong> <span>countries</span></p>
-        <p><strong data-count="scholarships">48</strong> <span>scholarships</span></p>
-        <p class="source">US programmes come from the Department of Education. Country rules link to their official page, or say they are an estimate. <a href="/sources">See every source</a></p>
+      <section class="numbers" aria-label="What is inside">
+        <div class="wrap">
+          <h2>One place to compare it all.</h2>
+          <dl>
+            <div><dt>Master's programmes in the US</dt><dd data-count="courses">13,720</dd></div>
+            <div><dt>Universities</dt><dd data-count="universities">4,596</dd></div>
+            <div><dt>Scholarships</dt><dd data-count="scholarships">48</dd></div>
+            <div><dt>Countries</dt><dd data-count="countries">13</dd></div>
+          </dl>
+          <p>US programmes come from the Department of Education. Country rules link to their official page, or say they are an estimate. <a href="/sources">See every source</a></p>
+        </div>
       </section>
 
       <section class="last">
         <div class="wrap">
           <h2>A cairn is a stack of stones that shows hikers the way.</h2>
-          <a class="btn sun" href="/register">Start yours</a>
+          <a class="btn ink" href="/register">Start yours</a>
         </div>
       </section>
     </main>

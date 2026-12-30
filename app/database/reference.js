@@ -230,7 +230,7 @@ function loadSimple(db) {
   lenders.forEach((l) => insertLender.run(l));
 
   const { scholarships } = readJson("scholarships.json");
-  const rows = scholarships.map((s) => ({ id: hashId(`scholarship|${s.slug}`), target_nationalities: "IN", is_active: 1, ...s }));
+  const rows = scholarships.map((s) => ({ id: hashId(`scholarship|${s.slug}`), open_to: "", is_active: 1, ...s }));
   const insertScholarship = upsert(db, "scholarships", Object.keys(rows[0]));
   rows.forEach((s) => insertScholarship.run(s));
 }

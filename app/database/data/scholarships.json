@@ -99,7 +99,8 @@
    "provider_country": "USA",
    "target_countries": "usa",
    "target_degrees": "MS,PhD",
-   "application_url": "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/international/"
+   "application_url": "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/international/",
+   "open_to": "Only for women"
   },
   {
    "name": "Clarendon Scholarship (University of Oxford)",
@@ -229,17 +230,19 @@
    "provider_country": "USA",
    "target_countries": "usa,canada",
    "target_degrees": "MS,PhD",
-   "application_url": "https://www.peointernational.org/about-peo-international-peace-scholarship-ips"
+   "application_url": "https://www.peointernational.org/about-peo-international-peace-scholarship-ips",
+   "open_to": "Only for women"
   },
   {
-   "name": "National Overseas Scholarship (India) — SC/ST candidates",
+   "name": "National Overseas Scholarship",
    "slug": "national-overseas-scholarship-india-sc-st-candidates",
    "provider": "Ministry of Social Justice and Empowerment, Government of India",
    "provider_type": "government",
    "provider_country": "India",
    "target_countries": "usa,uk,canada,germany,france,netherlands,sweden,ireland,australia,newzealand,japan,singapore",
    "target_degrees": "MS,PhD",
-   "application_url": "https://overseas.tribal.gov.in/Scholarship/nos"
+   "application_url": "https://overseas.tribal.gov.in/Scholarship/nos",
+   "open_to": "Only for SC, ST and other listed groups"
   },
   {
    "name": "Schwarzman Scholars (Tsinghua)",

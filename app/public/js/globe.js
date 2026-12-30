@@ -12,16 +12,18 @@ const land = LAND.map((flat) => Array.from({ length: flat.length / 2 }, (_, i) =
 
 /**
  * A globe that can be turned by hand, with a flight from India to each chosen
- * country. It draws only while it is on screen. Returns { choose(codes) }.
+ * country. It draws only while it is on screen. Returns { choose(codes), face(lon, lat) }.
  */
-export function globe(canvas, { names = [], codes = [] } = {}) {
+export function globe(canvas, { names = [], codes = [], colours = {} } = {}) {
   const c = canvas.getContext("2d");
+  const { sea = "#33448a", land: ground = "#b8d6ea", route = "#d3202f" } = colours;
   let chosen = [];
   let lon = HOME[0], lat = 18;
   let goal = null;
   let began = performance.now();
   let hold = null;
   let size = 0;
+  let unit = 0; // lines and names stop growing on a very large globe
   let frame = 0;
   let visible = true;
   let labels = [];
@@ -35,11 +37,11 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     const r = size * 0.43, mid = size / 2;
     const at = ([x, y], lift = 1) => [mid + x * r * lift, mid - y * r * lift];
     c.clearRect(0, 0, size, size);
-    c.fillStyle = "#39475a";
+    c.fillStyle = sea;
     c.beginPath();
     c.arc(mid, mid, r, 0, 7);
     c.fill();
-    c.fillStyle = "#ffd23f";
+    c.fillStyle = ground;
     for (const ring of land) {
       const shape = nearSide(ring.map(turn));
       if (!shape.length) continue;
@@ -53,7 +55,7 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     c.arc(mid, mid, r, 0, 7);
     c.arc(mid - r * 0.42, mid - r * 0.3, r * 1.12, 0, 7, true);
     c.clip("evenodd");
-    c.fillStyle = "#1b243030";
+    c.fillStyle = "#17245c30";
     c.beginPath();
     c.arc(mid, mid, r, 0, 7);
     c.fill();
@@ -63,15 +65,15 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     const grown = still ? 1 : Math.min(1, (now - began) / 1400);
     chosen.forEach((code, i) => {
       const end = vector(PLACES[code]);
-      const high = 0.1 + 0.06 * i;
+      const high = 0.05 + 0.035 * (i % 4);
       const point = (t) => {
         const p = turn(along(home, end, t));
         return [at(p, 1 + Math.sin(t * Math.PI) * high), p[2]];
       };
-      c.strokeStyle = "#e8482b";
-      c.lineWidth = Math.max(2, size / 150);
+      c.strokeStyle = route;
+      c.lineWidth = Math.max(2, unit / 150);
       c.lineCap = "round";
-      c.setLineDash([1, size / 52]);
+      c.setLineDash([1, unit / 52]);
       c.beginPath();
       let pen = false;
       for (let s = 0; s <= 60; s += 1) {
@@ -98,38 +100,39 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     pin(at(turn(home)), turn(home)[2], "India", true);
     chosen.forEach((code) => {
       const p = turn(vector(PLACES[code]));
-      pin(at(p), p[2], countryName(names, code));
+      pin(at(p), p[2], names.find((n) => n.code === code)?.name ?? countryName(names, code));
     });
   }
   /** The point travelling along a route. */
   function plane(x, y) {
     c.fillStyle = "#fff";
     c.beginPath();
-    c.arc(x, y, size / 110, 0, 7);
+    c.arc(x, y, unit / 110, 0, 7);
     c.fill();
   }
   /** A marker and a name. */
   function pin([x, y], z, name, home = false) {
     if (z < 0.05) return;
-    const s = size / 60;
-    c.fillStyle = home ? "#fff" : "#e8482b";
-    c.strokeStyle = "#1b2430";
+    const s = unit / 60;
+    c.fillStyle = home ? "#fff" : route;
+    c.strokeStyle = "#17245c";
     c.lineWidth = 2.5;
     c.beginPath();
     c.arc(x, y, s * 0.8, 0, 7);
     c.stroke();
     c.fill();
-    c.font = `600 ${Math.max(13, size / 32)}px Geist, sans-serif`;
+    c.font = `600 ${Math.max(13, unit / 32)}px Geist, sans-serif`;
     const left = x > size * 0.72;
     c.textAlign = left ? "right" : "left";
     c.lineWidth = 4;
-    c.strokeStyle = "#1b2430";
+    c.strokeStyle = "#17245c";
     c.lineJoin = "round";
     c.fillStyle = "#fff";
+    if (!name) return;
     // Names of close neighbours stack instead of overlapping.
     let line = y - s * 0.4;
-    const tall = Math.max(16, size / 24);
-    while (labels.some(([lx, ly]) => Math.abs(lx - x) < size * 0.3 && Math.abs(ly - line) < tall)) line += tall;
+    const tall = Math.max(16, unit / 24);
+    while (labels.some(([lx, ly]) => Math.abs(lx - x) < unit * 0.3 && Math.abs(ly - line) < tall)) line += tall;
     labels.push([x, line]);
     c.strokeText(name, x + (left ? -2 : 2) * s, line);
     c.fillText(name, x + (left ? -2 : 2) * s, line);
@@ -153,6 +156,7 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
   function resize() {
     const scale = Math.min(2, devicePixelRatio || 1);
     size = canvas.clientWidth;
+    unit = Math.min(size, 620);
     canvas.width = canvas.height = size * scale;
     c.setTransform(scale, 0, 0, scale, 0, 0);
     again();
@@ -196,8 +200,12 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     }
     again();
   }
+  const face = (toLon, toLat) => {
+    goal = [toLon, toLat];
+    again();
+  };
   choose(codes);
-  return { choose };
+  return { choose, face };
 }
 
 export const globeIn = (el, options) => {

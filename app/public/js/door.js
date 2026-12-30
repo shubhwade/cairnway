@@ -10,14 +10,14 @@ const say = (text) => {
 };
 
 // Each page of the way in adds a stone.
-const STONES = [[330, 96, "#39475a"], [250, 82, "#aeb7c4"], [180, 68, "#e8482b"]];
+const STONES = [[330, 96, "#33448a"], [250, 78, "#d3202f"], [270, 92, "#17245c"]];
 let y = 742;
 const shown = STONES.slice(0, { login: 3, "reset-password": 2, register: 1 }[page]).map(([w, h, f], i) => {
-  const s = `<g class="stone">${stone(360 + [0, 9, -7][i], y, w, h, f)}</g>`;
-  y -= h - 3;
+  const s = `<g class="stone">${stone(360 + [0, 9, -7][i], y, w, h, f, i % 2)}</g>`;
+  y -= h + 5;
   return s;
 });
-draw($("#art"), html`${drawing(`<circle cx="360" cy="330" r="190" fill="#fff3c4"/><path fill="#f6b93b" d="M0 900V560c90-50 150-110 240-90s110 80 210 60 150-90 270-60v430z"/><path fill="#c9803a" d="M0 900V680c110-20 180-80 300-60s150 60 240 50 120-30 180-40v270z"/><path fill="#1b2430" d="M0 900V760c160-24 240-32 380-32s230 14 340 30v142z"/>${shown.join("")}`)}`);
+draw($("#art"), html`${drawing(`<circle cx="360" cy="330" r="190" fill="#e9f3f9"/><path fill="#8dbad8" d="M0 900V560c90-50 150-110 240-90s110 80 210 60 150-90 270-60v430z"/><path fill="#5b8fbd" d="M0 900V680c110-20 180-80 300-60s150 60 240 50 120-30 180-40v270z"/><path fill="#17245c" d="M0 900V760c160-24 240-32 380-32s230 14 340 30v142z"/>${shown.join("")}`)}`);
 if (!still) {
   $$("#art .stone").forEach((el, i) =>
     el.animate(

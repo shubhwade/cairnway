@@ -6,7 +6,8 @@ Versions follow [semantic versioning](https://semver.org).
 
 ### New
 
-- A new homepage built from the catalogue: seven fields drawn by what their graduates earn, every programme's pay against its cost, a live admit estimate and a loan shown payment by payment.
+- A new homepage that says what Cairnway is, with one globe that turns from India to each country as you scroll.
+- New colours, taken from the Indian inland letter: pale blue, navy ink and postbox red. The new logo is three stones that make an arrow.
 - **Courses:** pay ranges for 144 fields, each programme plotted against the same field at other universities, and how long the loan would last in three futures.
 - **Admit estimate:** sliders for your scores, the odds of each number of offers, and which change would help most.
 - **Loans:** what moves the payment, a grid of rates and lengths, the saving from paying extra, and two loans side by side.

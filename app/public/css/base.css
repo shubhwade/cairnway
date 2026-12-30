@@ -1,6 +1,6 @@
 /* Shared by every page: type, colour, buttons and motion preferences. */
 @font-face{font-family:Geist;src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--sun:#ffd23f;--pale:#ffe795;--ink:#1b2430;--soft:#4b5563;--red:#e8482b;--paper:#fff;--line:#1b243024;--text:Geist,system-ui,sans-serif}
+:root{color-scheme:light;--sun:#b8d6ea;--pale:#d5e7f2;--ink:#17245c;--soft:#4b5563;--red:#d3202f;--paper:#fff;--line:#17245c24;--text:Geist,system-ui,sans-serif}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -15,7 +15,7 @@ h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:transform .2s,background .2s}
 /* The extra strip keeps the pointer on a button that has just lifted. */
 .btn:hover{transform:translateY(-3px)}.btn:hover::after{content:"";position:absolute;inset:0 0 -4px}.btn:active{transform:translateY(1px)}
-.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#2e3b4d}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#33448a}
 .btn.paper{background:#fff}
 .btn.small{min-height:44px;padding:0 18px;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -27,12 +27,12 @@ h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
 .dots{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
 .dots text{font:500 13px var(--text);fill:var(--soft)}
 .dots .axis{font-weight:600;fill:var(--ink)}
-.dots .grid path{fill:none;stroke:#1b243014}.dots .grid .base{stroke:#1b243066}.dots .grid .mid{stroke:#1b243055;stroke-dasharray:3 5}
-.dots .cloud circle{fill:#1b2430;fill-opacity:.42;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
-.dots .front circle{fill:#1b2430;stroke:#fff;stroke-width:2.5}.dots .front .hot circle{fill:var(--red)}
+.dots .grid path{fill:none;stroke:#17245c14}.dots .grid .base{stroke:#17245c66}.dots .grid .mid{stroke:#17245c55;stroke-dasharray:3 5}
+.dots .cloud circle{fill:#17245c;fill-opacity:.42;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.dots .front circle{fill:#17245c;stroke:#fff;stroke-width:2.5}.dots .front .hot circle{fill:var(--red)}
 .dots .front text{font-weight:600;font-size:14.5px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .reading{min-height:3.2em;margin-top:12px;font-size:16px;color:var(--soft)}.reading b{color:var(--ink)}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices button{min-height:44px;padding:8px 16px;border:0;border-radius:11px;background:#1b24300d;color:inherit;font:600 16px/1.25 var(--text);text-align:left;cursor:pointer;transition:background .15s}
-.choices button:hover{background:#1b24301f}.choices button[aria-pressed=true]{background:var(--ink);color:#fff}
-.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#f3c222}
+.choices button{min-height:44px;padding:8px 16px;border:0;border-radius:11px;background:#17245c0d;color:inherit;font:600 16px/1.25 var(--text);text-align:left;cursor:pointer;transition:background .15s}
+.choices button:hover{background:#17245c1f}.choices button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#8dbad8}

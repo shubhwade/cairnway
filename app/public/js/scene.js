@@ -6,14 +6,14 @@
 import { $, draw, drawing, html, still } from "./core.js";
 
 const SKIES = {
-  dawn: { top: "#ffc9a3", low: "#ffe9b0", sun: "#fff6da", far: "#f0a878", mid: "#cf7f5c", ink: "#1b2430", soft: "#3f3a3a" },
-  day: { top: "#ffd23f", low: "#ffe795", sun: "#fff3c4", far: "#f6b93b", mid: "#d08d45", ink: "#1b2430", soft: "#3d4450" },
-  dusk: { top: "#f79a6b", low: "#ffd98a", sun: "#fff0c2", far: "#e07a4d", mid: "#a4544a", ink: "#1b2430", soft: "#37303a" },
-  night: { top: "#1b2740", low: "#3c4f70", sun: "#f7f3e6", far: "#31425f", mid: "#23314a", ink: "#ffffff", soft: "#d5dbe8" },
+  dawn: { top: "#d9e4ee", low: "#f3e6e6", sun: "#ffffff", far: "#a9c6dc", mid: "#7ea6c8", ink: "#17245c", soft: "#3d4666" },
+  day: { top: "#b8d6ea", low: "#d5e7f2", sun: "#e9f3f9", far: "#8dbad8", mid: "#5b8fbd", ink: "#17245c", soft: "#3d4450" },
+  dusk: { top: "#8fb3d6", low: "#cfdcec", sun: "#f8d9d6", far: "#6d97c4", mid: "#44679f", ink: "#17245c", soft: "#26325f" },
+  night: { top: "#17245c", low: "#33448a", sun: "#e9f3f9", far: "#2a3a7c", mid: "#1f2d6b", ink: "#ffffff", soft: "#d5ddf0" },
 };
 export const skyAt = (hour) => (hour < 5 || hour >= 20 ? "night" : hour < 8 ? "dawn" : hour < 17 ? "day" : "dusk");
 
-const INK = "#1b2430", RED = "#e8482b";
+const INK = "#17245c", RED = "#d3202f";
 
 const hill = (w, h, base, high, wave, shift) => {
   const y = (x) => h - base - high * (Math.sin(x / wave + shift) * 0.6 + Math.sin(x / (wave * 0.47) + shift * 2.3) * 0.4);

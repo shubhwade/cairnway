@@ -62,11 +62,14 @@ async function main() {
     console.log(`ok  ${name}`);
   };
 
-  await step("the homepage works out a loan", async () => {
+  await step("the homepage says what Cairnway is and counts the catalogue", async () => {
     await page.goto("/");
-    await page.getByText("₹68,142").waitFor();
-    await page.getByText("Counted from the live catalogue just now.").waitFor();
+    await page.getByRole("heading", { level: 1, name: "Plan your degree abroad" }).waitFor();
+    await page.locator("#globe canvas").waitFor();
+    await page.waitForLoadState("networkidle");
     await shoot("home");
+    await page.locator("[data-count=courses]").scrollIntoViewIfNeeded();
+    await page.locator("[data-count=courses]", { hasText: "13,720" }).waitFor();
   });
   await step("a new student signs up and fills in a profile", async () => {
     await page.goto("/dashboard");

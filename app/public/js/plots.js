@@ -1,5 +1,5 @@
 /** Plots shared by the analysis panels and the homepage. All answer to a pointer, a finger or the arrow keys. */
-import { $, $$, draw, drawing, html } from "./core.js";
+import { $, $$, draw, html } from "./core.js";
 
 const nice = (top) => {
   const step = 10 ** Math.floor(Math.log10(top));
@@ -109,5 +109,3 @@ export function strip(values, own, format, less) {
   const rank = mine ? known.filter((v) => (less ? v.value < mine.value : v.value > mine.value)).length + 1 : null;
   return html`<div class="strip"><i>${known.map((v) => html`<a class="${v.code === own ? "own" : ""}" href="${v.href}" style="left:${at(v.value)}%" title="${v.name}: ${format(v.value)}"><span class="hide">${v.name}: ${format(v.value)}</span></a>`)}</i><p><span>${format(low)}</span><span>${rank ? `${rank === 1 ? "" : `Number ${rank}, `}${less ? "lowest" : "highest"}${rank === 1 ? "" : " first"} of ${known.length}` : "No fixed figure"}</span><span>${format(high)}</span></p></div>`;
 }
-
-export const squares = (total, share) => drawing(Array.from({ length: total }, (_, i) => `<i style="--of:${(share(i) * 100).toFixed(1)}%"></i>`).join(""));

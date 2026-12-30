@@ -4,7 +4,7 @@ import { stone } from "./stones.js";
 import { skyAt } from "./scene.js";
 import { planFacts } from "./lab.js";
 
-const SHAPES = [[330, 80, "#39475a", "#fff"], [278, 70, "#8a94a3", "#1b2430"], [240, 64, "#f7f3e6", "#1b2430"], [198, 58, "#5b6b80", "#fff"], [158, 52, "#c3cad4", "#1b2430"], [126, 46, "#e8482b", "#fff"]];
+const SHAPES = [[330, 80, "#33448a", "#fff"], [286, 70, "#fff", "#17245c"], [246, 64, "#17245c", "#fff"], [214, 58, "#8dbad8", "#17245c"], [172, 52, "#d3202f", "#fff"], [150, 48, "#17245c", "#fff"]];
 
 /** Placed stones are solid. The ones still to place are outlines you can press. */
 function cairn(steps) {
@@ -13,17 +13,17 @@ function cairn(steps) {
     const step = steps[i];
     const x = 300 + [0, 9, -8, 7, -5, 3][i];
     const body = step.done
-      ? stone(x, y, w, h, fill)
-      : stone(x, y, w, h, "#ffffff99").replace("/>", ' stroke="#1b2430" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>');
-    const label = html`<a class="spot" href="${step.href}" aria-label="${step.name}: ${step.done ? "placed" : "not placed yet"}"><g class="stone ${step.done ? "set" : ""}">${drawing(body)}<text x="${x}" y="${y - h * 0.36}" fill="${step.done ? ink : "#1b2430"}">${step.name}</text></g></a>`;
-    y -= h - 3;
+      ? stone(x, y, w, h, fill, i % 2)
+      : stone(x, y, w, h, "#ffffff99", i % 2).replace("/>", ' stroke="#17245c" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>');
+    const label = html`<a class="spot" href="${step.href}" aria-label="${step.name}: ${step.done ? "placed" : "not placed yet"}"><g class="stone ${step.done ? "set" : ""}">${drawing(body)}<text x="${x}" y="${y - h * 0.38}" fill="${step.done ? ink : "#17245c"}">${step.name}</text></g></a>`;
+    y -= h + 4;
     return label;
   });
   const time = skyAt(new Date().getHours());
-  const ridge = { dawn: ["#f0a878", "#cf7f5c"], day: ["#f6b93b", "#c9803a"], dusk: ["#e07a4d", "#a4544a"], night: ["#4a5f85", "#31425f"] }[time];
-  const paper = { dawn: "#ffd9b0", day: "#ffd23f", dusk: "#f9b071", night: "#22304a" }[time];
-  const air = `<rect x="-600" y="-200" width="1800" height="760" fill="${paper}"/>${time === "night" ? Array.from({ length: 34 }, (_, i) => `<circle class="star" style="--i:${i % 7}" cx="${-240 + ((i * 197) % 1080)}" cy="${(i * 53) % 260}" r="1.8" fill="#fff"/>`).join("") : ""}<g class="deep" style="--d:-14px"><circle cx="300" cy="190" r="165" fill="${time === "night" ? "#f7f3e6" : "#fff3c4"}"/></g>`;
-  draw($("#cairn"), html`${drawing(`${air}<path fill="${ridge[0]}" d="M-300 560V330c110-40 170-90 270-70s120 60 230 40 150-80 260-60 150 60 240 50 120-40 200-40v310z"/><path fill="${ridge[1]}" d="M-300 560V410c140-10 210-60 340-46s180 50 300 40 180-50 290-44 160 30 270 24v176z"/><path fill="#1b2430" d="M-300 560V478c190-10 330-18 480-18s360 10 720 24v76z"/>`)}${parts}`);
+  const ridge = { dawn: ["#a9c6dc", "#7ea6c8"], day: ["#8dbad8", "#5b8fbd"], dusk: ["#6d97c4", "#44679f"], night: ["#4a5fa5", "#33448a"] }[time];
+  const paper = { dawn: "#d9e4ee", day: "#b8d6ea", dusk: "#8fb3d6", night: "#22307a" }[time];
+  const air = `<rect x="-600" y="-200" width="1800" height="760" fill="${paper}"/>${time === "night" ? Array.from({ length: 34 }, (_, i) => `<circle class="star" style="--i:${i % 7}" cx="${-240 + ((i * 197) % 1080)}" cy="${(i * 53) % 260}" r="1.8" fill="#fff"/>`).join("") : ""}<g class="deep" style="--d:-14px"><circle cx="300" cy="190" r="165" fill="${time === "night" ? "#e9f3f9" : "#e9f3f9"}"/></g>`;
+  draw($("#cairn"), html`${drawing(`${air}<path fill="${ridge[0]}" d="M-300 560V330c110-40 170-90 270-70s120 60 230 40 150-80 260-60 150 60 240 50 120-40 200-40v310z"/><path fill="${ridge[1]}" d="M-300 560V410c140-10 210-60 340-46s180 50 300 40 180-50 290-44 160 30 270 24v176z"/><path fill="#17245c" d="M-300 560V478c190-10 330-18 480-18s360 10 720 24v76z"/>`)}${parts}`);
   if (still) return;
   $$("#cairn .set").forEach((el, i) =>
     el.animate(

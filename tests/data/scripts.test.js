@@ -1,7 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawnSync } = require("node:child_process");
-const fs = require("node:fs");
 const path = require("node:path");
 const { notesFor } = require("../../scripts/release-notes");
 const { collectLinks } = require("../../scripts/check-links");
@@ -13,13 +12,6 @@ test("release notes are one version's section of the changelog", () => {
   assert.equal(notesFor(log, "v1.0.0"), "Old.");
   assert.equal(notesFor(log, "1.1.0"), "New.");
   assert.throws(() => notesFor(log, "v1.0"), /no section/);
-});
-
-test("the homepage figures match the catalogue", () => {
-  require("../helper");
-  const { getDB } = require("../../app/database/db");
-  const home = require("../../scripts/build-home");
-  assert.equal(fs.readFileSync(home.FILE, "utf8"), home.text(home.build(getDB())), "run node scripts/build-home.js");
 });
 
 test("the link check covers rules, scholarships and lenders", () => {

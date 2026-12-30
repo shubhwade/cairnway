@@ -72,8 +72,8 @@ test("scripts only import names that exist", () => {
 test("page scripts never write unescaped text into a page", () => {
   for (const file of fs.readdirSync(JS)) {
     const uses = [...read(file).matchAll(/^.*(?:innerHTML|outerHTML|document\.write).*$/gm)].map((m) => m[0]);
-    // core.js has the one shared draw(); the homepage draws its own fixed artwork.
-    if (!["core.js", "landing.js"].includes(file)) assert.deepEqual(uses, [], file);
+    // core.js has the one shared draw().
+    if (file !== "core.js") assert.deepEqual(uses, [], file);
   }
 });
 

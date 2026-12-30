@@ -1,18 +1,22 @@
 /* Shared by every page: type, colour, buttons and motion preferences. */
-@font-face{font-family:"Instrument Sans";src:url("../fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
-:root{color-scheme:light;--sun:#ffd23f;--pale:#ffe795;--ink:#1b2430;--soft:#4b5563;--red:#e8482b;--paper:#fff;--line:#1b243024}
+@font-face{font-family:"National Park";src:url("../fonts/national-park.woff2") format("woff2");font-weight:200 800;font-display:swap}
+/* Signs for the digits, because Atkinson strikes through its zeros. */
+@font-face{font-family:"Cairnway Figures";src:url("../fonts/national-park.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../fonts/atkinson-next.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--sun:#ffd23f;--pale:#ffe795;--ink:#1b2430;--soft:#4b5563;--red:#e8482b;--paper:#fff;--line:#1b243024;--text:"Cairnway Figures","Atkinson Hyperlegible Next",system-ui,sans-serif;--sign:"National Park","Trebuchet MS",sans-serif}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
-h1,h2,.big{font-weight:700;font-stretch:82%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1,h2,h3,.big,.brand,.btn{font-family:var(--sign)}
+h1,h2,.big{font-weight:800;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
 h3{font-size:21px;line-height:1.2}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:12px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:650;text-decoration:none;transition:transform .2s,background .2s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
 /* The extra strip keeps the pointer on a button that has just lifted. */
 .btn:hover{transform:translateY(-3px)}.btn:hover::after{content:"";position:absolute;inset:0 0 -4px}.btn:active{transform:translateY(1px)}
 .btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#2e3b4d}

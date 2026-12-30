@@ -17,10 +17,26 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 1. Import the repository. Leave **Root Directory** empty and **Framework Preset** on *Other*. `vercel.json` has the rest.
 2. Under **Settings → Environment Variables**, add `SESSION_SECRET` and `BASE_URL`.
-3. Install [Upstash Redis](https://vercel.com/marketplace/upstash/upstash-kv) from the Marketplace and connect it to the project. It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` for you.
-4. Redeploy, then open `/api/status`. `"durable": true` means accounts are being kept.
+3. Deploy. The site works now, as a demo: each account lives in the browser that made it.
+4. Connect a database, below, so people can sign in from any device.
 
-Vercel gives each server a temporary disk. Without step 3 the site still works, but accounts disappear when a server restarts, and every page says it is a demo.
+### Connect a database
+
+Upstash has a [free plan](https://upstash.com/pricing/redis), and you can use it without the Vercel Marketplace.
+
+1. Sign in at [console.upstash.com](https://console.upstash.com). On the **Redis** tab press **Create Database**, give it a name, pick the region nearest your visitors, then choose the free plan.
+2. Open the database and find its **REST** values. Leave **Read-Only Token** switched off.
+3. In Vercel, under **Settings → Environment Variables**, add both of these for Production:
+
+| Name | Value |
+| --- | --- |
+| `KV_REST_API_URL` | The address that starts with `https://` and ends with `.upstash.io` |
+| `KV_REST_API_TOKEN` | The long token beside it |
+
+4. Redeploy. New settings only reach a new deployment.
+5. Open `/api/status` on your site. `"durable": true` means the site has just saved something to the database. If anything is wrong, `"problem"` says what to change.
+
+Accounts made during the demo stay behind in their browsers, so sign up once more.
 
 **Resume files.** Reviews are kept in the store. The PDFs themselves need [Cloudinary](https://cloudinary.com) (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`), or they last only until the server restarts.
 
@@ -37,7 +53,17 @@ Set `SESSION_SECRET` and `BASE_URL` as well, and serve the site over HTTPS. Sign
 
 ## Optional features
 
-**Google sign-in.** In the Google Cloud console, add `<BASE_URL>/auth/google/callback` as an authorised redirect URI, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+### Google sign-in
+
+It needs the database first.
+
+1. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, check that `BASE_URL` is your site's real address, and redeploy.
+2. Open `/api/status` and copy the address after `"googleCallback"`.
+3. In the [Google Cloud console](https://console.cloud.google.com/apis/credentials), open your OAuth client and paste it under **Authorised redirect URIs**. Save, and allow a few minutes.
+
+**Error 400: redirect_uri_mismatch** means that the address in step 3 differs from the one in step 2. Google compares every character, including `https` and a slash at the end. A new site address needs a new entry.
+
+### The rest
 
 **Email.** Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS`. With Gmail, use `smtp.gmail.com`, port `587`, and an [App Password](https://support.google.com/accounts/answer/185833), which needs 2-Step Verification. Changing your Google password cancels old App Passwords, so make a new one afterwards.
 

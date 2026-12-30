@@ -21,7 +21,7 @@ Hikers stack stones into a cairn so the next person can find the way. In Cairnwa
 | **Loan plan** | Works out payments, study-period interest and total cost, compares lenders and tracks real loans. |
 | **Shortlist** | A board you drag cards across, from researching to decision. |
 
-There are also country guides, a side-by-side country comparison, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
+There are also country guides with a globe you can turn, a side-by-side comparison, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
 
 <table>
   <tr>
@@ -77,7 +77,7 @@ Every country figure is labelled *official*, *reported* or *estimate*. Figures t
 
 ## How it is built
 
-- **Server:** Express and SQLite. With an Upstash Redis store connected, accounts also survive on hosts without a disk, such as Vercel.
+- **Server:** Express and SQLite. On hosts without a disk, such as Vercel, a free Upstash Redis database keeps the accounts. Until you connect one, each browser carries an encrypted copy of its own.
 - **Pages:** plain HTML, CSS and JavaScript modules, with no framework, no build step and no scripts from other sites.
 - **Security:** private resume files, escaped templates, a strict content policy and single-use reset links. See [SECURITY.md](SECURITY.md).
 
@@ -99,9 +99,10 @@ e2e/          one student's journey in a real browser
 npm test                # about 5 seconds, no network
 npm run lint
 npm run test:browser    # needs Chrome
+npm run test:servers    # the same journey, across three servers that share nothing
 ```
 
-GitHub runs all three on every pull request. The data refresh and release pipelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+GitHub runs them all on every pull request. The data refresh and release pipelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

@@ -17,6 +17,7 @@ npm ci
 npm run dev     # restarts when a file changes
 npm run check   # lint and tests
 npm run test:browser
+npm run test:servers
 ```
 
 - Keep planning rules as pure functions in `app/lib/`, and update `docs/METHODOLOGY.md` with them.
@@ -29,7 +30,7 @@ npm run test:browser
 
 | Workflow | Runs | Does |
 | --- | --- | --- |
-| CI | On pull requests and `main` | Lint, tests on Node.js 22 and 24, and a full journey in Chrome |
+| CI | On pull requests and `main` | Lint, tests on Node.js 22 and 24, and a full journey in Chrome, on one server and across three |
 | Refresh data | By hand | Rebuilds the catalogue, lists dead links, pushes a branch to review |
 | Release | On a tag such as `v1.0.0` | Tests that commit and publishes its changelog section |
 

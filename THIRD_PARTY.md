@@ -4,7 +4,9 @@
 | --- | --- | --- |
 | College Scorecard data, US Department of Education | `app/database/data/us_*.csv` | US government work, public domain |
 | [university-domains-list](https://github.com/Hipo/university-domains-list), Hipo | `app/database/data/universities.csv` | MIT, notice below |
-| [Instrument Sans](https://github.com/Instrument/instrument-sans) | `app/public/fonts/` | SIL Open Font License 1.1, in `app/public/fonts/` |
+| [National Park](https://github.com/benhoepner/National-Park) | `app/public/fonts/` | SIL Open Font License 1.1, in `app/public/fonts/national-park.OFL.txt` |
+| [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) | `app/public/fonts/` | SIL Open Font License 1.1, in `app/public/fonts/atkinson-next.OFL.txt` |
+| [Natural Earth](https://www.naturalearthdata.com) coastlines, through [world-atlas](https://github.com/topojson/world-atlas) | `app/public/js/land.js` | Public domain |
 | [SortableJS](https://github.com/SortableJS/Sortable) 1.15.7 | `app/public/vendor/` | MIT, in `app/public/vendor/sortable.LICENSE` |
 | European Central Bank reference rates | `app/database/data/exchange_rates.json` | Free to reuse with the source named |
 

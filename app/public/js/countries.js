@@ -1,4 +1,5 @@
 import { $, $$, countries, draw, failed, html, lakh, money, number, origin, query, rupees, toast } from "./core.js";
+import { globeIn } from "./globe.js";
 
 const months = (n) => (n === null ? "No fixed route" : `${n} months`);
 const line = (name, pick) => (list) => html`<tr><th scope="row">${name}</th>${list.map((c) => html`<td>${pick(c)}</td>`)}</tr>`;
@@ -13,10 +14,12 @@ const ROWS = [
 countries().then((all) => {
   const chosen = (query("codes") || "usa,uk,germany").split(",").filter((c) => all.some((x) => x.code === c)).slice(0, 3);
   $("#picks").insertAdjacentHTML("beforeend", String(html`${all.map((c) => html`<label><input type="checkbox" value="${c.code}" ${chosen.includes(c.code) ? "checked" : ""} />${c.name}</label>`)}`));
+  const world = globeIn($("#globe"), { names: all, codes: chosen });
   const compare = () => {
     const codes = $$("#picks :checked").map((i) => i.value);
     const list = codes.map((code) => all.find((c) => c.code === code));
     draw($("#table"), list.length ? html`<table><thead><tr><td></td>${list.map((c) => html`<th scope="col"><a href="/country-detail?code=${c.code}">${c.name}</a></th>`)}</tr></thead><tbody>${ROWS.map((r) => r(list))}</tbody></table>` : html`<p>Choose at least one country.</p>`);
+    world.choose(codes);
     history.replaceState(null, "", `?codes=${codes.join(",")}`);
   };
   $("#picks").addEventListener("change", (e) => {

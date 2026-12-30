@@ -1,5 +1,5 @@
-import { $, $$, api, confirmFirst, countries, day, dialog, draw, empty, failed, html, lakh, me, money, number, on, onSubmit, origin, post, rupees, run, toast, webLink } from "./core.js";
-import { bars, lineChart } from "./charts.js";
+import { $, $$, api, confirmFirst, count, countries, day, dialog, draw, empty, failed, html, lakh, me, money, number, on, onSubmit, origin, post, rupees, run, toast, webLink } from "./core.js";
+import { bars, lineChart, moveBars } from "./charts.js";
 import { balances, monthly } from "./loan-math.js";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -17,9 +17,10 @@ function cost() {
   $("#o-rate").textContent = `${rate.toFixed(1)}%`;
   $("#o-years").textContent = `${years} year${years === 1 ? "" : "s"}`;
   $("#o-grace").textContent = grace;
-  $("#emi").textContent = rupees(x.emi);
+  count($("#emi"), x.emi, rupees);
   const top = Math.max(principal, x.early, x.interest);
-  draw($("#parts"), bars([["You borrow", principal], ["Interest while you study", x.early, true], ["Interest while you repay", x.interest, true]].map(([name, v, hot]) => ({ name, hot, value: (v / top) * 100, text: lakh(v) }))));
+  const rows = [["You borrow", principal], ["Interest while you study", x.early, true], ["Interest while you repay", x.interest, true]].map(([name, v, hot]) => ({ name, hot, value: (v / top) * 100, text: lakh(v) }));
+  if (!moveBars($("#parts"), rows)) draw($("#parts"), bars(rows));
   $("#salary").textContent = `For this to be a quarter of your pay, you would need to earn about ${lakh(x.emi * 48)} a year before tax.`;
   clearTimeout(drawTimer);
   drawTimer = setTimeout(() => lineChart($("#chart"), {

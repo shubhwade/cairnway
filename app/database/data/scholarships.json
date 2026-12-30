@@ -1,0 +1,485 @@
+{
+ "note": "Links go to the provider. Amounts, deadlines and eligibility change every cycle, so Cairnway does not repeat them.",
+ "scholarships": [
+  {
+   "name": "Fulbright-Nehru Master's Fellowships",
+   "slug": "fulbright-nehru-masters",
+   "provider": "USIEF / Fulbright",
+   "provider_type": "government",
+   "provider_country": "USA",
+   "target_countries": "usa",
+   "target_degrees": "MS,MBA,MEng",
+   "application_url": "https://www.usief.org.in/Fulbright-Nehru-Fellowships.aspx"
+  },
+  {
+   "name": "DAAD Scholarships (Germany)",
+   "slug": "daad-germany",
+   "provider": "DAAD",
+   "provider_type": "government",
+   "provider_country": "Germany",
+   "target_countries": "germany",
+   "target_degrees": "MS,MEng,PhD",
+   "application_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/"
+  },
+  {
+   "name": "Chevening Scholarships",
+   "slug": "chevening",
+   "provider": "UK Government",
+   "provider_type": "government",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS,MBA",
+   "application_url": "https://www.chevening.org/scholarships/"
+  },
+  {
+   "name": "Commonwealth Master's Scholarships",
+   "slug": "commonwealth-masters",
+   "provider": "Commonwealth Scholarship Commission",
+   "provider_type": "government",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS",
+   "application_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+  },
+  {
+   "name": "Erasmus Mundus Joint Masters (EMJM)",
+   "slug": "erasmus-mundus-emjm",
+   "provider": "European Union",
+   "provider_type": "government",
+   "provider_country": "EU",
+   "target_countries": "france,germany,netherlands,sweden,ireland",
+   "target_degrees": "MS",
+   "application_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
+  },
+  {
+   "name": "Gates Cambridge Scholarship",
+   "slug": "gates-cambridge",
+   "provider": "Gates Cambridge Trust",
+   "provider_type": "private",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.gatescambridge.org/apply/"
+  },
+  {
+   "name": "Rhodes Scholarship (Oxford)",
+   "slug": "rhodes",
+   "provider": "Rhodes Trust",
+   "provider_type": "private",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS",
+   "application_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/"
+  },
+  {
+   "name": "Knight-Hennessy Scholars (Stanford)",
+   "slug": "knight-hennessy",
+   "provider": "Stanford University",
+   "provider_type": "university",
+   "provider_country": "USA",
+   "target_countries": "usa",
+   "target_degrees": "MS,MBA,PhD",
+   "application_url": "https://knight-hennessy.stanford.edu/apply"
+  },
+  {
+   "name": "Inlaks Shivdasani Foundation Scholarship",
+   "slug": "inlaks-shivdasani",
+   "provider": "Inlaks Shivdasani Foundation",
+   "provider_type": "private",
+   "provider_country": "India",
+   "target_countries": "usa,uk,germany,france,netherlands,sweden,ireland,canada,australia,newzealand,japan,singapore,dubai",
+   "target_degrees": "MS,MBA,MEng",
+   "application_url": "https://www.inlaksfoundation.org/"
+  },
+  {
+   "name": "AAUW International Fellowships",
+   "slug": "aauw-international-fellowship",
+   "provider": "AAUW",
+   "provider_type": "private",
+   "provider_country": "USA",
+   "target_countries": "usa",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/international/"
+  },
+  {
+   "name": "Clarendon Scholarship (University of Oxford)",
+   "slug": "clarendon-scholarship-university-of-oxford",
+   "provider": "University of Oxford",
+   "provider_type": "university",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.ox.ac.uk/clarendon"
+  },
+  {
+   "name": "Weidenfeld-Hoffmann Scholarships and Leadership Programme (Oxford)",
+   "slug": "weidenfeld-hoffmann-scholarships-and-leadership-programme-oxford",
+   "provider": "University of Oxford",
+   "provider_type": "university",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "MS",
+   "application_url": "https://www.ox.ac.uk/graduate/weidenfeld-hoffmann-scholarships-and-leadership-programme"
+  },
+  {
+   "name": "Eiffel Excellence Scholarship Programme",
+   "slug": "eiffel-excellence-scholarship-programme",
+   "provider": "French Ministry for Europe and Foreign Affairs",
+   "provider_type": "government",
+   "provider_country": "France",
+   "target_countries": "france",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+  },
+  {
+   "name": "Swedish Institute Scholarships for Global Professionals",
+   "slug": "swedish-institute-scholarships-for-global-professionals",
+   "provider": "Swedish Institute",
+   "provider_type": "government",
+   "provider_country": "Sweden",
+   "target_countries": "sweden",
+   "target_degrees": "MS",
+   "application_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+  },
+  {
+   "name": "Orange Tulip Scholarship (Netherlands)",
+   "slug": "orange-tulip-scholarship-netherlands",
+   "provider": "Orange Tulip Scholarship",
+   "provider_type": "private",
+   "provider_country": "Netherlands",
+   "target_countries": "netherlands",
+   "target_degrees": "MS",
+   "application_url": "https://www.nuffic.nl/en/subjects/orange-tulip-scholarship"
+  },
+  {
+   "name": "Ireland Government Postgraduate Scholarship Programme",
+   "slug": "ireland-government-postgraduate-scholarship-programme",
+   "provider": "Irish Research Council",
+   "provider_type": "government",
+   "provider_country": "Ireland",
+   "target_countries": "ireland",
+   "target_degrees": "PhD,MS",
+   "application_url": "https://research.ie/funding/goipg/"
+  },
+  {
+   "name": "MIT Graduate Fellowships (varies by department)",
+   "slug": "mit-graduate-fellowships-varies-by-department",
+   "provider": "MIT",
+   "provider_type": "university",
+   "provider_country": "USA",
+   "target_countries": "usa",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://oge.mit.edu/financial-support/"
+  },
+  {
+   "name": "Ontario Graduate Scholarship (OGS)",
+   "slug": "ontario-graduate-scholarship-ogs",
+   "provider": "Government of Ontario",
+   "provider_type": "government",
+   "provider_country": "Canada",
+   "target_countries": "canada",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.ontario.ca/page/ontario-graduate-scholarship"
+  },
+  {
+   "name": "Australia Awards Scholarships",
+   "slug": "australia-awards-scholarships",
+   "provider": "Australian Government",
+   "provider_type": "government",
+   "provider_country": "Australia",
+   "target_countries": "australia",
+   "target_degrees": "MS",
+   "application_url": "https://www.australiaawards.gov.au/"
+  },
+  {
+   "name": "New Zealand Scholarships (Manaaki)",
+   "slug": "new-zealand-scholarships-manaaki",
+   "provider": "New Zealand Government",
+   "provider_type": "government",
+   "provider_country": "New Zealand",
+   "target_countries": "newzealand",
+   "target_degrees": "MS",
+   "application_url": "https://www.nzscholarships.govt.nz/"
+  },
+  {
+   "name": "Google PhD Fellowship Program",
+   "slug": "google-phd-fellowship-program",
+   "provider": "Google",
+   "provider_type": "private",
+   "provider_country": "USA",
+   "target_countries": "usa,uk,canada,germany,france,netherlands,sweden,ireland",
+   "target_degrees": "PhD",
+   "application_url": "https://research.google/programs-and-events/phd-fellowship/"
+  },
+  {
+   "name": "Aga Khan Foundation International Scholarship Programme",
+   "slug": "aga-khan-foundation-international-scholarship-programme",
+   "provider": "Aga Khan Foundation",
+   "provider_type": "private",
+   "provider_country": "International",
+   "target_countries": "usa,uk,canada,germany,france,netherlands,sweden,ireland,australia,newzealand,japan,singapore",
+   "target_degrees": "MS",
+   "application_url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarship-programme"
+  },
+  {
+   "name": "P.E.O. International Peace Scholarship (IPS)",
+   "slug": "p-e-o-international-peace-scholarship-ips",
+   "provider": "P.E.O.",
+   "provider_type": "private",
+   "provider_country": "USA",
+   "target_countries": "usa,canada",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://www.peointernational.org/about-peo-international-peace-scholarship-ips"
+  },
+  {
+   "name": "National Overseas Scholarship (India) — SC/ST candidates",
+   "slug": "national-overseas-scholarship-india-sc-st-candidates",
+   "provider": "Ministry of Social Justice and Empowerment, Government of India",
+   "provider_type": "government",
+   "provider_country": "India",
+   "target_countries": "usa,uk,canada,germany,france,netherlands,sweden,ireland,australia,newzealand,japan,singapore",
+   "target_degrees": "MS,PhD",
+   "application_url": "https://overseas.tribal.gov.in/Scholarship/nos"
+  },
+  {
+   "name": "Schwarzman Scholars (Tsinghua)",
+   "slug": "schwarzman-scholars-tsinghua",
+   "provider": "Schwarzman Scholars",
+   "provider_type": "private",
+   "provider_country": "China",
+   "target_countries": "",
+   "target_degrees": "",
+   "application_url": "https://www.schwarzmanscholars.org/apply/"
+  },
+  {
+   "name": "Rotary Peace Fellowships",
+   "slug": "rotary-peace-fellowships",
+   "provider": "Rotary International",
+   "provider_type": "private",
+   "provider_country": "International",
+   "target_countries": "",
+   "target_degrees": "",
+   "application_url": "https://www.rotary.org/en/our-programs/peace-fellowships"
+  },
+  {
+   "name": "Commonwealth PhD Scholarships",
+   "slug": "commonwealth-phd-scholarships",
+   "provider": "Commonwealth Scholarship Commission",
+   "provider_type": "private",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "",
+   "application_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/"
+  },
+  {
+   "name": "Commonwealth Shared Scholarships",
+   "slug": "commonwealth-shared-scholarships",
+   "provider": "Commonwealth Scholarship Commission",
+   "provider_type": "private",
+   "provider_country": "UK",
+   "target_countries": "uk",
+   "target_degrees": "",
+   "application_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/"
+  },
+  {
+   "name": "Monash International Merit Scholarship",
+   "slug": "monash-international-merit-scholarship",
+   "provider": "Monash University",
+   "provider_type": "university",
+   "provider_country": "Australia",
+   "target_countries": "australia",
+   "target_degrees": "",
+   "application_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-international-merit-scholarship-6014"
+  },
+  {
+   "name": "University of Melbourne Graduate Research Scholarships",
+   "slug": "university-of-melbourne-graduate-research-scholarships",
+   "provider": "University of Melbourne",
+   "provider_type": "university",
+   "provider_country": "Australia",
+   "target_countries": "australia",
+   "target_degrees": "",
+   "application_url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
+  },
+  {
+   "name": "UQ Graduate School Scholarships",
+   "slug": "uq-graduate-school-scholarships",
+   "provider": "The University of Queensland",
+   "provider_type": "university",
+   "provider_country": "Australia",
+   "target_countries": "australia",
+   "target_degrees": "",
+   "application_url": "https://scholarships.uq.edu.au/"
+  },
+  {
+   "name": "University of Toronto International Scholarships",
+   "slug": "university-of-toronto-international-scholarships",
+   "provider": "University of Toronto",
+   "provider_type": "university",
+   "provider_country": "Canada",
+   "target_countries": "canada",
+   "target_degrees": "",
+   "application_url": "https://future.utoronto.ca/finances/awards/"
+  },
+  {
+   "name": "UBC International Student Scholarships",
+   "slug": "ubc-international-student-scholarships",
+   "provider": "University of British Columbia",
+   "provider_type": "university",
+   "provider_country": "Canada",
+   "target_countries": "canada",
+   "target_degrees": "",
+   "application_url": "https://students.ubc.ca/enrolment/finances/awards-scholarships-bursaries"
+  },
+  {
+   "name": "McGill Entrance Scholarships",
+   "slug": "mcgill-entrance-scholarships-graduate-varies",
+   "provider": "McGill University",
+   "provider_type": "university",
+   "provider_country": "Canada",
+   "target_countries": "canada",
+   "target_degrees": "",
+   "application_url": "https://www.mcgill.ca/studentaid/"
+  },
+  {
+   "name": "ETH Zurich Excellence Scholarship & Opportunity Programme (ESOP)",
+   "slug": "eth-zurich-excellence-scholarship-and-opportunity-programme-esop",
+   "provider": "ETH Zurich",
+   "provider_type": "private",
+   "provider_country": "Switzerland",
+   "target_countries": "switzerland",
+   "target_degrees": "",
+   "application_url": "https://ethz.ch/en/studies/financial/scholarships/excellence-scholarship.html"
+  },
+  {
+   "name": "EPFL Excellence Fellowships",
+   "slug": "epfl-excellence-fellowships",
+   "provider": "EPFL",
+   "provider_type": "private",
+   "provider_country": "Switzerland",
+   "target_countries": "switzerland",
+   "target_degrees": "",
+   "application_url": "https://www.epfl.ch/education/master/programs/financing-your-studies/excellence-fellowships/"
+  },
+  {
+   "name": "TU Delft Justus & Louise van Effen Excellence Scholarships",
+   "slug": "tu-delft-justus-and-louise-van-effen-excellence-scholarships",
+   "provider": "TU Delft",
+   "provider_type": "private",
+   "provider_country": "Netherlands",
+   "target_countries": "netherlands",
+   "target_degrees": "",
+   "application_url": "https://www.tudelft.nl/onderwijs/praktische-zaken/scholarships/justus-louise-van-effen-excellence-scholarships"
+  },
+  {
+   "name": "Erasmus University Holland Scholarship",
+   "slug": "erasmus-university-holland-scholarship",
+   "provider": "Erasmus University Rotterdam",
+   "provider_type": "university",
+   "provider_country": "Netherlands",
+   "target_countries": "netherlands",
+   "target_degrees": "",
+   "application_url": "https://www.eur.nl/en/education/practical-matters/financial-matters/scholarships/holland-scholarship"
+  },
+  {
+   "name": "University of Amsterdam Merit Scholarship",
+   "slug": "university-of-amsterdam-merit-scholarship",
+   "provider": "University of Amsterdam",
+   "provider_type": "university",
+   "provider_country": "Netherlands",
+   "target_countries": "netherlands",
+   "target_degrees": "",
+   "application_url": "https://www.uva.nl/en/education/fees-and-funding/merit-scholarships/merit-scholarships.html"
+  },
+  {
+   "name": "Chalmers IPOET Scholarships",
+   "slug": "chalmers-ipoet-scholarships",
+   "provider": "Chalmers University of Technology",
+   "provider_type": "university",
+   "provider_country": "Sweden",
+   "target_countries": "sweden",
+   "target_degrees": "",
+   "application_url": "https://www.chalmers.se/en/education/fees-finance/scholarships/"
+  },
+  {
+   "name": "KTH Scholarships",
+   "slug": "kth-scholarships",
+   "provider": "KTH Royal Institute of Technology",
+   "provider_type": "private",
+   "provider_country": "Sweden",
+   "target_countries": "sweden",
+   "target_degrees": "",
+   "application_url": "https://www.kth.se/en/studies/master/fees-and-scholarships/scholarships-1.86134"
+  },
+  {
+   "name": "EIT Digital Master School Scholarships",
+   "slug": "eit-digital-master-school-scholarships",
+   "provider": "EIT Digital",
+   "provider_type": "private",
+   "provider_country": "EU",
+   "target_countries": "",
+   "target_degrees": "",
+   "application_url": "https://masterschool.eitdigital.eu/tuition-fees-and-scholarships/"
+  },
+  {
+   "name": "HEC Paris MBA Scholarships",
+   "slug": "hec-paris-mba-scholarships",
+   "provider": "HEC Paris",
+   "provider_type": "private",
+   "provider_country": "France",
+   "target_countries": "france",
+   "target_degrees": "",
+   "application_url": "https://www.hec.edu/en/mba-programs/mba/tuition-financing/scholarships"
+  },
+  {
+   "name": "ESSEC Scholarships",
+   "slug": "essec-scholarships",
+   "provider": "ESSEC Business School",
+   "provider_type": "private",
+   "provider_country": "France",
+   "target_countries": "france",
+   "target_degrees": "",
+   "application_url": "https://www.essec.edu/en/program/global-mba/tuition-financing/"
+  },
+  {
+   "name": "Sciences Po Emile Boutmy Scholarship",
+   "slug": "sciences-po-emile-boutmy-scholarship",
+   "provider": "Sciences Po",
+   "provider_type": "private",
+   "provider_country": "France",
+   "target_countries": "france",
+   "target_degrees": "",
+   "application_url": "https://www.sciencespo.fr/students/en/fees-funding/financial-aid/emile-boutmy-scholarship/"
+  },
+  {
+   "name": "ENS International Selection",
+   "slug": "ens-international-selection-varies",
+   "provider": "ENS",
+   "provider_type": "private",
+   "provider_country": "France",
+   "target_countries": "france",
+   "target_degrees": "",
+   "application_url": "https://www.ens.psl.eu/en/admissions/international-selection"
+  },
+  {
+   "name": "DAAD EPOS Scholarships",
+   "slug": "daad-epos-scholarships",
+   "provider": "DAAD",
+   "provider_type": "private",
+   "provider_country": "Germany",
+   "target_countries": "germany",
+   "target_degrees": "",
+   "application_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/daad-scholarships/"
+  },
+  {
+   "name": "Heinrich Böll Foundation Scholarships",
+   "slug": "heinrich-b-ll-foundation-scholarships",
+   "provider": "Heinrich Böll Foundation",
+   "provider_type": "private",
+   "provider_country": "Germany",
+   "target_countries": "germany",
+   "target_degrees": "",
+   "application_url": "https://www.boell.de/en/scholarships"
+  }
+ ]
+}

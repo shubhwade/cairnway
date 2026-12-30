@@ -1,0 +1,18 @@
+{
+ "source": "https://api.frankfurter.dev/v1/latest (European Central Bank reference rates)",
+ "date": "2026-12-29",
+ "note": "AED is not published by the ECB; it uses the dirham's fixed peg of 3.6725 per US dollar.",
+ "rate_to_inr": {
+  "INR": 1,
+  "USD": 93.58,
+  "AUD": 60.8928,
+  "CAD": 65.0584,
+  "EUR": 99.775,
+  "GBP": 119.6125,
+  "JPY": 0.5749,
+  "NZD": 50.22,
+  "SEK": 8.8784,
+  "SGD": 71.968,
+  "AED": 25.4813
+ }
+}

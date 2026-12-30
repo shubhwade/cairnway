@@ -1,0 +1,10 @@
+{
+  "publisher": "U.S. Department of Education, College Scorecard",
+  "page": "https://collegescorecard.ed.gov/data/",
+  "files": [
+    "Most-Recent-Cohorts-Institution_11022026.zip",
+    "Most-Recent-Cohorts-Field-of-Study_10152026.zip"
+  ],
+  "built_on": "2026-12-30",
+  "min_graduates": 10
+}

@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
   onboarding_done INTEGER DEFAULT 0,
   subscription_tier TEXT DEFAULT 'free',
   is_admin INTEGER DEFAULT 0,
+  session_key TEXT,
   created_at TEXT DEFAULT (datetime('now')),
   updated_at TEXT DEFAULT (datetime('now'))
 );
@@ -31,13 +32,13 @@ CREATE TABLE IF NOT EXISTS student_profiles (
   toefl_total INTEGER, toefl_reading INTEGER, toefl_listening INTEGER,
   toefl_speaking INTEGER, toefl_writing INTEGER,
   sat_total INTEGER, act_total INTEGER, duolingo_score INTEGER,
-  total_work_exp_months INTEGER DEFAULT 0,
+  total_work_exp_months INTEGER,
   current_employer TEXT, current_role TEXT, current_ctc REAL,
   work_exp_details TEXT,
   research_papers INTEGER DEFAULT 0, patents INTEGER DEFAULT 0,
   open_source_contribs INTEGER DEFAULT 0, kaggle_rank TEXT,
   github_url TEXT, leetcode_rating INTEGER, codeforces_rating INTEGER,
-  projects_count INTEGER DEFAULT 0,
+  projects_count INTEGER,
   has_leadership_exp INTEGER DEFAULT 0, volunteering_hours INTEGER DEFAULT 0,
   awards_and_honors TEXT,
   family_income_lpa REAL, savings_lakhs REAL,
@@ -57,7 +58,7 @@ CREATE TABLE IF NOT EXISTS student_profiles (
 CREATE TABLE IF NOT EXISTS resumes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER REFERENCES users(id),
-  file_name TEXT, file_url TEXT, file_size INTEGER,
+  file_name TEXT, file_url TEXT, file_size INTEGER, storage_id TEXT,
   uploaded_at TEXT DEFAULT (datetime('now')),
   is_primary INTEGER DEFAULT 0,
   parsed_data TEXT,
@@ -66,7 +67,8 @@ CREATE TABLE IF NOT EXISTS resumes (
   extracted_university TEXT, extracted_work_years REAL,
   ai_analysis TEXT, ai_score_overall REAL, ai_score_academic REAL,
   ai_score_skills REAL, ai_score_presentation REAL, ai_feedback_summary TEXT,
-  ai_analyzed_at TEXT, analysis_status TEXT DEFAULT 'pending'
+  ai_analyzed_at TEXT, analysis_status TEXT DEFAULT 'pending',
+  updated_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS portfolios (
@@ -76,48 +78,25 @@ CREATE TABLE IF NOT EXISTS portfolios (
   tech_stack_found TEXT, projects_found TEXT,
   design_score REAL, technical_score REAL, content_score REAL, overall_score REAL,
   ai_summary TEXT, improvement_tips TEXT,
-  crawl_status TEXT DEFAULT 'pending', crawled_at TEXT,
+  crawl_status TEXT DEFAULT 'pending', crawled_at TEXT, updated_at TEXT,
   created_at TEXT DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS countries (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  code TEXT UNIQUE,
+  id INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
   name TEXT, continent TEXT, currency TEXT, currency_symbol TEXT, flag_emoji TEXT,
   exchange_rate_to_inr REAL, exchange_rate_updated_at TEXT,
-  student_visa_name TEXT, student_visa_fee_local REAL, student_visa_fee_inr REAL,
-  visa_processing_days_min INTEGER, visa_processing_days_max INTEGER,
-  visa_rejection_rate_percent REAL, visa_renewal_required INTEGER,
-  dependent_visa_allowed INTEGER, visa_application_url TEXT, visa_requirements TEXT,
-  work_hrs_week_during_study INTEGER, work_hrs_week_during_holiday INTEGER,
-  work_starts_after TEXT, post_study_work_name TEXT, post_study_work_months INTEGER,
-  post_study_work_extension TEXT, campus_jobs_allowed INTEGER,
-  off_campus_jobs_allowed INTEGER,
-  freelance_allowed INTEGER DEFAULT 0,
-  avg_rent_shared_1bhk REAL, avg_rent_shared_2bhk REAL, avg_rent_solo_1bhk REAL,
-  avg_groceries_monthly REAL, avg_transport_monthly REAL,
-  avg_health_insurance_monthly REAL, avg_phone_internet_monthly REAL,
-  avg_meal_restaurant REAL, avg_coffee REAL, avg_cinema_ticket REAL,
-  living_cost_updated_at TEXT, numbeo_city TEXT, numbeo_city_budget TEXT,
-  avg_min_wage_hourly REAL, avg_grad_salary_local REAL,
-  avg_salary_ms REAL, avg_salary_mba REAL, avg_salary_engineering REAL,
-  avg_salary_data_science REAL, unemployment_rate_percent REAL,
-  tech_job_market_rating TEXT, top_cities_for_jobs TEXT, top_companies_hiring TEXT,
-  healthcare_system_type TEXT, student_healthcare_free INTEGER,
-  mandatory_health_insurance INTEGER, avg_health_insurance_annual REAL,
-  emergency_room_cost REAL, gp_visit_cost REAL, healthcare_notes TEXT,
+  student_visa_name TEXT, visa_application_url TEXT, post_study_work_name TEXT,
+  student_visa_fee_local REAL, work_hrs_week_during_study REAL,
+  post_study_work_months INTEGER, living_cost_year_local REAL,
+  rules TEXT, rules_checked_on TEXT, -- JSON: value, source, status and note for each figure above
+  avg_rent_shared_1bhk REAL, avg_groceries_monthly REAL,
+  avg_transport_monthly REAL, avg_phone_internet_monthly REAL,
+  top_cities_for_jobs TEXT, healthcare_system_type TEXT,
   recommended_banks TEXT, banking_setup_docs TEXT, remittance_services TEXT,
-  tax_treaty_with_india INTEGER, dtaa_active INTEGER, income_tax_rates TEXT,
-  tax_free_threshold_local REAL, tax_free_threshold_inr REAL,
-  section_80e_applicable INTEGER, tax_filing_required INTEGER,
-  tax_filing_deadline TEXT, tax_filing_notes TEXT,
-  sim_card_providers TEXT, transport_passes TEXT, grocery_stores TEXT,
-  indian_grocery_tip TEXT, indian_restaurants TEXT, indian_student_association INTEGER,
-  indian_embassy_url TEXT, emergency_number TEXT, police_number TEXT,
-  safety_rating_out_of_10 REAL, safety_notes TEXT, racism_incidents_rating TEXT,
-  indian_community_size TEXT, weather_summary TEXT, climate_type TEXT,
-  driving_license_exchange INTEGER, public_transport_quality TEXT, internet_quality TEXT,
-  created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now'))
+  tax_filing_deadline TEXT, sim_card_providers TEXT, transport_passes TEXT,
+  grocery_stores TEXT, indian_embassy_url TEXT, emergency_number TEXT, police_number TEXT
 );
 
 CREATE TABLE IF NOT EXISTS universities (
@@ -146,6 +125,7 @@ CREATE TABLE IF NOT EXISTS universities (
   library_rating REAL, gym_facilities INTEGER, housing_available INTEGER,
   housing_cost_local_monthly REAL, campus_dining_available INTEGER,
   avg_student_rating_out_of_5 REAL, rmp_rating REAL,
+  undergrad_admission_rate REAL, undergrad_tuition_local REAL, living_cost_local REAL,
   data_source TEXT DEFAULT 'manual', last_synced_at TEXT,
   created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now'))
 );
@@ -193,6 +173,7 @@ CREATE TABLE IF NOT EXISTS courses (
   avg_ta_stipend_local REAL, avg_ra_stipend_local REAL,
   tuition_waiver_with_assistantship INTEGER DEFAULT 0,
   fellowships_internal TEXT, application_portal_url TEXT, program_page_url TEXT,
+  graduates_count INTEGER, median_salary_4yr_local REAL,
   contact_email TEXT, data_source TEXT DEFAULT 'scraped', last_synced_at TEXT,
   created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now')),
   UNIQUE(university_id, slug)
@@ -221,34 +202,14 @@ CREATE TABLE IF NOT EXISTS crowdsourced_data_points (
 );
 
 CREATE TABLE IF NOT EXISTS lenders (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT, short_name TEXT, type TEXT, logo_url TEXT, website_url TEXT,
-  apply_url TEXT, contact_number TEXT, product_name TEXT, product_description TEXT,
-  rate_min REAL, rate_max REAL, rate_type TEXT, benchmark_rate TEXT,
-  spread_above_benchmark REAL, rate_reset_frequency TEXT,
-  max_loan_lakhs_secured REAL, max_loan_lakhs_unsecured REAL DEFAULT 0,
-  min_loan_lakhs REAL DEFAULT 1,
-  processing_fee_percent REAL, processing_fee_flat REAL,
-  processing_fee_min REAL, processing_fee_max REAL,
-  prepayment_penalty_percent REAL DEFAULT 0, legal_fee REAL, stamp_duty INTEGER DEFAULT 1,
-  collateral_mandatory INTEGER, max_loan_without_collateral REAL DEFAULT 0,
-  margin_money_percent REAL DEFAULT 15, accepted_collateral_types TEXT,
-  property_ltv REAL, fd_ltv REAL,
-  coapplicant_required INTEGER DEFAULT 1, accepted_coapplicants TEXT,
-  min_applicant_age INTEGER, max_applicant_age INTEGER,
-  cibil_score_min INTEGER, cibil_score_preferred INTEGER,
-  term_insurance_mandatory INTEGER DEFAULT 0, term_insurance_min_cover REAL,
-  countries_supported TEXT, degrees_supported TEXT, courses_excluded TEXT,
-  ranked_universities_only INTEGER DEFAULT 0,
-  avg_sanction_days INTEGER, avg_disbursement_days INTEGER,
-  online_application_available INTEGER DEFAULT 1, doorstep_service_available INTEGER DEFAULT 0,
-  moratorium_course INTEGER DEFAULT 1, moratorium_post_grad INTEGER DEFAULT 6,
-  simple_interest_during_moratorium INTEGER DEFAULT 1,
-  special_features TEXT, watch_out_for TEXT,
-  padho_pardes_scheme INTEGER DEFAULT 0, dr_ambedkar_scheme INTEGER DEFAULT 0,
-  avg_user_rating REAL, total_user_reviews INTEGER DEFAULT 0,
-  processing_speed_rating REAL, customer_service_rating REAL,
-  created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now'))
+  id INTEGER PRIMARY KEY,
+  name TEXT, short_name TEXT UNIQUE, type TEXT, website_url TEXT, apply_url TEXT,
+  product_name TEXT, rate_min REAL, rate_max REAL, rate_type TEXT,
+  max_loan_lakhs_secured REAL, max_loan_lakhs_unsecured REAL, min_loan_lakhs REAL,
+  processing_fee_percent REAL, margin_money_percent REAL,
+  accepted_collateral_types TEXT, coapplicant_required INTEGER,
+  countries_supported TEXT, moratorium_post_grad INTEGER,
+  special_features TEXT, watch_out_for TEXT, status TEXT, source TEXT
 );
 
 CREATE TABLE IF NOT EXISTS admit_predictions (
@@ -353,9 +314,11 @@ CREATE TABLE IF NOT EXISTS emi_payments (
   status TEXT
 );
 
+-- Community rows may outlive or arrive before their author's row, so these
+-- user_id columns carry no foreign key.
 CREATE TABLE IF NOT EXISTS community_posts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id INTEGER REFERENCES users(id),
+  user_id INTEGER,
   category TEXT, country_code TEXT, university_slug TEXT, course_id INTEGER, city TEXT,
   title TEXT, content TEXT, structured_data TEXT,
   upvotes INTEGER DEFAULT 0, downvotes INTEGER DEFAULT 0,
@@ -367,7 +330,7 @@ CREATE TABLE IF NOT EXISTS community_posts (
 CREATE TABLE IF NOT EXISTS community_comments (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   post_id INTEGER REFERENCES community_posts(id),
-  user_id INTEGER REFERENCES users(id),
+  user_id INTEGER,
   content TEXT, upvotes INTEGER DEFAULT 0, is_anonymous INTEGER DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now'))
 );
@@ -375,7 +338,7 @@ CREATE TABLE IF NOT EXISTS community_comments (
 CREATE TABLE IF NOT EXISTS community_votes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   post_id INTEGER REFERENCES community_posts(id),
-  user_id INTEGER REFERENCES users(id),
+  user_id INTEGER,
   type TEXT, UNIQUE(post_id, user_id)
 );
 
@@ -435,3 +398,7 @@ CREATE INDEX IF NOT EXISTS idx_community_category ON community_posts(category);
 CREATE INDEX IF NOT EXISTS idx_community_country ON community_posts(country_code);
 CREATE INDEX IF NOT EXISTS idx_budget_user_year ON budget_logs(user_id, year);
 
+
+CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE INDEX IF NOT EXISTS idx_courses_cost ON courses(coa_total_local);
+CREATE INDEX IF NOT EXISTS idx_courses_salary ON courses(median_starting_salary_local);

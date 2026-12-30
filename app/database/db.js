@@ -1,69 +1,65 @@
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const crypto = require("crypto");
 const Database = require("better-sqlite3");
 
-function ensureDir(filePath) {
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+const { loadReferenceData } = require("./reference");
+
+// Tables whose rows belong to people. Their ids start at a random point, so two
+// servers (or two Vercel instances) never hand out the same id.
+const USER_TABLES = [
+  "users", "student_profiles", "resumes", "portfolios", "admit_predictions",
+  "scholarship_saves", "budget_logs", "loan_trackers", "emi_payments",
+  "saved_universities", "saved_courses", "notifications", "user_shortlists",
+  "crowdsourced_data_points", "community_posts", "community_comments", "community_votes",
+];
+
+function onVercel() {
+  return Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
 }
 
 function getDbPath() {
-  const isVercel = process.env.VERCEL || process.env.VERCEL_ENV;
-  const raw = process.env.DB_PATH || "./database/abroadready.db";
-  const sourcePath = path.isAbsolute(raw) ? raw : path.join(__dirname, "..", raw);
-  
-  if (isVercel) {
-    const tmpPath = path.join("/tmp", "abroadready.db");
-    if (!fs.existsSync(tmpPath) && fs.existsSync(sourcePath)) {
-      fs.copyFileSync(sourcePath, tmpPath);
-      // Also copy WAL and SHM if they exist to prevent corruption
-      if (fs.existsSync(sourcePath + "-wal")) fs.copyFileSync(sourcePath + "-wal", tmpPath + "-wal");
-      if (fs.existsSync(sourcePath + "-shm")) fs.copyFileSync(sourcePath + "-shm", tmpPath + "-shm");
-    }
-    return tmpPath;
+  if (process.env.DB_PATH) {
+    const raw = process.env.DB_PATH;
+    if (raw === ":memory:") return raw;
+    // Vercel can only write to its temporary folder.
+    if (onVercel()) return path.join(os.tmpdir(), path.basename(raw));
+    return path.isAbsolute(raw) ? raw : path.join(__dirname, "..", raw);
   }
-  return sourcePath;
+  return onVercel() ? path.join(os.tmpdir(), "cairnway.db") : path.join(__dirname, "cairnway.db");
 }
 
-function loadSchemaSql() {
-  const schemaPath = path.join(__dirname, "schema.sql");
-  return fs.readFileSync(schemaPath, "utf8");
-}
-
-let dbSingleton = null;
-
-function ensureColumn(db, table, column, definition) {
-  const cols = db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
-  if (!cols.includes(column)) {
-    db.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`).run();
+function randomiseIds(db) {
+  const has = db.prepare("SELECT 1 FROM sqlite_sequence WHERE name = ?");
+  const add = db.prepare("INSERT INTO sqlite_sequence (name, seq) VALUES (?, ?)");
+  for (const table of USER_TABLES) {
+    if (!has.get(table)) add.run(table, crypto.randomInt(2 ** 32, 2 ** 47));
   }
 }
 
-function runMigrations(db) {
-  ensureColumn(db, "resumes", "updated_at", "TEXT");
-  ensureColumn(db, "portfolios", "updated_at", "TEXT");
-  ensureColumn(db, "users", "is_admin", "INTEGER DEFAULT 0");
-}
+let singleton = null;
 
 function getDB() {
-  if (dbSingleton) return dbSingleton;
+  if (singleton) return singleton;
 
-  const dbPath = getDbPath();
-  ensureDir(dbPath);
-  const db = new Database(dbPath);
+  const file = getDbPath();
+  if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
+  const db = new Database(file);
   db.pragma("journal_mode = WAL");
+  db.pragma("busy_timeout = 5000");
   db.pragma("foreign_keys = ON");
+  db.exec(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
+  randomiseIds(db);
+  loadReferenceData(db);
 
-  const schemaSql = loadSchemaSql();
-  db.exec(schemaSql);
-  runMigrations(db);
-
-  dbSingleton = db;
-  return dbSingleton;
+  singleton = db;
+  return db;
 }
 
-module.exports = {
-  getDB,
-  getDbPath,
-};
+function closeDB() {
+  if (singleton) singleton.close();
+  singleton = null;
+}
 
+module.exports = { getDB, getDbPath, closeDB, onVercel, USER_TABLES };

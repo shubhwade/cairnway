@@ -1,0 +1,1441 @@
+unitid,name,city,state,website,control,undergraduates,graduates,undergrad_admission_rate,undergrad_tuition_usd,living_cost_usd
+100654,Alabama A & M University,Normal,AL,https://www.aamu.edu/,public,6124,925,0.5795,19318,18158
+100663,University of Alabama at Birmingham,Birmingham,AL,https://www.uab.edu/,public,11635,8946,0.8818,23684,21841
+100706,University of Alabama in Huntsville,Huntsville,AL,https://www.uah.edu/,public,6591,1764,0.6857,27148,20950
+100724,Alabama State University,Montgomery,AL,https://www.alasu.edu/,public,3477,560,0.9755,19576,14112
+100751,The University of Alabama,Tuscaloosa,AL,https://www.ua.edu/,public,33227,6457,0.7665,35342,23668
+100830,Auburn University at Montgomery,Montgomery,AL,https://www.aum.edu/,public,2542,1892,0.9157,21643,19212
+100858,Auburn University,Auburn,AL,https://www.auburn.edu/,public,26816,6238,0.4592,36022,23392
+101189,Faulkner University,Montgomery,AL,https://www.faulkner.edu/,private nonprofit,1549,1328,0.7307,26590,15240
+101453,Heritage Christian University,Florence,AL,https://www.hcu.edu/,private nonprofit,75,85,0.9,12710,24056
+101480,Jacksonville State University,Jacksonville,AL,https://www.jsu.edu/,public,7036,1292,0.7769,23814,19249
+101587,University of West Alabama,Livingston,AL,https://www.uwa.edu/,public,2974,3837,0.4265,20710,12340
+101693,University of Mobile,Mobile,AL,https://umobile.edu/,private nonprofit,1307,237,0.7789,27930,19315
+101709,University of Montevallo,Montevallo,AL,https://www.montevallo.edu/,public,2151,446,0.5385,27886,15260
+101879,University of North Alabama,Florence,AL,https://www.una.edu/,public,5811,2542,0.8731,22680,17050
+102049,Samford University,Birmingham,AL,https://www.samford.edu/,private nonprofit,4206,1887,0.8236,41910,29245
+102094,University of South Alabama,Mobile,AL,https://www.southalabama.edu/,public,8879,4762,0.7096,19452,18871
+102368,Troy University,Troy,AL,https://www.troy.edu/,public,9805,3436,0.9604,20880,17476
+102377,Tuskegee University,Tuskegee,AL,https://www.tuskegee.edu/,private nonprofit,2630,462,0.4868,25598,22070
+102553,University of Alaska Anchorage,Anchorage,AK,https://www.uaa.alaska.edu/,public,7212,640,,22366,30352
+102614,University of Alaska Fairbanks,Fairbanks,AK,https://www.uaf.edu/,public,4207,1066,,23352,26100
+102632,University of Alaska Southeast,Juneau,AK,https://www.uas.alaska.edu/,public,907,232,0.6329,21624,25186
+102669,Alaska Pacific University,Anchorage,AK,https://www.alaskapacific.edu/,private nonprofit,457,114,0.9645,20760,24640
+104151,Arizona State University Campus Immersion,Tempe,AZ,https://www.asu.edu/,public,64674,14368,0.8989,35167,22000
+104179,University of Arizona,Tucson,AZ,https://www.arizona.edu/,public,42537,11517,0.8614,43068,18250
+104717,Grand Canyon University,Phoenix,AZ,https://www.gcu.edu/,private nonprofit,73371,37321,0.7891,17900,18600
+105330,Northern Arizona University,Flagstaff,AZ,https://nau.edu/,public,22903,5477,0.8961,30911,24178
+106245,University of Arkansas at Little Rock,Little Rock,AR,https://ualr.edu/,public,4949,2277,0.5878,22218,22706
+106263,University of Arkansas for Medical Sciences,Little Rock,AR,https://www.uams.edu/,public,1571,1896,,,
+106397,University of Arkansas,Fayetteville,AR,https://www.uark.edu/,public,28677,4751,0.743,31550,22194
+106412,University of Arkansas at Pine Bluff,Pine Bluff,AR,https://www.uapb.edu/,public,1807,188,0.4118,18765,14695
+106458,Arkansas State University,Jonesboro,AR,https://www.astate.edu/,public,9110,5741,0.8226,15002,21371
+106467,Arkansas Tech University,Russellville,AR,https://www.atu.edu/,public,5388,601,0.9589,15076,23950
+106485,University of Arkansas at Monticello,Monticello,AR,https://www.uamont.edu/,public,1933,399,,15467,19230
+106704,University of Central Arkansas,Conway,AR,https://www.uca.edu/,public,7762,1844,0.8949,18746,22864
+107044,Harding University,Searcy,AR,https://www.harding.edu/,private nonprofit,3382,1160,0.7052,27282,27828
+107071,Henderson State University,Arkadelphia,AR,https://www.hsu.edu/,public,1456,594,,11112,17752
+107080,Hendrix College,Conway,AR,https://www.hendrix.edu/,private nonprofit,1100,10,0.5565,39750,16702
+107141,John Brown University,Siloam Springs,AR,https://www.jbu.edu/,private nonprofit,1471,402,0.7614,32710,11300
+107512,Ouachita Baptist University,Arkadelphia,AR,https://obu.edu/,private nonprofit,1602,129,0.6752,35740,19282
+107600,Philander Smith University,Little Rock,AR,https://www.philander.edu/,private nonprofit,751,25,,13014,21354
+108232,Academy of Art University,San Francisco,CA,https://www.academyart.edu/,private for-profit,3587,1854,,32224,28908
+108269,Academy of Chinese Culture and Health Sciences,Oakland,CA,https://www.acchs.edu/,private nonprofit,,114,,,
+108870,American Film Institute Conservatory,Los Angeles,CA,https://www.afi.com/,private nonprofit,,379,,,
+109651,Art Center College of Design,Pasadena,CA,https://www.artcenter.edu/,private nonprofit,2017,270,0.7454,56308,30584
+109785,Azusa Pacific University,Azusa,CA,https://www.apu.edu/,private nonprofit,2759,3513,0.8843,45340,28912
+110097,Biola University,La Mirada,CA,https://www.biola.edu/,private nonprofit,3474,1953,0.7435,50904,19230
+110316,California Institute of Integral Studies,San Francisco,CA,https://www.ciis.edu/,private nonprofit,38,1836,,,
+110361,California Baptist University,Riverside,CA,https://www.calbaptist.edu/,private nonprofit,8179,3485,0.8488,42788,30902
+110370,California College of the Arts,San Francisco,CA,https://www.cca.edu/,private nonprofit,990,304,0.911,61764,32640
+110398,University of California College of the Law-San Francisco,San Francisco,CA,https://www.uclawsf.edu/,public,,1195,,,
+110404,California Institute of Technology,Pasadena,CA,https://www.caltech.edu/,private nonprofit,987,1443,0.0257,68208,29247
+110413,California Lutheran University,Thousand Oaks,CA,https://www.callutheran.edu/,private nonprofit,2296,1054,0.7567,54480,30962
+110422,California Polytechnic State University-San Luis Obispo,San Luis Obispo,CA,https://calpoly.edu/,public,21996,1036,0.3132,37005,27741
+110468,Alliant International University-San Diego,San Diego,CA,https://www.alliant.edu/,private for-profit,391,4139,0,15392,34298
+110486,California State University-Bakersfield,Bakersfield,CA,https://www.csub.edu/,public,8577,1554,0.9385,21816,26170
+110495,California State University-Stanislaus,Turlock,CA,https://www.csustan.edu/,public,8385,1269,0.9814,22010,26760
+110510,California State University-San Bernardino,San Bernardino,CA,https://www.csusb.edu/,public,15023,3127,0.9374,21844,26210
+110529,California State Polytechnic University-Pomona,Pomona,CA,https://www.cpp.edu/,public,25042,2381,0.7517,21467,26608
+110538,California State University-Chico,Chico,CA,https://www.csuchico.edu/,public,13631,1465,0.9272,22216,18166
+110547,California State University-Dominguez Hills,Carson,CA,https://www.csudh.edu/,public,12538,2550,0.933,21173,31147
+110556,California State University-Fresno,Fresno,CA,https://www.fresnostate.edu/,public,21605,2473,0.9526,21544,24096
+110565,California State University-Fullerton,Fullerton,CA,https://www.fullerton.edu/,public,38546,4902,0.9052,21272,27162
+110574,California State University-East Bay,Hayward,CA,https://www.csueastbay.edu/,public,9809,2417,0.9739,21313,29078
+110583,California State University-Long Beach,Long Beach,CA,https://www.csulb.edu/,public,35924,5921,0.4627,21658,31400
+110592,California State University-Los Angeles,Los Angeles,CA,https://www.calstatela.edu/,public,19562,3577,0.9125,20850,29156
+110608,California State University-Northridge,Northridge,CA,https://www.csun.edu/,public,32691,5557,0.9345,21170,29082
+110617,California State University-Sacramento,Sacramento,CA,https://www.csus.edu/,public,28350,3123,0.9399,22334,29214
+110635,University of California-Berkeley,Berkeley,CA,https://www.berkeley.edu/,public,33068,12812,0.1098,54800,30073
+110644,University of California-Davis,Davis,CA,https://ucdavis.edu/,public,32253,7792,0.4183,54948,25111
+110653,University of California-Irvine,Irvine,CA,https://www.uci.edu/,public,30197,7093,0.2857,53837,29989
+110662,University of California-Los Angeles,Los Angeles,CA,https://www.ucla.edu/,public,33475,13860,0.0897,53331,29275
+110671,University of California-Riverside,Riverside,CA,https://www.ucr.edu/,public,22593,3784,0.7639,53705,26523
+110680,University of California-San Diego,La Jolla,CA,https://www.ucsd.edu/,public,34948,9301,0.2671,54939,28540
+110699,University of California-San Francisco,San Francisco,CA,https://ucsf.edu/,public,,3007,,,
+110705,University of California-Santa Barbara,Santa Barbara,CA,https://www.ucsb.edu/,public,23113,2952,0.3297,54591,26998
+110714,University of California-Santa Cruz,Santa Cruz,CA,https://www.ucsc.edu/,public,17940,1998,0.6579,54187,30544
+110778,Sofia University,Palo Alto,CA,https://www.sofia.edu/,private for-profit,5,1140,,,
+111081,California Institute of the Arts,Valencia,CA,https://www.calarts.edu/,private nonprofit,860,409,0.3234,61354,32660
+111188,Cal Poly Maritime Academy,Vallejo,CA,https://maritime.calpoly.edu/,public,804,33,0.9501,23630,28320
+111948,Chapman University,Orange,CA,https://www.chapman.edu/,private nonprofit,7478,2047,0.6543,67894,21842
+111966,Charles R Drew University of Medicine and Science,Los Angeles,CA,https://www.cdrewu.edu/,private nonprofit,282,570,0.3874,23407,53113
+112075,Concordia University-Irvine,Irvine,CA,https://www.cui.edu/,private nonprofit,1536,2114,0.6599,44500,30860
+112127,Church Divinity School of the Pacific,Berkeley,CA,https://www.cdsp.edu/,private nonprofit,,40,,,
+112251,Claremont Graduate University,Claremont,CA,https://www.cgu.edu/,private nonprofit,,1771,,,
+112260,Claremont McKenna College,Claremont,CA,https://www.cmc.edu/,private nonprofit,1388,3,0.0959,72120,24890
+112525,Western University of Health Sciences,Pomona,CA,https://www.westernu.edu/,private nonprofit,,3665,,,
+113698,Dominican University of California,San Rafael,CA,https://www.dominican.edu/,private nonprofit,1114,786,0.835,53700,23867
+113704,Dominican School of Philosophy & Theology,Berkeley,CA,https://www.dspt.edu/,private nonprofit,,55,,,
+114549,Fielding Graduate University,Santa Barbara,CA,https://www.fielding.edu/,private nonprofit,,915,,,
+114585,Five Branches University,Santa Cruz,CA,https://www.fivebranches.edu/,private for-profit,,321,,,
+114734,Franciscan School of Theology,San Diego,CA,https://www.fst.edu/,private nonprofit,,89,,,
+114813,Fresno Pacific University,Fresno,CA,https://www.fresno.edu/,private nonprofit,1544,1334,0.6407,37760,16038
+114840,Fuller Theological Seminary,Pasadena,CA,https://www.fuller.edu/,private nonprofit,,1890,,,
+115083,Golden Gate University,San Francisco,CA,https://www.ggu.edu/,private nonprofit,259,2827,,,
+115214,Graduate Theological Union,Berkeley,CA,https://www.gtu.edu/,private nonprofit,,150,,,
+115746,Pacifica Graduate Institute,Santa Barbara CA,CA,https://www.pacifica.edu/,private for-profit,,833,,,
+115755,California State Polytechnic University-Humboldt,Arcata,CA,https://www.humboldt.edu/,public,5612,576,0.982,22144,20414
+117104,Life Pacific University,San Dimas,CA,https://lifepacific.edu/,private nonprofit,456,161,0.958,23224,30897
+117140,University of La Verne,La Verne,CA,https://www.laverne.edu/,private nonprofit,3050,1971,0.7117,49550,30968
+117168,Laguna College of Art and Design,Laguna Beach,CA,https://www.lcad.edu/,private nonprofit,746,29,0.9432,39376,32132
+117557,Lincoln University,Oakland,CA,https://lincolnuca.edu/,private nonprofit,204,232,,14050,11050
+117627,La Sierra University,Riverside,CA,https://lasierra.edu/,private nonprofit,1116,348,0.915,38862,31179
+117636,Loma Linda University,Loma Linda,CA,https://www.llu.edu/index.html,private nonprofit,909,3186,,21032,30035
+117672,Southern California University of Health Sciences,Whittier,CA,https://www.scuhs.edu/,private nonprofit,158,1279,,11100,50130
+117751,The Master's University and Seminary,Santa Clarita,CA,https://www.masters.edu/,private nonprofit,1622,952,0.8402,40910,28910
+117946,Loyola Marymount University,Los Angeles,CA,https://www.lmu.edu/,private nonprofit,7094,2906,0.4508,65857,33829
+119058,Middlebury Institute of International Studies at Monterey,Monterey,CA,https://www.middlebury.edu/institute/,private nonprofit,4,514,,,
+119173,Mount Saint Mary's University,Los Angeles,CA,https://www.msmu.edu/,private nonprofit,1719,581,0.7313,51052,28112
+119270,Musicians Institute,Hollywood,CA,https://www.mi.edu/,private for-profit,759,24,0.7795,34322,30897
+119605,National University,San Diego,CA,https://www.nu.edu/,private nonprofit,10794,10878,,13284,39589
+119678,Naval Postgraduate School,Monterey,CA,https://www.nps.edu/,public,,2441,,,
+119775,Newschool of Architecture and Design,San Diego,CA,https://www.newschoolarch.edu/,private for-profit,182,90,1,30561,36120
+120184,Notre Dame de Namur University,Belmont,CA,https://www.ndnu.edu/,private nonprofit,33,273,,,
+120403,Otis College of Art and Design,Los Angeles,CA,https://www.otis.edu/,private nonprofit,1223,43,0.8176,58143,33755
+120537,Hope International University,Fullerton,CA,https://www.hiu.edu/,private nonprofit,564,461,0.3298,38650,28908
+120698,Palo Alto University,Palo Alto,CA,https://www.paloaltou.edu/,private nonprofit,14,1051,,,
+120768,Pacific Oaks College,Pasadena,CA,https://www.pacificoaks.edu/,private nonprofit,312,756,0.3438,16780,45475
+120795,Pacific School of Religion,Berkeley,CA,https://www.psr.edu/,private nonprofit,,124,,,
+120883,University of the Pacific,Stockton,CA,https://www.pacific.edu/,private nonprofit,3204,3695,0.7132,58844,22955
+121150,Pepperdine University,Malibu,CA,https://www.pepperdine.edu/,private nonprofit,3553,5423,0.6286,72672,26590
+121309,Point Loma Nazarene University,San Diego,CA,https://www.pointloma.edu/,private nonprofit,3188,1511,0.8368,48450,30902
+121628,RAND School of Public Policy,Santa Monica,CA,https://www.rand.edu/,private nonprofit,,230,,,
+121691,University of Redlands,Redlands,CA,https://www.redlands.edu/,private nonprofit,2049,1038,0.8271,62682,24756
+122117,Dongguk University Los Angeles,Los Angeles,CA,https://www.dula.edu/,private nonprofit,,102,,,
+122296,Samuel Merritt University,Oakland,CA,https://www.samuelmerritt.edu/,private nonprofit,718,1191,,,
+122409,San Diego State University,San Diego,CA,https://www.sdsu.edu/,public,35377,5355,0.3619,25500,24822
+122436,University of San Diego,San Diego,CA,https://www.sandiego.edu/,private nonprofit,5671,3863,0.5238,62420,30888
+122506,San Francisco Conservatory of Music,San Francisco,CA,https://sfcm.edu/,private nonprofit,226,212,0.5491,58150,26068
+122597,San Francisco State University,San Francisco,CA,https://www.sfsu.edu/,public,18639,3119,0.9644,21644,29684
+122612,University of San Francisco,San Francisco,CA,https://www.usfca.edu/,private nonprofit,5287,3592,0.6171,62462,26666
+122728,William Jessup University,Rocklin,CA,https://www.jessup.edu/,private nonprofit,1294,548,0.9333,37150,30897
+122755,San Jose State University,San Jose,CA,https://www.sjsu.edu/,public,27601,9653,0.8461,22166,26560
+122931,Santa Clara University,Santa Clara,CA,https://www.scu.edu/,private nonprofit,6552,3151,0.48,63513,30963
+123095,Saybrook University,Pasadena,CA,https://www.saybrook.edu/,private nonprofit,,1057,,,
+123457,Simpson University,Redding,CA,https://www.simpsonu.edu/,private nonprofit,809,172,0.8603,40880,28850
+123554,Saint Mary's College of California,Moraga,CA,https://www.stmarys-ca.edu/,private nonprofit,1947,780,0.8653,59769,30897
+123572,Sonoma State University,Rohnert Park,CA,https://sonoma.edu/,public,5166,619,0.9343,22382,27774
+123633,South Baylo University,Anaheim,CA,https://southbaylo.edu/web,private nonprofit,,198,,,
+123651,Vanguard University of Southern California,Costa Mesa,CA,https://www.vanguard.edu/,private nonprofit,1933,286,0.6244,43400,30700
+123943,Marshall B Ketchum University,Fullerton,CA,https://www.ketchum.edu/,private nonprofit,,653,,,
+123952,Southern California Institute of Architecture,Los Angeles,CA,https://www.sciarc.edu/,private nonprofit,236,181,0.766,58960,27880
+123961,University of Southern California,Los Angeles,CA,https://www.usc.edu/,private nonprofit,20443,25936,0.0981,75162,23473
+124283,Claremont School of Theology,Los Angeles,CA,https://www.cst.edu/,private nonprofit,,213,,,
+125718,Westminster Theological Seminary in California,Escondido,CA,https://www.wscal.edu/,private nonprofit,,108,,,
+125763,Whittier College,Whittier,CA,https://www.whittier.edu/,private nonprofit,764,26,0.8079,52877,11800
+125897,Woodbury University,Burbank,CA,https://woodbury.edu/,private nonprofit,779,63,0.8165,48629,30897
+126012,The Wright Institute,Berkeley,CA,https://www.wi.edu/,private nonprofit,,518,,,
+126182,Adams State University,Alamosa,CO,https://www.adams.edu/,public,1250,1296,,22400,26160
+126562,University of Colorado Denver/Anschutz Medical Campus,Denver,CO,https://www.ucdenver.edu/,public,10519,9203,0.7468,30179,25508
+126580,University of Colorado Colorado Springs,Colorado Springs,CO,https://www.uccs.edu/,public,8697,2052,0.9735,24771,22068
+126614,University of Colorado Boulder,Boulder,CO,https://www.colorado.edu/,public,31939,6555,0.7808,47142,22926
+126678,Colorado College,Colorado Springs,CO,https://www.coloradocollege.edu/,private nonprofit,2014,25,0.1847,73566,20934
+126775,Colorado School of Mines,Golden,CO,https://www.mines.edu/,public,6155,1849,0.6069,47288,22398
+126818,Colorado State University-Fort Collins,Fort Collins,CO,https://colostate.edu/,public,25538,7875,0.8854,36113,22098
+126979,Denver Seminary,Littleton,CO,https://www.denverseminary.edu/,private nonprofit,,847,,,
+127060,University of Denver,Denver,CO,https://www.du.edu/,private nonprofit,6025,6199,0.7781,63246,22018
+127185,Fort Lewis College,Durango,CO,https://fortlewis.edu/,public,3079,152,0.773,22564,22740
+127273,Iliff School of Theology,Denver,CO,https://www.iliff.edu/,private nonprofit,,166,,,
+127556,Colorado Mesa University,Grand Junction,CO,https://www.coloradomesa.edu/,public,8143,312,0.8203,25986,17296
+127565,Metropolitan State University of Denver,Denver,CO,https://www.msudenver.edu/,public,15002,1179,0.988,31784,25296
+127653,Naropa University,Boulder,CO,https://www.naropa.edu/,private nonprofit,339,755,1,37700,23792
+127741,University of Northern Colorado,Greeley,CO,https://www.unco.edu/,public,5598,2389,0.8585,28370,21918
+127909,Red Rocks Community College,Lakewood,CO,https://www.rrcc.edu/,public,4889,97,,18056,25508
+127918,Regis University,Denver,CO,https://www.regis.edu/,private nonprofit,2627,1916,0.8646,47840,21298
+128106,Colorado State University Pueblo,Pueblo,CO,https://www.csupueblo.edu/,public,3042,1765,0.949,18610,22368
+128391,Western Colorado University,Gunnison,CO,https://www.western.edu/,public,1586,420,0.9971,24963,22248
+128498,Albertus Magnus College,New Haven,CT,https://www.albertus.edu/,private nonprofit,991,233,0.5931,43118,24776
+128744,University of Bridgeport,Bridgeport,CT,https://www.bridgeport.edu/,private nonprofit,1534,2268,0.8302,35760,
+128771,Central Connecticut State University,New Britain,CT,https://www.ccsu.edu/,public,7822,1827,0.7333,16550,17842
+129020,University of Connecticut,Storrs,CT,https://uconn.edu/,public,19835,8250,0.5239,44002,23322
+129215,Eastern Connecticut State University,Willimantic,CT,https://www.easternct.edu/,public,3418,181,0.8298,17508,14434
+129242,Fairfield University,Fairfield,CT,https://fairfield.edu/,private nonprofit,5373,1473,0.3329,60810,24370
+129491,Hartford International University for Religion and Peace,Hartford,CT,https://www.hartfordinternational.edu/,private nonprofit,,109,,,
+129525,University of Hartford,West Hartford,CT,https://www.hartford.edu/,private nonprofit,4146,1792,0.9575,50445,20400
+129534,Holy Apostles College and Seminary,Cromwell,CT,https://www.holyapostles.edu/,private nonprofit,216,452,,9580,21100
+129941,University of New Haven,West Haven,CT,https://www.newhaven.edu/,private nonprofit,4841,4326,0.6038,49320,20628
+130226,Quinnipiac University,Hamden,CT,https://www.qu.edu/,private nonprofit,6531,2867,0.7215,57700,20366
+130253,Sacred Heart University,Fairfield,CT,https://www.sacredheart.edu/,private nonprofit,7087,3818,0.6536,52410,19650
+130314,University of Saint Joseph,West Hartford,CT,https://www.usj.edu/,private nonprofit,838,959,0.7859,48686,15176
+130493,Southern Connecticut State University,New Haven,CT,https://www.southernct.edu/,public,6295,2125,0.9147,27378,15898
+130697,Wesleyan University,Middletown,CT,https://www.wesleyan.edu/,private nonprofit,3067,206,0.1649,73128,23418
+130776,Western Connecticut State University,Danbury,CT,https://www.wcsu.edu/,public,3511,602,0.8701,16901,18714
+130794,Yale University,New Haven,CT,https://www.yale.edu/,private nonprofit,6758,8750,0.0387,69900,25450
+130934,Delaware State University,Dover,DE,https://www.desu.edu/,public,4398,746,0.4658,21204,23958
+130943,University of Delaware,Newark,DE,https://www.udel.edu/,public,19071,4386,0.706,43220,17924
+130989,Goldey-Beacom College,Wilmington,DE,https://www.gbc.edu/,private nonprofit,691,304,0.8451,17160,23178
+131113,Wilmington University,New Castle,DE,https://www.wilmu.edu/,private nonprofit,7906,4888,,12930,19020
+131159,American University,Washington,DC,https://www.american.edu/,private nonprofit,7266,4845,0.6196,62242,27416
+131283,The Catholic University of America,Washington,DC,https://www.catholic.edu/,private nonprofit,3154,2066,0.8278,60414,23870
+131399,University of the District of Columbia,Washington,DC,https://www.udc.edu/,public,3351,592,,17180,25753
+131405,Pontifical Faculty of the Immaculate Conception at the Dominican House of Studies,Washington,DC,https://www.dhs.edu/,private nonprofit,,74,,,
+131450,Gallaudet University,Washington,DC,https://gallaudet.edu/,private nonprofit,812,460,0.5806,22120,28160
+131469,George Washington University,Washington,DC,https://www.gwu.edu/,private nonprofit,11182,13697,0.4709,70170,20750
+131496,Georgetown University,Washington,DC,https://www.georgetown.edu/,private nonprofit,7569,12198,0.1291,71338,
+131520,Howard University,Washington,DC,https://www.howard.edu/,private nonprofit,10108,3371,0.4134,38936,34232
+131876,Trinity Washington University,Washington,DC,https://www2.trinitydc.edu/,private nonprofit,1414,290,0.9952,27135,16950
+131973,Wesley Theological Seminary,Washington,DC,https://www.wesleyseminary.edu/,private nonprofit,,374,,,
+132471,Barry University,Miami,FL,https://www.barry.edu/,private nonprofit,2212,3593,0.7724,35600,23050
+132657,Lynn University,Boca Raton,FL,https://www.lynn.edu/,private nonprofit,2859,653,0.7347,46450,24866
+132842,Albizu University-Miami,Miami,FL,https://www.albizu.edu/,private nonprofit,287,531,0.7571,13818,68829
+132903,University of Central Florida,Orlando,FL,https://www.ucf.edu/,public,59146,10161,0.4011,24076,19842
+133465,South University-West Palm Beach,Royal Palm Beach,FL,"https://www.southuniversity.edu/west-palm-beach#location=West Palm Beach, FL",private for-profit,251,182,,18145,18817
+133553,Embry-Riddle Aeronautical University-Daytona Beach,Daytona Beach,FL,https://daytonabeach.erau.edu/,private nonprofit,7860,797,0.6481,46181,23372
+133650,Florida Agricultural and Mechanical University,Tallahassee,FL,https://www.famu.edu/,public,7582,1423,0.2056,17734,20084
+133669,Florida Atlantic University,Boca Raton,FL,https://www.fau.edu/,public,23757,6731,0.6613,17324,26806
+133872,AdventHealth University,Orlando,FL,https://www.ahu.edu/,private nonprofit,1361,454,,21780,29370
+133881,Florida Institute of Technology,Melbourne,FL,https://www.fit.edu/,private nonprofit,3404,5326,0.577,46669,20810
+133951,Florida International University,Miami,FL,https://www.fiu.edu/,public,39508,9530,0.5466,20204,23048
+133979,Florida Memorial University,Miami Gardens,FL,https://www.fmuniv.edu/,private nonprofit,1183,71,0.8526,20174,24525
+134079,Florida Southern College,Lakeland,FL,https://www.flsouthern.edu/,private nonprofit,2656,529,0.6442,46168,19732
+134097,Florida State University,Tallahassee,FL,https://www.fsu.edu/,public,32212,11169,0.2422,20116,20912
+134130,University of Florida,Gainesville,FL,https://www.ufl.edu/,public,35629,19738,0.242,30886,17800
+134237,Full Sail University,Winter Park,FL,https://www.fullsail.edu/,private for-profit,25777,1392,,27145,28572
+134945,Jacksonville University,Jacksonville,FL,https://www.ju.edu/index.php,private nonprofit,2930,1301,0.5694,49800,23631
+135081,Keiser University-Ft Lauderdale,Fort Lauderdale,FL,https://www.keiseruniversity.edu/,private nonprofit,17678,2817,0.9697,26016,26120
+135726,University of Miami,Coral Gables,FL,https://www.miami.edu/,private nonprofit,12913,6602,0.189,65430,33658
+136172,University of North Florida,Jacksonville,FL,https://www.unf.edu/,public,13359,2419,0.5324,20793,18407
+136215,Nova Southeastern University,Fort Lauderdale,FL,https://www.nova.edu/,private nonprofit,7240,13599,0.7321,40360,27524
+136330,Palm Beach Atlantic University,West Palm Beach,FL,https://www.pba.edu/,private nonprofit,2603,835,0.8199,42250,24145
+136701,Saint Vincent de Paul Regional Seminary,Boynton Beach,FL,https://www.svdp.edu/,private nonprofit,,143,,,
+136950,Rollins College,Winter Park,FL,https://www.rollins.edu/,private nonprofit,2631,406,0.4754,62950,18500
+137032,Saint Leo University,Saint Leo,FL,https://www.saintleo.edu/,private nonprofit,6721,2176,0.784,30750,17748
+137351,University of South Florida,Tampa,FL,https://www.usf.edu/,public,37207,11097,0.4319,18416,19692
+137476,St. Thomas University,Miami Gardens,FL,https://www.stu.edu/,private nonprofit,2214,3166,0.9791,35780,24995
+137546,Stetson University,DeLand,FL,https://www.stetson.edu/,private nonprofit,2297,1426,0.716,59690,20691
+137564,Southeastern University,Lakeland,FL,https://www.seu.edu/,private nonprofit,4813,1338,0.5298,33740,21180
+137847,The University of Tampa,Tampa,FL,https://www.ut.edu/,private nonprofit,10572,835,0.4034,35744,26130
+138354,University of West Florida,Pensacola,FL,https://uwf.edu/,public,9330,4852,0.5824,19241,19108
+138600,Agnes Scott College,Decatur,GA,https://www.agnesscott.edu/,private nonprofit,836,236,0.6215,52552,9339
+138947,Clark Atlanta University,Atlanta,GA,https://www.cau.edu/,private nonprofit,3603,634,0.6422,30270,18732
+139144,Berry College,Mount Berry,GA,https://www.berry.edu/,private nonprofit,2245,230,0.64,43086,15084
+139199,Brenau University,Gainesville,GA,https://www.brenau.edu/,private nonprofit,1029,1163,0.8778,35520,21885
+139311,Clayton  State University,Morrow,GA,https://www.clayton.edu/,public,4348,612,0.6845,16904,17410
+139348,Columbia Theological Seminary,Decatur,GA,https://www.ctsnet.edu/,private nonprofit,,127,,,
+139366,Columbus State University,Columbus,GA,https://www.columbusstate.edu/,public,5625,1790,0.9912,17946,19520
+139393,Covenant College,Lookout Mountain,GA,https://www.covenant.edu/,private nonprofit,939,13,0.8651,43668,18526
+139579,South University-Savannah,Savannah,GA,"https://www.southuniversity.edu/savannah#location=Savannah, GA",private for-profit,270,446,,18145,18817
+139658,Emory University,Atlanta,GA,https://www.emory.edu/,private nonprofit,7298,7768,0.1065,68056,25208
+139719,Fort Valley State University,Fort Valley,GA,https://www.fvsu.edu/,public,2684,198,0.6587,17220,19018
+139755,Georgia Institute of Technology-Main Campus,Atlanta,GA,https://www.gatech.edu/,public,18785,32772,0.1407,35092,22026
+139764,Georgia Southwestern State University,Americus,GA,https://gsw.edu/,public,2424,676,0.7517,16884,16140
+139861,Georgia College & State University,Milledgeville,GA,https://www.gcsu.edu/,public,5947,1091,0.7823,30062,20180
+139931,Georgia Southern University,Statesboro,GA,https://www.georgiasouthern.edu/,public,21790,3882,0.8789,18070,25918
+139940,Georgia State University,Atlanta,GA,https://www.gsu.edu/,public,26623,7529,0.5544,25320,25856
+139959,University of Georgia,Athens,GA,https://www.uga.edu/,public,32137,10747,0.377,32336,18314
+140234,LaGrange College,Lagrange,GA,https://www.lagrange.edu/,private nonprofit,636,162,0.6209,36280,17796
+140252,Life University,Marietta,GA,https://www.life.edu/,private nonprofit,893,1815,0.9303,15441,33768
+140340,Herzing University-Atlanta,Atlanta,GA,https://www.herzing.edu/,private nonprofit,387,48,0.9375,13820,
+140447,Mercer University,Macon,GA,https://www.mercer.edu/,private nonprofit,4500,4506,0.6889,43570,19528
+140562,Morehouse School of Medicine,Atlanta,GA,https://www.msm.edu/,private nonprofit,,967,,,
+140818,Piedmont University,Demorest,GA,https://www.piedmont.edu/,private nonprofit,1117,698,0.9328,32760,15824
+140872,Reinhardt University,Waleska,GA,https://www.reinhardt.edu/,private nonprofit,1066,104,0.6154,32700,20555
+140951,Savannah College of Art and Design,Savannah,GA,https://www.scad.edu/,private nonprofit,15243,2998,0.8298,42665,21978
+140960,Savannah State University,Savannah,GA,https://www.savannahstate.edu/,public,2833,227,,17102,11812
+140988,Shorter University,Rome,GA,https://www.shorter.edu/,private nonprofit,1028,115,0.9646,25216,18865
+141237,Truett McConnell University,Cleveland,GA,https://truett.edu/,private nonprofit,744,91,0.7826,28152,16208
+141264,Valdosta State University,Valdosta,GA,https://www.valdosta.edu/,public,6622,3096,0.7229,18172,19421
+141334,University of West Georgia,Carrollton,GA,https://www.westga.edu/,public,7520,5234,0.5161,18136,19442
+141486,Chaminade University of Honolulu,Honolulu,HI,https://www.chaminade.edu/,private nonprofit,1672,878,0.9143,31918,19938
+141565,University of Hawaii at Hilo,Hilo,HI,https://hilo.hawaii.edu/,public,2160,376,0.6063,21218,29890
+141574,University of Hawaii at Manoa,Honolulu,HI,https://manoa.hawaii.edu/,public,15029,4653,0.866,34434,26972
+141644,Hawaii Pacific University,Honolulu,HI,https://www.hpu.edu/,private nonprofit,2392,1388,0.8587,36734,24176
+142115,Boise State University,Boise,ID,https://www.boisestate.edu/,public,17674,3215,0.8721,28478,22127
+142276,Idaho State University,Pocatello,ID,https://www.isu.edu/,public,7583,2227,,28240,15581
+142285,University of Idaho,Moscow,ID,https://www.uidaho.edu/,public,7747,2712,0.7553,28636,18320
+142461,Northwest Nazarene University,Nampa,ID,https://www.nnu.edu/,private nonprofit,1024,592,0.6474,41990,19426
+142832,Adler University,Chicago,IL,https://www.adler.edu/,private nonprofit,9,1622,,,
+143048,School of the Art Institute of Chicago,Chicago,IL,https://www.saic.edu/,private nonprofit,2805,589,0.7747,58220,16820
+143084,Augustana College,Rock Island,IL,https://www.augustana.edu/,private nonprofit,2490,48,0.6268,53346,17336
+143118,Aurora University,Aurora,IL,https://aurora.edu/,private nonprofit,3974,1817,0.8085,29970,9840
+143233,Bethany Theological Seminary,Richmond,IN,https://www.bethanyseminary.edu/,private nonprofit,,61,,,
+143358,Bradley University,Peoria,IL,https://www.bradley.edu/,private nonprofit,3574,1181,0.7676,43850,16584
+143659,Catholic Theological Union at Chicago,Chicago,IL,https://www.ctu.edu/,private nonprofit,,210,,,
+143853,Midwestern University-Downers Grove,Downers Grove,IL,https://www.midwestern.edu/,private nonprofit,,2567,,,
+143978,The Chicago School at Chicago,Chicago,IL,https://www.thechicagoschool.edu/in-the-community/locations/,private nonprofit,21,1079,0.3448,,
+144005,Chicago State University,Chicago,IL,https://www.csu.edu/,public,1384,737,0.4326,13358,31270
+144014,Chicago Theological Seminary,Chicago,IL,https://www.ctschicago.edu/,private nonprofit,,215,,,
+144050,University of Chicago,Chicago,IL,https://www.uchicago.edu/,private nonprofit,7569,10968,0.0448,73962,
+144281,Columbia College Chicago,Chicago,IL,https://www.colum.edu/,private nonprofit,5368,148,0.8946,37344,30720
+144351,Concordia University-Chicago,River Forest,IL,https://www.cuchicago.edu/,private nonprofit,1323,3402,0.9279,38798,14650
+144740,DePaul University,Chicago,IL,https://www.depaul.edu/,private nonprofit,14090,7022,0.7589,47676,24498
+144892,Eastern Illinois University,Charleston,IL,https://www.eiu.edu/,public,4188,1720,0.6535,17261,15254
+144962,Elmhurst University,Elmhurst,IL,https://www.elmhurst.edu/,private nonprofit,3006,784,0.7364,45858,22534
+145336,Governors State University,University Park,IL,https://www.govst.edu/,public,2556,1825,0.4827,13124,17229
+145558,Rosalind Franklin University of Medicine and Science,North Chicago,IL,https://www.rosalindfranklin.edu/,private nonprofit,,2021,,,
+145600,University of Illinois Chicago,Chicago,IL,https://www.uic.edu/,public,22170,11411,0.7735,30754,22426
+145619,Benedictine University,Lisle,IL,https://ben.edu/,private nonprofit,1942,945,0.9523,37650,21164
+145637,University of Illinois Urbana-Champaign,Champaign,IL,https://www.illinois.edu/,public,36258,22098,0.4237,36706,
+145725,Illinois Institute of Technology,Chicago,IL,https://www.iit.edu/,private nonprofit,2833,5699,0.5493,53398,23140
+145813,Illinois State University,Normal,IL,https://illinoisstate.edu/,public,19057,2439,0.8815,28218,20690
+146339,Judson University,Elgin,IL,https://www.judsonu.edu/,private nonprofit,708,242,0.4759,31810,13270
+146481,Lake Forest College,Lake Forest,IL,https://www.lakeforest.edu/,private nonprofit,1813,23,0.5681,58902,17598
+146612,Lewis University,Romeoville,IL,https://www.lewisu.edu/,private nonprofit,4015,2685,0.7129,40700,15310
+146719,Loyola University Chicago,Chicago,IL,https://www.luc.edu/,private nonprofit,11737,4846,0.816,56060,19388
+146728,Lutheran School of Theology at Chicago,Chicago,IL,https://www.lstc.edu/,private nonprofit,,101,,,
+146755,Trinity College of Nursing & Health Sciences,Rock Island,IL,https://www.trinitycollegeqc.edu/,private nonprofit,56,9,,,
+146977,McCormick Theological Seminary,Chicago,IL,https://www.mccormick.edu/,private nonprofit,,125,,,
+147013,McKendree University,Lebanon,IL,https://www.mckendree.edu/,private nonprofit,1752,635,0.7172,35430,14797
+147031,Meadville Theological School of Lombard College,Chicago,IL,https://www.meadville.edu/,private nonprofit,,62,,,
+147129,Methodist College,Peoria,IL,https://www.methodistcol.edu/,private nonprofit,245,22,0.3889,18318,32083
+147244,Millikin University,Decatur,IL,https://millikin.edu/,private nonprofit,1382,91,0.6668,26928,17453
+147369,Moody Bible Institute,Chicago,IL,https://www.moody.edu/,private nonprofit,1510,655,0.8269,16314,21306
+147536,National Louis University,Chicago,IL,https://www.nl.edu/,private nonprofit,4406,4444,0.9505,13020,21300
+147590,National University of Health Sciences,Lombard,IL,https://www.nuhs.edu/,private nonprofit,13,490,,,
+147660,North Central College,Naperville,IL,https://northcentralcollege.edu/,private nonprofit,2428,549,0.7733,47340,20584
+147679,North Park University,Chicago,IL,https://www.northpark.edu/,private nonprofit,1818,716,0.6851,38250,15230
+147697,Northern Baptist Theological Seminary,Lisle,IL,https://www.seminary.edu/,private nonprofit,,315,,,
+147703,Northern Illinois University,Dekalb,IL,https://www.niu.edu/,public,11301,4066,0.6979,13792,18964
+147767,Northwestern University,Evanston,IL,https://www.northwestern.edu/,private nonprofit,9201,14457,0.0769,70589,27354
+147776,Northeastern Illinois University,Chicago,IL,https://www.neiu.edu/,public,3982,1508,0.746,22581,11478
+147828,Olivet Nazarene University,Bourbonnais,IL,https://www.olivet.edu/,private nonprofit,2603,628,0.5586,41120,20030
+148131,Quincy University,Quincy,IL,https://www.quincy.edu/,private nonprofit,1010,138,0.5093,38400,
+148405,Rockford University,Rockford,IL,https://www.rockford.edu/,private nonprofit,972,258,0.9291,39640,14950
+148487,Roosevelt University,Chicago,IL,https://www.roosevelt.edu/,private nonprofit,2849,1413,0.9716,23154,17936
+148496,Dominican University,River Forest,IL,https://www.dom.edu/,private nonprofit,2561,1113,0.9032,40608,15380
+148511,Rush University,Chicago,IL,https://www.rushu.rush.edu/,private nonprofit,138,2631,,,
+148584,University of St Francis,Joliet,IL,https://www.stfrancis.edu/,private nonprofit,1223,1731,0.6529,38900,12120
+148627,Saint Xavier University,Chicago,IL,https://www.sxu.edu/,private nonprofit,3096,387,0.843,39080,14590
+148654,University of Illinois Springfield,Springfield,IL,https://www.uis.edu/,public,2263,2319,0.8588,22795,
+148885,University of Saint Mary of the Lake,Mundelein,IL,https://usml.edu/,private nonprofit,,200,,,
+148982,Spertus College,Chicago,IL,https://www.spertus.edu/,private nonprofit,,89,,,
+149222,Southern Illinois University-Carbondale,Carbondale,IL,https://siu.edu/,public,8494,3237,0.8688,13544,16856
+149231,Southern Illinois University Edwardsville,Edwardsville,IL,https://www.siue.edu/,public,8750,2948,0.975,13299,18176
+149505,Trinity Christian College,Palos Heights,IL,https://www.trnty.edu/,private nonprofit,820,29,0.8492,21205,15100
+149514,Trinity International University-Illinois,Deerfield,IL,https://www.tiu.edu/,private nonprofit,55,814,1,12210,15600
+149639,VanderCook College of Music,Chicago,IL,https://www.vandercook.edu/,private nonprofit,76,216,0.8947,31840,13200
+149772,Western Illinois University,Macomb,IL,https://www.wiu.edu/,public,4410,1807,0.7118,15466,16638
+149781,Wheaton College,Wheaton,IL,https://www.wheaton.edu/,private nonprofit,2121,724,0.874,47770,19020
+150066,Anderson University,Anderson,IN,https://anderson.edu/,private nonprofit,1057,136,0.7934,38900,17700
+150136,Ball State University,Muncie,IN,https://www.bsu.edu/,public,13988,5900,0.855,29630,16698
+150145,Bethel University,Mishawaka,IN,https://betheluniversity.edu/,private nonprofit,1008,102,0.9766,35380,19280
+150163,Butler University,Indianapolis,IN,https://www.butler.edu/,private nonprofit,4317,1257,0.8508,49890,23470
+150172,Calumet College of Saint Joseph,Whiting,IN,https://www.ccsj.edu/,private nonprofit,529,128,,24820,12132
+150215,Christian Theological Seminary,Indianapolis,IN,https://www.cts.edu/,private nonprofit,,151,,,
+150288,Concordia Theological Seminary,Fort Wayne,IN,https://ctsfw.edu/,private nonprofit,,279,,,
+150455,Earlham College,Richmond,IN,https://earlham.edu/,private nonprofit,670,57,0.7311,55814,13159
+150534,University of Evansville,Evansville,IN,https://www.evansville.edu/,private nonprofit,1539,372,0.776,46014,22152
+150604,Franklin College,Franklin,IN,https://www.franklincollege.edu/,private nonprofit,900,54,0.698,40010,23450
+150668,Goshen College,Goshen,IN,https://www.goshen.edu/,private nonprofit,773,67,0.8407,40060,14320
+150677,Grace College and Theological Seminary,Winona Lake,IN,https://www.grace.edu/,private nonprofit,1464,509,0.8215,32412,13200
+150941,Huntington University,Huntington,IN,https://www.huntington.edu/,private nonprofit,1082,188,0.7564,33144,12006
+151102,Purdue University Fort Wayne,Fort Wayne,IN,https://www.pfw.edu/,public,5484,717,0.8389,23573,18603
+151111,Indiana University-Indianapolis,Indianapolis,IN,https://indianapolis.iu.edu/,public,13830,8030,0.7637,35227,18946
+151263,University of Indianapolis,Indianapolis,IN,https://uindy.edu/,private nonprofit,3005,1397,0.665,38308,19718
+151290,Indiana Institute of Technology,Fort Wayne,IN,https://www.indianatech.edu/,private nonprofit,1441,1120,0.7039,32459,19932
+151306,University of Southern Indiana,Evansville,IN,https://www.usi.edu/,public,5292,1888,0.9581,23632,17620
+151324,Indiana State University,Terre Haute,IN,https://indianastate.edu/,public,6188,1671,0.8077,22926,16772
+151333,Indiana University-Kokomo,Kokomo,IN,https://kokomo.iu.edu/,public,2352,216,0.8648,23032,16614
+151342,Indiana University-South Bend,South Bend,IN,https://southbend.iu.edu/,public,3933,548,0.8384,23032,16614
+151351,Indiana University-Bloomington,Bloomington,IN,https://bloomington.iu.edu/,public,37806,10331,0.7821,42295,18778
+151360,Indiana University-Northwest,Gary,IN,https://northwest.iu.edu/,public,2661,263,0.7339,23032,16614
+151379,Indiana University-Southeast,New Albany,IN,https://southeast.iu.edu/,public,3170,460,0.8446,23032,16614
+151388,Indiana University-East,Richmond,IN,https://east.iu.edu/,public,2589,252,0.6722,23032,16614
+151777,Manchester University,North Manchester,IN,https://www.manchester.edu/,private nonprofit,936,288,0.7106,38594,11626
+151786,Marian University,Indianapolis,IN,https://www.marian.edu/,private nonprofit,2266,1108,0.9546,42100,16466
+151801,Indiana Wesleyan University-Marion,Marion,IN,https://www.indwes.edu/,private nonprofit,1974,129,0.8894,33314,11116
+151865,Anabaptist Mennonite Biblical Seminary,Elkhart,IN,https://www.ambs.edu/,private nonprofit,,145,,,
+152080,University of Notre Dame,Notre Dame,IN,https://www.nd.edu/,private nonprofit,8818,4162,0.1127,67607,21638
+152318,Rose-Hulman Institute of Technology,Terre Haute,IN,https://www.rose-hulman.edu/,private nonprofit,2309,19,0.7686,60850,23967
+152336,University of Saint Francis-Fort Wayne,Fort Wayne,IN,https://www.sf.edu/,private nonprofit,1567,196,0.9597,37550,17144
+152381,Saint Mary-of-the-Woods College,Saint Mary of the Woods,IN,https://www.smwc.edu/,private nonprofit,853,301,0.7239,35340,18848
+152390,Saint Mary's College,Notre Dame,IN,https://www.saintmarys.edu/,private nonprofit,1458,96,0.7597,55093,16100
+152451,Saint Meinrad School of Theology,St. Meinrad,IN,https://www.saintmeinrad.edu/,private nonprofit,,183,,,
+152530,Taylor University,Upland,IN,https://www.taylor.edu/,private nonprofit,2025,45,0.7353,41350,14030
+152567,Trine University,Angola,IN,https://www.trine.edu/,private nonprofit,2324,273,0.8548,37480,13300
+152600,Valparaiso University,Valparaiso,IN,https://www.valpo.edu/,private nonprofit,2083,456,0.8943,50390,15870
+152798,Allen College,Waterloo,IA,https://www.allencollege.edu/,private nonprofit,261,222,,,
+152992,Briar Cliff University,Sioux City,IA,https://www.briarcliff.edu/,private nonprofit,624,181,,39064,23077
+153001,Buena Vista University,Storm Lake,IA,https://www.bvu.edu/,private nonprofit,1366,454,0.7761,43052,20882
+153126,Clarke University,Dubuque,IA,https://www.clarke.edu/,private nonprofit,742,147,0.7183,42420,17970
+153269,Drake University,Des Moines,IA,https://www.drake.edu/,private nonprofit,2543,1760,0.6385,52130,14721
+153278,University of Dubuque,Dubuque,IA,https://www.dbq.edu/,private nonprofit,1440,317,0.8863,44190,19870
+153375,Grand View University,Des Moines,IA,https://www.grandview.edu/,private nonprofit,1486,356,0.9909,36136,21258
+153603,Iowa State University,Ames,IA,https://www.iastate.edu/,public,25367,4752,0.8866,30140,14104
+153658,University of Iowa,Iowa City,IA,https://uiowa.edu/,public,22264,8041,0.8362,33710,19228
+153825,Loras College,Dubuque,IA,https://www.loras.edu/,private nonprofit,1083,66,0.9986,41418,13102
+153861,Maharishi International University,Fairfield,IA,https://www.miu.edu/,private nonprofit,922,1670,0.957,18530,17000
+154004,Morningside University,Sioux City,IA,https://www.morningside.edu/,private nonprofit,1163,884,0.7104,41190,18604
+154013,Mount Mercy University,Cedar Rapids,IA,https://www.mtmercy.edu/,private nonprofit,1107,278,0.8252,42772,21500
+154095,University of Northern Iowa,Cedar Falls,IA,https://www.uni.edu/,public,7529,1567,0.9274,22359,13906
+154101,Northwestern College,Orange City,IA,https://www.nwciowa.edu/,private nonprofit,1175,521,0.8036,38360,16280
+154156,Des Moines University-Osteopathic Medical Center,West Des Moines,IA,https://www.dmu.edu/,private nonprofit,,1534,,,
+154235,Saint Ambrose University,Davenport,IA,https://www.sau.edu/,private nonprofit,1916,559,0.7733,38113,17964
+154536,Wartburg Theological Seminary,Dubuque,IA,https://www.wartburgseminary.edu/,private nonprofit,,161,,,
+154712,Benedictine College,Atchison,KS,https://www.benedictine.edu/,private nonprofit,2272,132,0.9812,37750,15550
+155025,Emporia State University,Emporia,KS,https://www.emporia.edu/,public,2239,2161,0.9771,15539,16095
+155061,Fort Hays State University,Hays,KS,https://www.fhsu.edu/,public,9733,2706,0.9026,18433,15604
+155089,Friends University,Wichita,KS,https://www.friends.edu/,private nonprofit,1048,413,0.5522,35685,22778
+155317,University of Kansas,Lawrence,KS,https://ku.edu/,public,21217,7707,0.9348,31332,16759
+155335,Newman University,Wichita,KS,https://www.newmanu.edu/,private nonprofit,851,410,0.7398,37000,19432
+155399,Kansas State University,Manhattan,KS,https://www.k-state.edu/,public,15142,4645,0.8169,29533,13786
+155520,MidAmerica Nazarene University,Olathe,KS,https://www.mnu.edu/,private nonprofit,983,334,0.788,38620,25534
+155627,Ottawa University-Ottawa,Ottawa,KS,https://www.ottawa.edu/,private nonprofit,870,129,0.8296,36650,20554
+155636,Ottawa University-Kansas City,Overland Park,KS,https://www.ottawa.edu/,private nonprofit,219,307,,,
+155681,Pittsburg State University,Pittsburg,KS,https://www.pittstate.edu/,public,4210,1283,0.8942,19943,18384
+155812,University of Saint Mary,Leavenworth,KS,https://www.stmary.edu/,private nonprofit,925,435,0.8663,36780,16562
+155900,Southwestern College,Winfield,KS,https://www.sckans.edu/,private nonprofit,924,103,0.7555,40814,19698
+155973,Tabor College,Hillsboro,KS,https://tabor.edu/,private nonprofit,494,82,0.6458,36950,17915
+156082,Washburn University,Topeka,KS,https://www.washburn.edu/,public,4562,702,,10256,16045
+156125,Wichita State University,Wichita,KS,https://www.wichita.edu/,public,10780,3376,0.9395,20613,17790
+156222,Asbury Theological Seminary,Wilmore,KY,https://www.asburyseminary.edu/,private nonprofit,,1689,,,
+156286,Bellarmine University,Louisville,KY,https://www.bellarmine.edu/,private nonprofit,2161,646,0.8611,50490,18682
+156365,Campbellsville University,Campbellsville,KY,https://www.campbellsville.edu/,private nonprofit,2840,3988,0.7974,29618,19702
+156541,University of the Cumberlands,Williamsburg,KY,https://www.ucumberlands.edu/,private nonprofit,6941,14508,0.9881,9875,21773
+156620,Eastern Kentucky University,Richmond,KY,https://www.eku.edu/,public,12318,2225,0.7761,12300,17550
+157058,Kentucky State University,Frankfort,KY,https://www.kysu.edu/,public,1309,227,0.9608,14147,23595
+157085,University of Kentucky,Lexington,KY,https://www.uky.edu/,public,24763,9175,0.9294,35164,21532
+157216,Lindsey Wilson University,Columbia,KY,https://www.lindsey.edu/,private nonprofit,1585,2471,,28392,20243
+157289,University of Louisville,Louisville,KY,https://www.louisville.edu/,public,14727,5979,0.7941,29736,22774
+157298,Louisville Presbyterian Theological Seminary,Louisville,KY,https://www.lpts.edu/,private nonprofit,,103,,,
+157386,Morehead State University,Morehead,KY,https://www.moreheadstate.edu/,public,4578,533,0.7721,15614,21574
+157401,Murray State University,Murray,KY,https://www.murraystate.edu/,public,6688,2169,0.8568,20676,17560
+157447,Northern Kentucky University,Highland Heights,KY,https://www.nku.edu/,public,8246,5184,0.6765,22752,20288
+157748,The Southern Baptist Theological Seminary,Louisville,KY,https://www.sbts.edu/,private nonprofit,848,3283,0.5587,11476,5410
+157757,Spalding University,Louisville,KY,https://www.spalding.edu/,private nonprofit,583,835,0.9945,30450,29450
+157793,Sullivan University,Louisville,KY,https://www.sullivan.edu/,private for-profit,2026,413,,17370,18624
+157809,Thomas More University,Crestview Hills,KY,https://www.thomasmore.edu/,private nonprofit,1293,224,0.9035,41400,18094
+157863,Union Commonwealth University,Barbourville,KY,https://www.unionky.edu/,private nonprofit,746,549,0.6315,31809,13861
+157951,Western Kentucky University,Bowling Green,KY,https://www.wku.edu/,public,12155,2140,0.9387,27000,20443
+158477,Centenary College of Louisiana,Shreveport,LA,https://www.centenary.edu/,private nonprofit,685,19,0.5574,43450,19500
+159009,Grambling State University,Grambling,LA,https://www.gram.edu/,public,4164,837,0.4486,16795,18047
+159373,Louisiana State University Health Sciences Center-New Orleans,New Orleans,LA,https://www.lsuhsc.edu/,public,862,1888,,,
+159391,Louisiana State University and Agricultural & Mechanical College,Baton Rouge,LA,https://www.lsu.edu/,public,30594,7463,0.7333,29228,26418
+159416,Louisiana State University-Shreveport,Shreveport,LA,https://www.lsus.edu/,public,2153,8098,0.5055,7952,19758
+159568,Louisiana Christian University,Pineville,LA,https://www.lcuniversity.edu/,private nonprofit,672,173,0.7719,22304,17238
+159647,Louisiana Tech University,Ruston,LA,https://www.latech.edu/,public,8312,992,0.864,17475,18615
+159656,Loyola University New Orleans,New Orleans,LA,https://www.loyno.edu/,private nonprofit,2812,1243,0.9305,51664,21149
+159717,McNeese State University,Lake Charles,LA,https://www.mcneese.edu/,public,5005,573,0.7827,10584,19785
+159939,University of New Orleans,New Orleans,LA,https://new.uno.edu/,public,4638,1082,0.7431,14308,19785
+159948,New Orleans Baptist Theological Seminary,New Orleans,LA,https://www.nobts.edu/,private nonprofit,865,1484,,12520,29500
+159966,Nicholls State University,Thibodaux,LA,https://www.nicholls.edu/,public,4737,525,0.908,9834,19859
+159993,University of Louisiana at Monroe,Monroe,LA,https://www.ulm.edu/,public,5022,1840,0.8475,13467,19837
+160038,Northwestern State University of Louisiana,Natchitoches,LA,https://www.nsula.edu/,public,5519,901,0.9254,20158,19785
+160074,Franciscan Missionaries of Our Lady University,Baton Rouge,LA,https://www.franu.edu/,private nonprofit,821,330,0.987,16553,25028
+160612,Southeastern Louisiana University,Hammond,LA,https://www.southeastern.edu/,public,9514,1234,0.9931,21521,20121
+160621,Southern University and A & M College,Baton Rouge,LA,https://www.subr.edu/,public,5519,1414,0.3512,17308,19613
+160630,Southern University at New Orleans,New Orleans,LA,https://www.suno.edu/,public,1055,289,0.789,17310,19785
+160658,University of Louisiana at Lafayette,Lafayette,LA,https://www.louisiana.edu/,public,12428,2233,0.8701,25188,21999
+160755,Tulane University of Louisiana,New Orleans,LA,https://tulane.edu/,private nonprofit,7767,5118,0.1398,71998,23910
+160904,Xavier University of Louisiana,New Orleans,LA,https://www.xula.edu/,private nonprofit,2628,530,0.6904,30298,20590
+161226,University of Maine at Farmington,Farmington,ME,https://www.umf.maine.edu/,public,1140,423,0.9672,24798,14434
+161253,University of Maine,Orono,ME,https://www.umaine.edu/,public,8496,2428,0.9664,37910,17384
+161457,University of New England,Biddeford,ME,https://www.une.edu/,private nonprofit,2135,2689,0.9163,45900,18060
+161509,Maine College of Art & Design,Portland,ME,https://www.meca.edu/,private nonprofit,415,58,0.7606,44358,15950
+161554,University of Southern Maine,Portland,ME,https://usm.maine.edu/,public,4222,2079,0.7923,31080,22186
+161563,Thomas College,Waterville,ME,https://www.thomas.edu/,private nonprofit,647,109,0.963,32654,16158
+161572,Unity Environmental University,New Gloucester,ME,https://unity.edu/,private nonprofit,6483,658,,12640,10680
+161873,University of Baltimore,Baltimore,MD,https://www.ubalt.edu/,public,1133,1755,0.7874,24474,26624
+162007,Bowie State University,Bowie,MD,https://www.bowiestate.edu/,public,5043,1217,0.7241,20464,16428
+162210,Washington Adventist University,Takoma Park,MD,https://www.wau.edu/,private nonprofit,452,99,0.4618,26604,8300
+162283,Coppin State University,Baltimore,MD,https://www.coppin.edu/,public,1844,303,0.4583,14482,24426
+162584,Frostburg State University,Frostburg,MD,https://www.frostburg.edu/,public,2909,682,0.8918,26356,18380
+162654,Goucher College,Baltimore,MD,https://www.goucher.edu/,private nonprofit,964,478,0.7771,55300,15000
+162760,Hood College,Frederick,MD,https://www.hood.edu/,private nonprofit,1194,903,0.7777,49380,20340
+162928,Johns Hopkins University,Baltimore,MD,https://www.jhu.edu/,private nonprofit,5693,23854,0.0644,67170,19039
+163046,Loyola University Maryland,Baltimore,MD,https://www.loyola.edu/,private nonprofit,3869,1016,0.7549,59150,12320
+163259,University of Maryland Baltimore,Baltimore,MD,https://www.umaryland.edu/,public,958,5676,,,
+163268,University of Maryland-Baltimore County,Baltimore,MD,https://umbc.edu/,public,10701,3139,0.7243,32735,24419
+163286,University of Maryland-College Park,College Park,MD,https://www.umd.edu/,public,30760,10592,0.4479,42053,22892
+163295,Maryland Institute College of Art,Baltimore,MD,https://www.mica.edu/,private nonprofit,1189,496,0.7679,56800,25790
+163338,University of Maryland Eastern Shore,Princess Anne,MD,https://wwwcp.umes.edu/,public,2391,701,0.9641,20911,21420
+163453,Morgan State University,Baltimore,MD,https://www.morgan.edu/,public,9019,1712,0.8223,19456,27406
+163462,Mount St. Mary's University,Emmitsburg,MD,https://msmary.edu/,private nonprofit,1768,578,0.7381,50200,13670
+163532,Ner Israel Rabbinical College,Pikesville,MD,https://nirc.edu/,private nonprofit,280,169,0.6566,11200,21290
+163578,Notre Dame of Maryland University,Baltimore,MD,https://www.ndm.edu/,private nonprofit,709,1079,0.8216,45275,19225
+163851,Salisbury University,Salisbury,MD,https://www.salisbury.edu/,public,6057,737,0.8747,22810,19690
+163912,St. Mary's College of Maryland,St. Mary's City,MD,https://www.smcm.edu/,public,1603,14,0.6863,32244,18491
+163976,St. John's College,Annapolis,MD,https://www.sjc.edu/,private nonprofit,471,112,0.5524,42317,15760
+164076,Towson University,Towson,MD,https://www.towson.edu/,public,16136,3137,0.8197,31332,21336
+164173,Stevenson University,Owings Mills,MD,https://www.stevenson.edu/,private nonprofit,3102,578,0.7891,41278,20264
+164270,McDaniel College,Westminster,MD,https://www.mcdaniel.edu/,private nonprofit,1617,1248,0.7793,54125,22331
+164368,Hult International Business School,Cambridge,MA,https://www.hult.edu/,private nonprofit,618,1390,0.6048,58860,24400
+164447,American International College,Springfield,MA,https://www.aic.edu/,private nonprofit,1017,830,0.9957,45530,9588
+164562,Assumption University,Worcester,MA,https://www.assumption.edu/,private nonprofit,1669,324,0.8298,53420,19144
+164580,Babson College,Wellesley,MA,https://www.babson.edu/,private nonprofit,2728,1139,0.1709,58560,25746
+164632,Bay Path University,Longmeadow,MA,https://www.baypath.edu/,private nonprofit,1108,1428,0.852,39061,18200
+164739,Bentley University,Waltham,MA,https://www.bentley.edu/,private nonprofit,4474,807,0.4505,63390,23680
+164748,Berklee College of Music,Boston,MA,https://www.berklee.edu/,private nonprofit,7468,820,0.4353,54000,25680
+164872,Boston Architectural College,Boston,MA,https://www.the-bac.edu/,private nonprofit,280,533,,30216,26500
+164915,Boston Graduate School of Psychoanalysis Inc,Brookline,MA,https://www.bgsp.edu/,private nonprofit,,169,,,
+164924,Boston College,Chestnut Hill,MA,https://www.bc.edu/,private nonprofit,10085,5118,0.1643,73508,19444
+164988,Boston University,Boston,MA,https://www.bu.edu/,private nonprofit,18248,18932,0.1111,71372,23055
+165015,Brandeis University,Waltham,MA,https://www.brandeis.edu/,private nonprofit,3618,1573,0.405,70957,16511
+165024,Bridgewater State University,Bridgewater,MA,https://www.bridgew.edu/,public,7829,1457,0.8781,18334,23005
+165167,Cambridge College,Boston,MA,https://www.cambridgecollege.edu/,private nonprofit,532,1189,,14778,16200
+165334,Clark University,Worcester,MA,https://www.clarku.edu/,private nonprofit,2214,1659,0.3954,61140,15650
+165495,Conway School of Landscape Design,Northampton,MA,https://www.csld.edu/,private nonprofit,,17,,,
+165529,Curry College,Milton,MA,https://www.curry.edu/,private nonprofit,1780,186,0.8765,49420,14250
+165662,Emerson College,Boston,MA,https://www.emerson.edu/,private nonprofit,3870,1355,0.5131,59044,22731
+165699,Endicott College,Beverly,MA,https://www.endicott.edu/,private nonprofit,3125,1200,0.7121,42650,21016
+165820,Fitchburg State University,Fitchburg,MA,https://www.fitchburgstate.edu/,public,2752,2865,0.8693,17966,14648
+165866,Framingham State University,Framingham,MA,https://www.framingham.edu/,public,2566,1220,0.8361,18300,20218
+165936,Gordon College,Wenham,MA,https://www.gordon.edu/,private nonprofit,1278,281,0.6923,34300,16950
+165945,Gordon-Conwell Theological Seminary,South Hamilton,MA,https://www.gordonconwell.edu/,private nonprofit,,1352,,,
+166027,Harvard University,Cambridge,MA,https://www.harvard.edu/,private nonprofit,7601,21415,0.0365,64796,
+166045,Hebrew College,Newton,MA,https://hebrewcollege.edu/,private nonprofit,0,90,,,
+166054,Hellenic College-Holy Cross Greek Orthodox School of Theology,Brookline,MA,https://www.hchc.edu/,private nonprofit,64,188,0.7963,22490,21200
+166391,Lasell University,Newton,MA,https://www.lasell.edu/,private nonprofit,1226,375,0.8122,28392,10608
+166452,Lesley University,Cambridge,MA,https://www.lesley.edu/,private nonprofit,1122,1328,0.9687,35822,15650
+166489,Longy School of Music of Bard College,Cambridge,MA,https://longy.edu/,private nonprofit,10,307,,,
+166513,University of Massachusetts-Lowell,Lowell,MA,https://www.uml.edu/,public,11434,4476,0.8304,37460,11164
+166629,University of Massachusetts-Amherst,Amherst,MA,https://www.umass.edu/,public,23671,7806,0.5973,41759,19366
+166638,University of Massachusetts-Boston,Boston,MA,https://www.umb.edu/,public,11512,3437,0.8378,39365,19030
+166656,Massachusetts College of Pharmacy and Health Sciences,Boston,MA,https://www.mcphs.edu/,private nonprofit,3451,2476,0.8521,42480,27896
+166674,Massachusetts College of Art and Design,Boston,MA,https://massart.edu/,public,1831,118,0.7627,44700,20510
+166683,Massachusetts Institute of Technology,Cambridge,MA,https://web.mit.edu/,private nonprofit,4535,7351,0.0455,64730,24610
+166708,University of Massachusetts Chan Medical School,Worcester,MA,https://www.umassmed.edu/,public,,1489,,,
+166717,William James College,Newton,MA,https://www.williamjames.edu/,private nonprofit,39,928,,,
+166850,Merrimack College,North Andover,MA,https://www.merrimack.edu/,private nonprofit,3916,1760,0.7002,55852,20400
+166869,MGH Institute of Health Professions,Boston,MA,https://www.mghihp.edu/,private nonprofit,164,1309,,,
+167057,The New England Conservatory of Music,Boston,MA,https://necmusic.edu/,private nonprofit,393,432,0.411,63410,24440
+167288,Massachusetts College of Liberal Arts,North Adams,MA,https://www.mcla.edu/,public,713,102,0.8974,21693,13535
+167358,Northeastern University,Boston,MA,https://www.northeastern.edu/,private nonprofit,17326,15121,0.0522,69289,24848
+167394,College of Our Lady of the Elms,Chicopee,MA,https://www.elms.edu/,private nonprofit,949,266,0.8526,44626,16192
+167598,Regis College,Weston,MA,https://www.regiscollege.edu/,private nonprofit,956,1530,0.6978,51420,22748
+167677,Saint John's Seminary,Brighton,MA,https://www.sjs.edu/,private nonprofit,7,63,,31561,22500
+167729,Salem State University,Salem,MA,https://www.salemstate.edu/,public,4291,1363,0.9588,20117,16960
+167783,Simmons University,Boston,MA,https://www.simmons.edu/,private nonprofit,1670,2991,0.6998,48240,18310
+167835,Smith College,Northampton,MA,https://www.smith.edu/,private nonprofit,2544,308,0.21,67448,15040
+167899,Springfield College,Springfield,MA,https://springfield.edu/,private nonprofit,1751,836,0.7189,46700,19746
+167987,University of Massachusetts-Dartmouth,North Dartmouth,MA,https://www.umassd.edu/,public,5221,2237,0.9064,33782,14377
+167996,Stonehill College,Easton,MA,https://www.stonehill.edu/,private nonprofit,2528,106,0.6628,59300,19038
+168005,Suffolk University,Boston,MA,https://www.suffolk.edu/,private nonprofit,4268,2030,0.8233,49556,37122
+168148,Tufts University,Medford,MA,https://www.tufts.edu/,private nonprofit,7061,6473,0.1149,73616,22412
+168227,Wentworth Institute of Technology,Boston,MA,https://wit.edu/,private nonprofit,3747,226,0.9121,45460,22698
+168254,Western New England University,Springfield,MA,https://wne.edu/,private nonprofit,2603,1058,0.8348,49490,13101
+168263,Westfield State University,Westfield,MA,https://www.westfield.ma.edu/,public,3615,720,0.8141,18696,20524
+168342,Williams College,Williamstown,MA,https://www.williams.edu/,private nonprofit,2076,49,0.0825,72510,
+168421,Worcester Polytechnic Institute,Worcester,MA,https://www.wpi.edu/,private nonprofit,5447,2026,0.6016,63246,21300
+168430,Worcester State University,Worcester,MA,https://www.worcester.edu/,public,3930,877,0.8799,18424,15064
+168528,Adrian College,Adrian,MI,https://www.adrian.edu/,private nonprofit,1604,92,0.7253,42764,24738
+168740,Andrews University,Berrien Springs,MI,https://www.andrews.edu/,private nonprofit,1224,1556,0.8185,36454,23112
+168786,Aquinas College,Grand Rapids,MI,https://www.aquinas.edu/,private nonprofit,1083,69,0.8988,41992,15956
+168847,Baker College,Owosso,MI,https://www.baker.edu/,private nonprofit,3026,360,0.8187,13200,14900
+169080,Calvin University,Grand Rapids,MI,https://www.calvin.edu/,private nonprofit,3193,325,0.7091,40500,14100
+169099,Calvin Theological Seminary,Grand Rapids,MI,https://www.calvinseminary.edu/,private nonprofit,,367,,,
+169220,Michigan School of Psychology,Farmington Hills,MI,https://msp.edu/,private nonprofit,,190,,,
+169248,Central Michigan University,Mount Pleasant,MI,https://www.cmich.edu/,public,10035,4295,0.8982,15420,13811
+169327,Cleary University,Howell,MI,https://www.cleary.edu/,private nonprofit,738,235,0.6754,27362,19776
+169363,Concordia University Ann Arbor,Ann Arbor,MI,https://www.cuaa.edu/,private nonprofit,702,380,0.6925,36260,21430
+169424,Cranbrook Academy of Art,Bloomfield Hills,MI,https://cranbrookart.edu/,private nonprofit,,113,,,
+169442,College for Creative Studies,Detroit,MI,https://www.ccsdetroit.edu/,private nonprofit,1230,57,0.9194,55460,23717
+169479,Davenport University,Grand Rapids,MI,https://www.davenport.edu/,private nonprofit,3134,1074,0.9784,25562,12020
+169716,University of Detroit Mercy,Detroit,MI,https://www.udmercy.edu/,private nonprofit,2438,2165,0.7542,33604,28610
+169798,Eastern Michigan University,Ypsilanti,MI,https://www.emich.edu/,public,10055,2161,0.7964,17004,19432
+169910,Ferris State University,Big Rapids,MI,https://www.ferris.edu/,public,8106,968,0.9139,15736,14948
+169983,Kettering University,Flint,MI,https://www.kettering.edu/,private nonprofit,1205,254,0.7867,50650,15066
+170037,Cornerstone University,Grand Rapids,MI,https://www.cornerstone.edu/,private nonprofit,1298,341,0.7777,23400,13230
+170082,Grand Valley State University,Allendale,MI,https://www.gvsu.edu/,public,18854,3009,0.8302,22588,13040
+170286,Hillsdale College,Hillsdale,MI,https://www.hillsdale.edu/,private nonprofit,1573,143,0.2072,34190,17220
+170675,Lawrence Technological University,Southfield,MI,https://www.ltu.edu/,private nonprofit,1668,1114,0.559,45840,19832
+170806,Madonna University,Livonia,MI,https://www.madonna.edu/,private nonprofit,1632,296,0.6339,29580,18680
+170967,Rochester Christian University,Rochester Hills,MI,https://rcu.edu/,private nonprofit,792,32,0.9765,30510,26648
+170976,University of Michigan-Ann Arbor,Ann Arbor,MI,https://umich.edu/,public,34177,18401,0.1564,63962,20202
+171100,Michigan State University,East Lansing,MI,https://www.msu.edu/,public,40922,10855,0.848,44640,19588
+171128,Michigan Technological University,Houghton,MI,https://www.mtu.edu/,public,5955,1390,0.9243,44878,18141
+171137,University of Michigan-Dearborn,Dearborn,MI,https://umdearborn.edu/,public,5952,1917,0.5561,34168,16486
+171146,University of Michigan-Flint,Flint,MI,https://www.umflint.edu/,public,4411,1518,0.7046,29630,13260
+171456,Northern Michigan University,Marquette,MI,https://www.nmu.edu/,public,6556,725,0.8402,20508,15576
+171571,Oakland University,Rochester Hills,MI,https://www.oakland.edu/,public,12351,3181,0.8784,22950,18124
+171599,The University of Olivet,Olivet,MI,https://www.uolivet.edu/,private nonprofit,892,47,0.8325,35092,18094
+172033,Sacred Heart Major Seminary,Detroit,MI,https://www.shms.edu/,private nonprofit,178,163,1,26150,19481
+172051,Saginaw Valley State University,University Center,MI,https://www.svsu.edu/,public,5989,687,0.7207,24000,16610
+172644,Wayne State University,Detroit,MI,https://wayne.edu/,public,15587,7791,0.8116,33467,20152
+172699,Western Michigan University,Kalamazoo,MI,https://wmich.edu/,public,12568,3717,0.846,19908,17132
+172705,Western Theological Seminary,Holland,MI,https://www.westernsem.edu/,private nonprofit,,397,,,
+173045,Augsburg University,Minneapolis,MN,https://www.augsburg.edu/,private nonprofit,2494,722,0.8198,46840,25326
+173142,Bethany Lutheran College,Mankato,MN,https://www.blc.edu/,private nonprofit,669,43,0.3897,32660,12080
+173160,Bethel University,Saint Paul,MN,https://www.bethel.edu/,private nonprofit,1871,848,0.878,26240,18320
+173300,Concordia College at Moorhead,Moorhead,MN,https://www.concordiacollege.edu/,private nonprofit,1829,71,0.6265,32480,16220
+173328,Concordia University-Saint Paul,Saint Paul,MN,https://www.csp.edu/,private nonprofit,3018,2579,0.7887,26400,27264
+173665,Hamline University,Saint Paul,MN,https://www.hamline.edu/,private nonprofit,1776,759,0.8763,51994,14770
+173683,Hazelden Betty Ford Graduate School,Center City,MN,https://www.hazeldenbettyford.org/education/graduate-school-addiction-studies,private nonprofit,,192,,,
+173896,Luther Seminary,Saint Paul,MN,https://www.luthersem.edu/,private nonprofit,,371,,,
+173920,Minnesota State University-Mankato,Mankato,MN,https://mnsu.edu/,public,11703,1838,0.8844,20400,16844
+173957,Mayo Clinic College of Medicine and Science,Rochester,MN,https://college.mayo.edu/,private nonprofit,309,1130,0.3901,3189,16375
+174020,Metropolitan State University,Saint Paul,MN,https://www.metrostate.edu/,public,5616,756,0.9871,10382,26428
+174066,University of Minnesota-Twin Cities,Minneapolis,MN,https://twin-cities.umn.edu/,public,31855,15363,0.7975,41368,19378
+174127,Minneapolis College of Art and Design,Minneapolis,MN,https://mcad.edu/,private nonprofit,705,111,0.4848,47264,19714
+174233,University of Minnesota-Duluth,Duluth,MN,https://d.umn.edu/,public,7336,827,0.8875,20950,14030
+174358,Minnesota State University Moorhead,Moorhead,MN,https://www.mnstate.edu/,public,3072,1011,0.5876,11056,16144
+174507,Northwestern Health Sciences University,Bloomington,MN,https://www.nwhealth.edu/,private nonprofit,271,662,,11535,29426
+174783,Saint Cloud State University,Saint Cloud,MN,https://www.stcloudstate.edu/,public,5088,1994,0.948,10858,14970
+174792,Saint Johns University,Collegeville,MN,https://csbsju.edu/,private nonprofit,1395,159,0.9062,57760,15840
+174817,Saint Mary's University of Minnesota,Winona,MN,https://www.smumn.edu/,private nonprofit,1073,2573,0.9278,46660,15360
+174862,Crown College,Saint Bonifacius,MN,https://www.crown.edu/,private nonprofit,796,323,0.2278,32670,22922
+174899,The College of Saint Scholastica,Duluth,MN,https://www.css.edu/,private nonprofit,1765,1120,0.9296,43050,16578
+174914,University of St Thomas,Saint Paul,MN,https://www.stthomas.edu/,private nonprofit,6245,3140,0.8536,56460,18461
+175005,St Catherine University,Saint Paul,MN,https://www.stkate.edu/,private nonprofit,2473,1153,0.9185,53214,16070
+175014,Rasmussen University-Minnesota,St. Cloud,MN,https://rasmussen.edu/,private for-profit,8617,783,,11843,17948
+175272,Winona State University,Winona,MN,https://www.winona.edu/,public,5144,728,0.7549,18401,14160
+175342,Alcorn State University,Alcorn State,MS,https://www.alcorn.edu/,public,2363,463,0.4533,8785,15458
+175421,Belhaven University,Jackson,MS,https://www.belhaven.edu/,private nonprofit,1471,2599,0.4975,30400,20230
+175856,Jackson State University,Jackson,MS,https://www.jsums.edu/,public,4600,1676,0.9315,13635,24455
+175980,Millsaps College,Jackson,MS,https://www.millsaps.edu/,private nonprofit,549,44,0.4312,45570,16810
+176017,University of Mississippi,University,MS,https://www.olemiss.edu/,public,21473,4864,0.9658,30310,25392
+176035,Mississippi University for Women,Columbus,MS,https://www.muw.edu/,public,1605,231,0.9031,8747,15100
+176044,Mississippi Valley State University,Itta Bena,MS,https://www.mvsu.edu/,public,1439,192,0.9238,7822,16120
+176053,Mississippi Christian University,Clinton,MS,https://www.mc.edu/,private nonprofit,2518,1281,0.2911,24600,22654
+176080,Mississippi State University,Mississippi State,MS,https://www.msstate.edu/,public,18397,4583,0.7764,28736,21737
+176372,University of Southern Mississippi,Hattiesburg,MS,https://www.usm.edu/,public,10075,2977,0.9912,12394,16966
+176479,William Carey University,Hattiesburg,MS,https://www.wmcarey.edu/,private nonprofit,2201,2269,0.6029,15900,16910
+176600,Aquinas Institute of Theology,Saint Louis,MO,https://www.ai.edu/,private nonprofit,,110,,,
+176628,Avila University,Kansas City,MO,https://www.avila.edu/,private nonprofit,1312,1437,0.878,41540,15926
+176770,Cox College,Springfield,MO,https://coxcollege.edu/,private nonprofit,540,183,1,14822,18532
+176910,Central Christian College of the Bible,Moberly,MO,https://www.cccb.edu/,private nonprofit,154,24,,12200,28500
+176965,University of Central Missouri,Warrensburg,MO,https://www.ucmo.edu/,public,5648,5273,0.638,19367,14950
+177065,Columbia College,Columbia,MO,https://www.ccis.edu/,private nonprofit,4950,482,,27404,16153
+177092,Concordia Seminary,Saint Louis,MO,https://www.csl.edu/,private nonprofit,,589,,,
+177126,Covenant Theological Seminary,Saint Louis,MO,https://www.covenantseminary.edu/,private nonprofit,,550,,,
+177214,Drury University,Springfield,MO,https://www.drury.edu/,private nonprofit,1383,224,0.5758,38260,17680
+177339,Evangel University,Springfield,MO,https://www.evangel.edu/,private nonprofit,1229,778,0.7161,30174,12502
+177719,Barnes-Jewish College Goldfarb School of Nursing,Saint Louis,MO,https://www.barnesjewishcollege.edu/,private nonprofit,446,92,,,
+177816,Kenrick Glennon Seminary,Saint Louis,MO,https://www.kenrick.edu/,private nonprofit,,84,,,
+177834,A T Still University of Health Sciences,Kirksville,MO,https://www.atsu.edu/,private nonprofit,,3466,,,
+177940,Lincoln University,Jefferson City,MO,https://www.lincolnu.edu/,public,1392,128,,18470,13616
+177968,Lindenwood University,Saint Charles,MO,https://www.lindenwood.edu/,private nonprofit,4624,2163,0.5684,22794,22920
+177986,Logan University,Chesterfield,MO,https://www.logan.edu/,private nonprofit,229,1155,0.6429,10800,25620
+178059,Maryville University of Saint Louis,Saint Louis,MO,https://www.maryville.edu/,private nonprofit,5658,3569,0.9508,27166,
+178208,Midwestern Baptist Theological Seminary,Kansas City,MO,https://www.mbts.edu/,private nonprofit,747,2819,0.964,10560,20365
+178244,Missouri Baptist University,Saint Louis,MO,https://www.mobap.edu/,private nonprofit,1488,741,0.686,36084,16282
+178387,Missouri Western State University,Saint Joseph,MO,https://www.missouriwestern.edu/,public,2219,225,,20926,25090
+178396,University of Missouri-Columbia,Columbia,MO,https://missouri.edu/,public,23929,7094,0.7847,37820,19392
+178402,University of Missouri-Kansas City,Kansas City,MO,https://www.umkc.edu/,public,6817,4566,0.7218,31738,21707
+178411,Missouri University of Science and Technology,Rolla,MO,https://www.mst.edu/,public,5521,1602,0.7255,34934,12752
+178420,University of Missouri-St Louis,Saint Louis,MO,https://www.umsl.edu/,public,5024,2419,0.6267,36876,24103
+178518,Nazarene Theological Seminary,Kansas City,MO,https://www.nts.edu/,private nonprofit,,168,,,
+178615,Truman State University,Kirksville,MO,https://www.truman.edu/,public,2513,399,0.8377,19289,18397
+178624,Northwest Missouri State University,Maryville,MO,https://www.nwmissouri.edu/,public,4378,3911,0.8609,18018,15064
+178679,Ozark Christian College,Joplin,MO,https://www.occ.edu/,private nonprofit,602,126,0.9361,16480,14578
+178721,Park University,Parkville,MO,https://www.park.edu/,private nonprofit,4555,1079,,18000,16620
+178989,Research College of Nursing,Kansas City,MO,https://researchcollege.edu/,private for-profit,177,28,,,
+179043,Rockhurst University,Kansas City,MO,https://www.rockhurst.edu/,private nonprofit,1580,1274,0.6959,46270,26476
+179159,Saint Louis University,Saint Louis,MO,https://www.slu.edu/,private nonprofit,7267,6646,0.7504,57960,22976
+179317,Saint Paul School of Theology,Leawood,KS,https://www.spst.edu/,private nonprofit,,91,,,
+179326,Southwest Baptist University,Bolivar,MO,https://www.sbuniv.edu/,private nonprofit,1341,489,0.6839,31500,15094
+179548,Stephens College,Columbia,MO,https://stephens.edu/,private nonprofit,391,176,0.7722,29450,20881
+179557,Southeast Missouri State University,Cape Girardeau,MO,https://www.semo.edu/,public,6373,1575,0.7352,10194,18928
+179566,Missouri State University-Springfield,Springfield,MO,https://www.missouristate.edu/,public,13313,3776,0.9053,19760,17744
+179812,Kansas City University,Kansas City,MO,https://www.kansascity.edu/,private nonprofit,,2109,,,
+179867,Washington University in St Louis,St. Louis,MO,https://washu.edu/,private nonprofit,7857,8137,0.1206,69594,28401
+179894,Webster University,Saint Louis,MO,https://www.webster.edu/,private nonprofit,2304,5938,0.8623,32690,25974
+179955,William Jewell College,Liberty,MO,https://www.jewell.edu/,private nonprofit,924,35,0.3836,21538,19466
+179964,William Woods University,Fulton,MO,https://www.williamwoods.edu/,private nonprofit,1300,704,0.7096,31630,19482
+180416,Montana Technological University,Butte,MT,https://www.mtech.edu/,public,1480,205,0.9105,26570,18648
+180461,Montana State University,Bozeman,MT,https://www.montana.edu/,public,14451,2089,0.8214,33783,20140
+180489,The University of Montana,Missoula,MT,https://www.umt.edu/,public,7488,2920,0.9586,34312,22517
+180522,Montana State University-Northern,Havre,MT,https://www.msun.edu/,public,761,47,,22397,14032
+180595,Rocky Mountain College,Billings,MT,https://www.rocky.edu/,private nonprofit,840,181,0.6961,37006,15916
+180647,Salish Kootenai College,Pablo,MT,https://www.skc.edu/,public,580,35,,12117,14700
+180984,Concordia University-Nebraska,Seward,NE,https://www.cune.edu/,private nonprofit,1283,479,0.8572,42400,15495
+181002,Creighton University,Omaha,NE,https://www.creighton.edu/,private nonprofit,4348,4204,0.7975,50960,19153
+181020,Doane University,Crete,NE,https://www.doane.edu/,private nonprofit,978,670,0.9801,45246,
+181215,University of Nebraska at Kearney,Kearney,NE,https://www.unk.edu/,public,4088,1668,0.8949,16134,19546
+181297,Nebraska Methodist College of Nursing & Allied Health,Omaha,NE,https://www.methodistcollege.edu/,private nonprofit,781,286,0.7341,18071,21990
+181330,Midland University,Fremont,NE,https://www.midlandu.edu/,private nonprofit,1159,249,0.6612,43850,17350
+181394,University of Nebraska at Omaha,Omaha,NE,https://www.unomaha.edu/,public,11488,3216,0.8698,25342,18888
+181428,University of Nebraska Medical Center,Omaha,NE,https://www.unmc.edu/,public,938,3017,,,
+181446,Nebraska Wesleyan University,Lincoln,NE,https://www.nebrwesleyan.edu/,private nonprofit,1453,191,0.7982,45342,18560
+181464,University of Nebraska-Lincoln,Lincoln,NE,https://www.unl.edu/,public,19178,4692,0.8749,30330,17702
+181534,Peru State College,Peru,NE,https://www.peru.edu/,public,1092,184,,8640,15428
+181604,College of Saint Mary,Omaha,NE,https://www.csm.edu/,private nonprofit,445,234,0.4465,27294,21576
+181738,Union Adventist University,Lincoln,NE,https://www.uau.edu/,private nonprofit,471,104,1,30296,20880
+181783,Wayne State College,Wayne,NE,https://www.wsc.edu/,public,3010,764,,8420,15930
+181853,York University,York,NE,https://www.york.edu/,private nonprofit,428,104,0.5188,23800,10670
+182281,University of Nevada-Las Vegas,Las Vegas,NV,https://www.unlv.edu/,public,24622,5779,0.9617,28192,21264
+182290,University of Nevada-Reno,Reno,NV,https://www.unr.edu/,public,15599,3907,0.7371,28932,21186
+182634,Colby-Sawyer College,New London,NH,https://www.colby-sawyer.edu/,private nonprofit,771,114,0.8008,19600,21460
+182670,Dartmouth College,Hanover,NH,https://dartmouth.edu/,private nonprofit,4541,2301,0.054,71525,
+182795,Franklin Pierce University,Rindge,NH,https://www.franklinpierce.edu/,private nonprofit,992,657,0.9347,48095,19130
+182829,University of New Hampshire-Franklin Pierce School of Law,Concord,NH,https://law.unh.edu/,public,,718,,,
+182980,New England College,Henniker,NH,https://www.nec.edu/,private nonprofit,1022,2243,0.9213,43484,20750
+183026,Southern New Hampshire University,Manchester,NH,https://www.snhu.edu/,private nonprofit,163164,25108,0.9951,18410,28744
+183044,University of New Hampshire-Main Campus,Durham,NH,https://www.unh.edu/,public,11261,2199,0.8816,40844,22044
+183071,University of New Hampshire at Manchester,Manchester,NH,https://manchester.unh.edu/,public,443,212,0.8087,37774,24224
+183080,Plymouth State University,Plymouth,NH,https://www.plymouth.edu/,public,3153,525,0.8754,26218,18326
+183211,Rivier University,Nashua,NH,https://www.rivier.edu/,private nonprofit,1231,1525,0.8259,41288,20090
+183789,Berkeley College-Woodland Park,Woodland Park,NJ,https://berkeleycollege.edu/,private for-profit,1778,89,,30880,25752
+183804,Beth Medrash Govoha,Lakewood,NJ,https://bmg.edu/,private nonprofit,4027,5630,,,
+183910,Caldwell University,Caldwell,NJ,https://www.caldwell.edu/,private nonprofit,1575,388,0.7134,42470,19900
+183974,Centenary University,Hackettstown,NJ,https://www.centenaryuniversity.edu/,private nonprofit,910,462,0.8308,39632,37800
+184348,Drew University,Madison,NJ,https://www.drew.edu/,private nonprofit,1533,606,0.6783,49100,26464
+184603,Fairleigh Dickinson University-Metropolitan Campus,Teaneck,NJ,https://www.fdu.edu/,private nonprofit,2627,2355,0.9071,39454,29932
+184612,Felician University,Lodi,NJ,https://www.felician.edu/,private nonprofit,1774,557,,40840,18320
+184694,Fairleigh Dickinson University-Florham Campus,Madison,NJ,https://www.fdu.edu/,private nonprofit,1990,873,0.9519,39454,29932
+184773,Georgian Court University,Lakewood,NJ,https://georgian.edu/,private nonprofit,1195,397,0.7884,37902,16504
+184782,Rowan University,Glassboro,NJ,https://www.rowan.edu/,public,15841,4926,0.7766,28252,18830
+185129,New Jersey City University,Jersey City,NJ,https://www.njcu.edu/,public,3681,1558,0.9838,15604,24046
+185262,Kean University,Union,NJ,https://www.kean.edu/,public,11433,2147,0.759,24017,25408
+185572,Monmouth University,West Long Branch,NJ,https://www.monmouth.edu/,private nonprofit,3684,1057,0.8902,48299,22163
+185590,Montclair State University,Montclair,NJ,https://www.montclair.edu/,public,18376,4663,0.8789,27570,21925
+185828,New Jersey Institute of Technology,Newark,NJ,https://www.njit.edu/,public,9019,3047,0.6507,39912,27736
+186122,Princeton Theological Seminary,Princeton,NJ,https://www.ptsem.edu/,private nonprofit,,302,,,
+186131,Princeton University,Princeton,NJ,https://www.princeton.edu/,private nonprofit,5709,3324,0.0462,65510,
+186201,Ramapo College of New Jersey,Mahwah,NJ,https://www.ramapo.edu/,public,4898,537,0.7064,29093,22816
+186283,Rider University,Lawrenceville,NJ,https://www.rider.edu/,private nonprofit,3106,858,0.7864,43240,13105
+186371,Rutgers University-Camden,Camden,NJ,https://camden.rutgers.edu/,public,3753,1818,0.6629,39476,32840
+186380,Rutgers University-New Brunswick,New Brunswick,NJ,https://newbrunswick.rutgers.edu/,public,37751,14284,0.5815,39649,32840
+186399,Rutgers University-Newark,Newark,NJ,https://www.newark.rutgers.edu/,public,7709,3326,0.7136,38937,32840
+186432,Saint Peter's University,Jersey City,NJ,https://www.saintpeters.edu/,private nonprofit,2135,1309,0.903,43170,11400
+186584,Seton Hall University,South Orange,NJ,https://www.shu.edu/,private nonprofit,6036,3425,0.7326,55040,24040
+186618,Saint Elizabeth University,Morristown,NJ,https://www.steu.edu/,private nonprofit,557,311,0.7103,37763,21700
+186867,Stevens Institute of Technology,Hoboken,NJ,https://www.stevens.edu/,private nonprofit,4222,4233,0.4758,65606,22600
+186876,Stockton University,Galloway,NJ,https://www.stockton.edu/,public,7537,1066,0.8894,25258,15718
+187134,The College of New Jersey,Ewing,NJ,https://www.tcnj.edu/,public,7105,706,0.6229,26742,21146
+187444,William Paterson University of New Jersey,Wayne,NJ,https://www.wpunj.edu/,public,6614,3295,0.9008,27014,18976
+187745,Institute of American Indian and Alaska Native Culture and Arts Development,Santa Fe,NM,https://iaia.edu/,public,334,70,0.9747,6090,21648
+187897,New Mexico Highlands University,Las Vegas,NM,https://www.nmhu.edu/,public,1451,1101,,12201,17250
+187967,New Mexico Institute of Mining and Technology,Socorro,NM,https://www.nmt.edu/,public,995,556,0.4449,31683,17078
+187985,University of New Mexico-Main Campus,Albuquerque,NM,https://www.unm.edu/,public,17244,5674,0.9518,33532,22019
+188030,New Mexico State University-Main Campus,Las Cruces,NM,https://www.nmsu.edu/,public,11946,2901,0.8897,25350,20666
+188304,Western New Mexico University,Silver City,NM,https://wnmu.edu/,public,2026,902,,14342,16735
+188429,Adelphi University,Garden City,NY,https://www.adelphi.edu/,private nonprofit,5276,2278,0.6591,52050,33924
+188526,Albany College of Pharmacy and Health Sciences,Albany,NY,https://www.acphs.edu/,private nonprofit,481,375,0.5269,42675,21280
+188535,Albany Law School,Albany,NY,https://www.albanylaw.edu/,private nonprofit,,670,,,
+188580,Albany Medical College,Albany,NY,https://www.amc.edu/,private nonprofit,,814,,,
+188641,Alfred University,Alfred,NY,https://www.alfred.edu/,private nonprofit,1423,565,0.7384,43570,16280
+189015,Bank Street College of Education,New York,NY,https://www.bankstreet.edu/,private nonprofit,,719,,,
+189088,Bard College,Annandale-On-Hudson,NY,https://www.bard.edu/,private nonprofit,2414,473,0.5212,69672,18160
+189228,Berkeley College-New York,New York,NY,https://berkeleycollege.edu/,private for-profit,1449,425,,30880,25752
+189413,Boricua College,New York,NY,https://www.boricuacollege.edu/,private nonprofit,391,125,,13525,15200
+189501,Brooklyn Law School,Brooklyn,NY,https://www.brooklaw.edu/,private nonprofit,,1125,,,
+189705,Canisius University,Buffalo,NY,https://www.canisius.edu/,private nonprofit,1685,727,0.7236,35880,10770
+189857,Central Yeshiva Tomchei Tmimim Lubavitz,Brooklyn,NY,https://cyttl.edu/,private nonprofit,863,123,0.8743,8000,17692
+190044,Clarkson University,Potsdam,NY,https://www.clarkson.edu/,private nonprofit,2196,1052,0.7736,61148,22858
+190114,Metropolitan College of New York,New York,NY,https://www.mcny.edu/,private nonprofit,402,281,0.9,20188,18116
+190150,Columbia University in the City of New York,New York,NY,https://www.columbia.edu/,private nonprofit,8973,26009,0.0399,74180,24452
+190372,The Cooper Union for the Advancement of Science and Art,New York,NY,https://www.cooper.edu/,private nonprofit,842,79,0.2071,46820,20326
+190415,Cornell University,Ithaca,NY,https://www.cornell.edu/,private nonprofit,15995,10665,0.0876,72270,23998
+190424,Weill Medical College of Cornell University,New York,NY,https://weill.cornell.edu/,private nonprofit,,1474,,,
+190503,Culinary Institute of America,Hyde Park,NY,https://www.ciachef.edu/,private nonprofit,3011,136,0.9115,41425,27610
+190512,CUNY Bernard M Baruch College,New York,NY,https://www.baruch.cuny.edu/,public,16154,3585,0.4752,15412,30805
+190549,CUNY Brooklyn College,Brooklyn,NY,https://www.brooklyn.edu/,public,10543,2828,0.5836,15400,30805
+190558,College of Staten Island CUNY,Staten Island,NY,https://www.csi.cuny.edu/,public,9657,982,0.9234,15440,30805
+190567,CUNY City College,New York,NY,https://www.ccny.cuny.edu/,public,12505,2562,0.6002,15290,30805
+190576,CUNY Graduate School and University Center,New York,NY,https://www.gc.cuny.edu/,public,3254,6050,0.6849,15185,30805
+190594,CUNY Hunter College,New York,NY,https://www.hunter.cuny.edu/,public,16289,5511,0.538,15332,30805
+190600,CUNY John Jay College of Criminal Justice,New York,NY,https://www.jjay.cuny.edu/,public,11590,1821,0.5711,15420,30805
+190637,CUNY Lehman College,Bronx,NY,https://www.lehman.edu/,public,10696,1707,0.5658,15360,30805
+190664,CUNY Queens College,Queens,NY,https://www.qc.cuny.edu/,public,12550,2501,0.6435,15488,30805
+190691,CUNY York College,Jamaica,NY,https://www.york.cuny.edu/,public,4345,257,0.641,15308,30805
+190716,D'Youville  University,Buffalo,NY,https://www.dyu.edu/,private nonprofit,1258,1298,0.8137,35980,20612
+190725,Daemen University,Amherst,NY,https://www.daemen.edu/,private nonprofit,1643,887,0.6826,37994,5400
+190761,Dominican University New York,Orangeburg,NY,https://www.duny.edu/,private nonprofit,1105,281,0.633,35380,18050
+190983,Elmira College,Elmira,NY,https://www.elmira.edu/,private nonprofit,708,41,0.7696,39760,6350
+191126,Fashion Institute of Technology,New York,NY,https://www.fitnyc.edu/,public,7637,282,0.6024,17576,39050
+191241,Fordham University,Bronx,NY,https://www.fordham.edu/,private nonprofit,10512,5568,0.5931,67897,21380
+191630,Hobart William Smith Colleges,Geneva,NY,https://www.hws.edu/,private nonprofit,1786,47,0.6399,66748,19000
+191649,Hofstra University,Hempstead,NY,https://www.hofstra.edu/,private nonprofit,6488,4104,0.6808,59960,30223
+191931,Iona University,New Rochelle,NY,https://www.iona.edu/,private nonprofit,2951,576,0.8694,48680,22240
+191968,Ithaca College,Ithaca,NY,https://www.ithaca.edu/,private nonprofit,4242,499,0.6901,56752,18854
+192040,Jewish Theological Seminary of America,New York,NY,https://www.jtsa.edu/,private nonprofit,172,143,0.4861,76040,
+192110,The Juilliard School,New York,NY,https://www.juilliard.edu/,private nonprofit,468,431,0.0915,58846,27868
+192192,Keuka College,Keuka Park,NY,https://www.keuka.edu/,private nonprofit,966,398,0.6808,41336,19038
+192271,LIM College,New York,NY,https://www.limcollege.edu/,private for-profit,1187,279,0.959,34676,21100
+192323,Le Moyne College,Syracuse,NY,https://www.lemoyne.edu/,private nonprofit,2439,562,0.8298,41946,20062
+192448,Long Island University,Brookville,NY,https://www.liu.edu/,private nonprofit,5520,4617,0.8616,43276,29500
+192703,Manhattan University,Riverdale,NY,https://www.manhattan.edu/,private nonprofit,2744,481,0.7894,55900,22750
+192712,Manhattan School of Music,New York,NY,https://www.msmnyc.edu/,private nonprofit,539,532,0.4078,59500,24976
+192749,Manhattanville University,Purchase,NY,https://www.mville.edu/,private nonprofit,1362,1046,0.8734,46340,18634
+192785,Maria College of Albany,Albany,NY,https://www.mariacollege.edu/,private nonprofit,656,49,0.4448,19800,15750
+192819,Marist University,Poughkeepsie,NY,https://www.marist.edu/,private nonprofit,5182,805,0.5651,49900,26425
+193016,Mercy University,Dobbs Ferry,NY,https://www.mercy.edu/,private nonprofit,5735,2217,0.8584,23650,23728
+193292,Molloy University,Rockville Centre,NY,https://www.molloy.edu/,private nonprofit,3162,1765,0.8174,41380,17991
+193308,Monroe University,Bronx,NY,https://www.monroecollege.edu/,private for-profit,5701,1936,0.6751,19024,13600
+193353,Mount Saint Mary College,Newburgh,NY,https://www.msmc.edu/,private nonprofit,1148,350,0.8888,45630,15700
+193399,University of Mount Saint Vincent,Bronx,NY,https://www.mountsaintvincent.edu/,private nonprofit,2692,1049,0.8511,46420,20270
+193405,Icahn School of Medicine at Mount Sinai,New York,NY,https://icahn.mssm.edu/,private nonprofit,,1261,,,
+193584,Nazareth University,Rochester,NY,https://www2.naz.edu/,private nonprofit,1873,519,0.7472,44060,19376
+193654,The New School,New York,NY,https://www.newschool.edu/,private nonprofit,6563,2477,0.6347,61558,32785
+193830,New York Medical College,Valhalla,NY,https://www.nymc.edu/,private nonprofit,,1471,,,
+193900,New York University,New York,NY,https://www.nyu.edu/,private nonprofit,28663,27772,0.0923,65622,30226
+193973,Niagara University,Niagara University,NY,https://www.niagara.edu/,private nonprofit,2653,1341,0.8737,40405,16930
+194091,New York Institute of Technology,Old Westbury,NY,https://www.nyit.edu/,private nonprofit,3440,3231,0.8102,48600,25510
+194116,New York School of Interior Design,New York,NY,https://www.nysid.edu/,private nonprofit,427,133,0.6289,34330,32600
+194310,Pace University,New York,NY,https://www.pace.edu/,private nonprofit,7665,5596,0.7592,54875,30206
+194578,Pratt Institute-Main,Brooklyn,NY,https://www.pratt.edu/,private nonprofit,3910,1389,0.7325,64238,30092
+194657,Rabbinical Academy Mesivta Rabbi Chaim Berlin,Brooklyn,NY,https://rabbinicalacademyrabbichaimberlin.com/,private nonprofit,141,123,0.9362,12720,17692
+194763,Rabbinical Seminary of America,Flushing,NY,https://www.rabbinical.org/,private nonprofit,397,214,0.9845,10500,33400
+194824,Rensselaer Polytechnic Institute,Troy,NY,https://www.rpi.edu/,private nonprofit,5714,1299,0.6347,66032,21720
+194958,Roberts Wesleyan University,Rochester,NY,https://www.roberts.edu/,private nonprofit,1149,567,0.7063,39712,22500
+195003,Rochester Institute of Technology,Rochester,NY,https://www.rit.edu/,private nonprofit,13215,2831,0.6693,61804,19640
+195030,University of Rochester,Rochester,NY,https://www.rochester.edu/,private nonprofit,6331,5366,0.4008,70306,
+195128,Russell Sage College,Troy,NY,https://sage.edu/,private nonprofit,1244,1543,0.5326,39812,20710
+195164,St Bonaventure University,Saint Bonaventure,NY,https://www.sbu.edu/,private nonprofit,2012,710,0.8165,43505,18260
+195173,St. Francis College,Brooklyn,NY,https://www.sfc.edu/,private nonprofit,1684,2848,,29628,24800
+195243,St. Thomas Aquinas College,Sparkill,NY,https://www.stac.edu/,private nonprofit,972,148,0.9305,41100,10100
+195304,Sarah Lawrence College,Bronxville,NY,https://www.sarahlawrence.edu/,private nonprofit,1530,216,0.6173,70198,20748
+195474,Siena University,Loudonville,NY,https://www.siena.edu/,private nonprofit,3409,253,0.6902,48895,17773
+195544,St. Joseph's University-New York,Brooklyn,NY,https://www.sjny.edu/,private nonprofit,3144,726,0.7205,38520,17700
+195580,Saint Vladimirs Orthodox Theological Seminary,Yonkers,NY,https://www.svots.edu/,private nonprofit,,90,,,
+195720,St. John Fisher University,Rochester,NY,https://www.sjf.edu/,private nonprofit,2565,1122,0.664,43174,19016
+195809,St. John's University-New York,Queens,NY,https://www.stjohns.edu/,private nonprofit,9477,3749,0.8343,55640,21252
+196042,Farmingdale State College,Farmingdale,NY,https://www.farmingdale.edu/,public,9552,32,0.6329,19116,33468
+196060,University at Albany,Albany,NY,https://www.albany.edu/,public,12564,4894,0.691,32091,23068
+196079,Binghamton University,Vestal,NY,https://www.binghamton.edu/,public,14655,4147,0.3861,32467,21477
+196088,University at Buffalo,Buffalo,NY,https://www.buffalo.edu/,public,20112,11544,0.7418,32466,24886
+196097,Stony Brook University,Stony Brook,NY,https://www.stonybrook.edu/,public,18101,8426,0.4904,34911,25486
+196103,SUNY College of Environmental Science and Forestry,Syracuse,NY,https://www.esf.edu/,public,1839,376,0.6328,23253,14080
+196112,SUNY Polytechnic Institute,Utica,NY,https://www.sunypoly.edu/,public,1849,760,0.8135,21215,20131
+196121,SUNY Brockport,Brockport,NY,https://www.brockport.edu/,public,5784,1666,0.7068,16242,16990
+196130,SUNY Buffalo State University,Buffalo,NY,https://suny.buffalostate.edu/,public,5097,933,0.7295,20273,21898
+196149,State University of New York at Cortland,Cortland,NY,https://www2.cortland.edu/,public,5901,1027,0.5979,18984,20325
+196158,SUNY at Fredonia,Fredonia,NY,https://www.fredonia.edu/,public,2755,408,0.777,15905,18730
+196167,SUNY College at Geneseo,Geneseo,NY,https://www.geneseo.edu/,public,3869,64,0.6645,19935,18003
+196176,State University of New York at New Paltz,New Paltz,NY,https://www.newpaltz.edu/,public,6086,1036,0.6161,19172,22353
+196185,SUNY Oneonta,Oneonta,NY,https://suny.oneonta.edu/,public,4643,656,0.696,19781,20280
+196194,State University of New York at Oswego,Oswego,NY,https://www.oswego.edu/,public,5473,1198,0.8055,19255,17531
+196200,SUNY College at Potsdam,Potsdam,NY,https://www.potsdam.edu/,public,1823,721,0.777,18678,15570
+196219,SUNY at Purchase College,Purchase,NY,https://www.purchase.edu/,public,3197,76,0.7405,19616,23304
+196237,SUNY Old Westbury,Old Westbury,NY,https://www.oldwestbury.edu/,public,4162,449,0.8363,19372,33805
+196246,State University of New York at Plattsburgh,Plattsburgh,NY,https://www.plattsburgh.edu/,public,3769,715,0.7841,18945,22041
+196255,SUNY Downstate Health Sciences University,Brooklyn,NY,https://www.downstate.edu/,public,293,1927,,,
+196264,Empire State University,Saratoga Springs,NY,https://www.sunyempire.edu/,public,7585,2074,,17558,28046
+196291,SUNY Maritime College,Throggs Neck,NY,https://www.sunymaritime.edu/,public,1285,128,0.7241,19471,22396
+196307,Upstate Medical University,Syracuse,NY,https://www.upstate.edu/,public,159,1175,,,
+196413,Syracuse University,Syracuse,NY,https://www.syracuse.edu/,private nonprofit,15477,6632,0.4592,68429,22125
+196468,Teachers College at Columbia University,New York,NY,https://www.tc.columbia.edu/,private nonprofit,,4401,,,
+196592,Touro University,New York,NY,https://www.touro.edu/,private nonprofit,4040,7065,0.6083,23100,30858
+196884,Union Theological Seminary in the City of New York,New York,NY,https://utsnyc.edu/,private nonprofit,,234,,,
+197045,Utica University,Utica,NY,https://www.utica.edu/,private nonprofit,2278,1298,0.9195,28480,17404
+197151,School of Visual Arts,New York,NY,https://sva.edu/,private for-profit,3244,557,0.9264,53400,34468
+197197,Wagner College,Staten Island,NY,https://www.wagner.edu/,private nonprofit,1651,335,0.88,54796,21340
+197708,Yeshiva University,New York,NY,https://www.yu.edu/,private nonprofit,2852,4035,0.5562,53150,20300
+197869,Appalachian State University,Boone,NC,https://www.appstate.edu/,public,19444,2010,0.9014,25932,18618
+197911,Barton College,Wilson,NC,https://www.barton.edu/,private nonprofit,982,86,0.942,39050,21794
+198109,Cabarrus College of Health Sciences,Concord,NC,https://cabarruscollege.edu/,private nonprofit,712,108,0.2338,17030,17681
+198136,Campbell University,Buies Creek,NC,https://www.campbell.edu/,private nonprofit,2680,2264,0.8718,42830,23286
+198215,Catawba College,Salisbury,NC,https://www.catawba.edu/,private nonprofit,1235,114,0.7521,35500,17030
+198303,Chowan University,Murfreesboro,NC,https://www.chowan.edu/,private nonprofit,603,72,0.6879,28110,15784
+198419,Duke University,Durham,NC,https://www.duke.edu/,private nonprofit,6442,10976,0.0571,72795,
+198464,East Carolina University,Greenville,NC,https://www.ecu.edu/,public,19896,5495,0.8921,23715,18636
+198516,Elon University,Elon,NC,https://www.elon.edu/,private nonprofit,6452,787,0.6635,48723,19083
+198543,Fayetteville State University,Fayetteville,NC,https://www.uncfsu.edu/,public,5762,1033,0.8215,8412,17571
+198561,Gardner-Webb University,Boiling Springs,NC,https://www.gardner-webb.edu/,private nonprofit,1856,1243,0.7721,36350,16370
+198613,Guilford College,Greensboro,NC,https://www.guilford.edu/,private nonprofit,1001,48,0.8,42320,16170
+198695,High Point University,High Point,NC,https://www.highpoint.edu/,private nonprofit,5129,1196,0.7531,49146,16000
+198756,Johnson C Smith University,Charlotte,NC,https://www.jcsu.edu/,private nonprofit,1244,50,0.4521,22370,19860
+198835,Lenoir-Rhyne University,Hickory,NC,https://www.lr.edu/,private nonprofit,1359,784,0.8459,33000,18210
+198862,Livingstone College,Salisbury,NC,https://livingstone.edu/,private nonprofit,924,12,0.5925,18296,6991
+198899,Mars Hill University,Mars Hill,NC,https://www.mhu.edu/,private nonprofit,1044,49,0.679,38868,
+198950,Meredith College,Raleigh,NC,https://www.meredith.edu/,private nonprofit,1188,259,0.7418,47448,21054
+198969,Methodist University,Fayetteville,NC,https://www.methodist.edu/,private nonprofit,1448,355,0.7514,43174,16050
+199032,Montreat College,Montreat,NC,https://www.montreat.edu/,private nonprofit,762,181,0.692,37544,16342
+199102,North Carolina A & T State University,Greensboro,NC,https://www.ncat.edu/,public,12182,1814,0.499,20873,19359
+199120,University of North Carolina at Chapel Hill,Chapel Hill,NC,https://www.unc.edu/,public,20752,11553,0.1534,45228,19344
+199139,University of North Carolina at Charlotte,Charlotte,NC,https://www.charlotte.edu/,public,24453,6223,0.796,23523,19380
+199148,University of North Carolina at Greensboro,Greensboro,NC,https://www.uncg.edu/,public,14062,3596,0.8851,24705,21422
+199157,North Carolina Central University,Durham,NC,https://www.nccu.edu/,public,6081,1984,0.8696,19769,21833
+199184,University of North Carolina School of the Arts,Winston Salem,NC,https://www.uncsa.edu/,public,945,165,0.2997,27345,17736
+199193,North Carolina State University at Raleigh,Raleigh,NC,https://www.ncsu.edu/,public,27371,10042,0.4174,33780,19640
+199218,University of North Carolina Wilmington,Wilmington,NC,https://www.uncw.edu/,public,14922,3594,0.6424,25420,21904
+199281,University of North Carolina at Pembroke,Pembroke,NC,https://www.uncp.edu/,public,5330,2237,0.9326,7611,19098
+199306,Pfeiffer University,Misenheimer,NC,https://www.pfeiffer.edu/,private nonprofit,655,193,0.9603,38430,17680
+199412,Queens University of Charlotte,Charlotte,NC,https://www.queens.edu/,private nonprofit,1211,374,0.6208,48445,26509
+199643,Shaw University,Raleigh,NC,https://www.shawu.edu/,private nonprofit,875,87,0.8016,19278,13790
+199759,Southeastern Baptist Theological Seminary,Wake Forest,NC,https://www.judsoncollege.com/,private nonprofit,585,2263,0.7463,11764,22989
+199847,Wake Forest University,Winston-Salem,NC,https://www.wfu.edu/,private nonprofit,5485,3832,0.2167,70332,24202
+199865,Warren Wilson College,Swannanoa,NC,https://www.warren-wilson.edu/,private nonprofit,707,51,0.7134,26540,24900
+199962,Wingate University,Wingate,NC,https://www.wingate.edu/,private nonprofit,2668,785,0.9113,41686,25150
+199999,Winston-Salem State University,Winston-Salem,NC,https://www.wssu.edu/,public,4170,590,0.7826,16754,19356
+200004,Western Carolina University,Cullowhee,NC,https://www.wcu.edu/,public,10024,1574,0.8183,8685,17696
+200156,University of Jamestown,Jamestown,ND,https://www.uj.edu/,private nonprofit,1041,327,0.8808,25490,14890
+200217,University of Mary,Bismarck,ND,https://www.umary.edu/,private nonprofit,2416,1040,0.753,23650,19206
+200253,Minot State University,Minot,ND,https://www.minotstateu.edu/,public,2062,252,0.6462,9192,14322
+200280,University of North Dakota,Grand Forks,ND,https://und.edu/,public,9981,3986,0.769,16541,16004
+200332,North Dakota State University-Main Campus,Fargo,ND,https://www.ndsu.edu/,public,9471,2190,0.9496,16672,14620
+200697,Air Force Institute of Technology-Graduate School of Engineering & Management,Wright-Patterson AFB,OH,https://www.afit.edu/,public,,1070,,,
+200800,University of Akron Main Campus,Akron,OH,https://www.uakron.edu/,public,9052,2172,0.5967,21210,18358
+201104,Ashland University,Ashland,OH,https://www.ashland.edu/,private nonprofit,2199,1129,0.764,33220,21728
+201140,Athenaeum of Ohio,Cincinnati,OH,https://www.athenaeum.edu/,private nonprofit,36,113,,,
+201195,Baldwin Wallace University,Berea,OH,https://www.bw.edu/,private nonprofit,2842,443,0.757,41386,25054
+201371,Bluffton University,Bluffton,OH,https://www.bluffton.edu/,private nonprofit,582,63,0.6723,38690,20392
+201441,Bowling Green State University-Main Campus,Bowling Green,OH,https://www.bgsu.edu/,public,12812,2811,0.8096,22880,16620
+201548,Capital University,Columbus,OH,https://www.capital.edu/,private nonprofit,1585,654,0.7022,44304,19206
+201645,Case Western Reserve University,Cleveland,OH,https://www.case.edu/,private nonprofit,6437,5947,0.3654,69270,14238
+201654,Cedarville University,Cedarville,OH,https://www.cedarville.edu/,private nonprofit,4024,528,0.6529,38258,13762
+201885,University of Cincinnati-Main Campus,Cincinnati,OH,https://www.uc.edu/,public,29882,11993,0.8529,29728,27254
+202073,Cleveland Institute of Music,Cleveland,OH,https://www.cim.edu/,private nonprofit,159,134,0.4731,55510,22918
+202134,Cleveland State University,Cleveland,OH,https://www.csuohio.edu/,public,8969,4592,0.913,18946,20514
+202170,Columbus College of Art & Design,Columbus,OH,https://www.ccad.edu/,private nonprofit,882,32,0.6766,42200,27405
+202480,University of Dayton,Dayton,OH,https://udayton.edu/,private nonprofit,7682,2766,0.6545,50610,21635
+202763,The University of Findlay,Findlay,OH,https://www.findlay.edu/,private nonprofit,2223,954,0.8337,41400,10934
+203067,Hebrew Union College-Jewish Institute of Religion,New York,NY,https://www.huc.edu/,private nonprofit,,240,,,
+203085,Heidelberg University,Tiffin,OH,https://www.heidelberg.edu/,private nonprofit,915,122,0.8579,35233,9750
+203368,John Carroll University,University Heights,OH,https://jcu.edu/,private nonprofit,2274,525,0.809,51960,15529
+203517,Kent State University at Kent,Kent,OH,https://www.kent.edu/,public,19320,5533,0.8634,23791,19218
+203544,Kettering College,Kettering,OH,https://kc.edu/,private nonprofit,549,182,0.7654,16800,30185
+203580,Lake Erie College,Painesville,OH,https://www.lec.edu/,private nonprofit,852,167,0.7036,38700,19880
+203845,Marietta College,Marietta,OH,https://www.marietta.edu/,private nonprofit,952,86,0.7931,40842,21602
+203960,Mercy College of Ohio,Toledo,OH,https://www.mercycollege.edu/,private nonprofit,939,112,0.9322,19702,21180
+203997,Methodist Theological School in Ohio,Delaware,OH,https://www.mtso.edu/,private nonprofit,,186,,,
+204024,Miami University-Oxford,Oxford,OH,https://miamioh.edu/,public,16656,2022,0.754,42042,22384
+204185,University of Mount Union,Alliance,OH,https://www.mountunion.edu/,private nonprofit,1995,254,0.782,37700,14306
+204200,Mount St. Joseph University,Cincinnati,OH,https://www.msj.edu/,private nonprofit,1129,720,0.5912,39650,18600
+204477,Northeast Ohio Medical University,Rootstown,OH,https://www.neomed.edu/,public,,1029,,,
+204617,Ohio Dominican University,Columbus,OH,https://www.ohiodominican.edu/,private nonprofit,760,366,0.9423,36422,18990
+204635,Ohio Northern University,Ada,OH,https://www.onu.edu/,private nonprofit,2489,434,0.744,41670,13962
+204796,Ohio State University-Main Campus,Columbus,OH,https://www.osu.edu/,public,45638,14628,0.6057,42423,19288
+204857,Ohio University-Main Campus,Athens,OH,https://www.ohio.edu/,public,19633,5879,0.8499,25796,16814
+204936,Otterbein University,Westerville,OH,https://www.otterbein.edu/,private nonprofit,2157,121,0.8453,36598,19776
+205203,University of Rio Grande,Rio Grande,OH,https://www.rio.edu/,private nonprofit,1400,221,,20960,17588
+205443,Shawnee State University,Portsmouth,OH,https://www.shawnee.edu/,public,2247,237,,17808,17328
+205957,Franciscan University of Steubenville,Steubenville,OH,https://www.franciscan.edu/,private nonprofit,2901,757,0.5836,35900,10460
+206048,Tiffin University,Tiffin,OH,https://www.tiffin.edu/,private nonprofit,2051,989,0.8005,36500,16882
+206084,University of Toledo,Toledo,OH,https://www.utoledo.edu/,public,9770,3345,0.9202,22482,19393
+206288,United Theological Seminary,Dayton,OH,https://www.united.edu/,private nonprofit,,510,,,
+206349,Ursuline College,Pepper Pike,OH,https://www.ursuline.edu/,private nonprofit,670,293,0.7493,39780,17700
+206437,Walsh University,North Canton,OH,https://www.walsh.edu/,private nonprofit,1390,669,0.7074,37115,17775
+206604,Wright State University-Main Campus,Dayton,OH,https://www.wright.edu/,public,6762,3098,0.9633,22452,17220
+206622,Xavier University,Cincinnati,OH,https://www.xavier.edu/,private nonprofit,4207,1262,0.8641,52680,19020
+206695,Youngstown State University,Youngstown,OH,https://ysu.edu/,public,7961,2804,0.8445,11804,18110
+206835,Oklahoma Wesleyan University,Bartlesville,OK,https://www.okwu.edu/,private nonprofit,673,115,0.6617,35260,16124
+206862,Southern Nazarene University,Bethany,OK,https://www.snu.edu/,private nonprofit,1455,742,,32750,19960
+206941,University of Central Oklahoma,Edmond,OK,https://www.uco.edu/,public,10170,1777,0.7812,19930,26970
+207041,East Central University,Ada,OK,https://www.ecok.edu/,public,2467,733,0.5815,18442,28731
+207263,Northeastern State University,Tahlequah,OK,https://www.nsuok.edu/,public,4772,1640,0.9959,17708,23358
+207306,Northwestern Oklahoma State University,Alva,OK,https://www.nwosu.edu/,public,1498,292,0.6545,12210,15540
+207315,Oklahoma State University Center for Health Sciences,Tulsa,OK,https://medicine.okstate.edu/,public,,2256,,,
+207324,Oklahoma Christian University,Edmond,OK,https://www.oc.edu/,private nonprofit,1885,753,0.9654,28200,15300
+207342,University of Oklahoma-Health Sciences Center,Oklahoma City,OK,https://ouhsc.edu/,public,1214,2466,,,
+207388,Oklahoma State University-Main Campus,Stillwater,OK,https://www.okstate.edu/,public,21773,4914,0.7504,25964,20170
+207403,Oklahoma Baptist University,Shawnee,OK,https://www.okbu.edu/,private nonprofit,1308,142,0.4941,37330,14530
+207458,Oklahoma City University,Oklahoma City,OK,https://www.okcu.edu/,private nonprofit,1514,1452,0.7702,35648,20640
+207500,University of Oklahoma-Norman Campus,Norman,OK,https://www.ou.edu/,public,22734,7522,0.766,28301,21801
+207582,Oral Roberts University,Tulsa,OK,https://oru.edu/,private nonprofit,3487,919,0.989,37350,22946
+207661,Rogers State University,Claremore,OK,https://www.rsu.edu/,public,2657,137,,16410,23734
+207847,Southeastern Oklahoma State University,Durant,OK,https://www.se.edu/,public,3018,2627,0.7643,17340,14616
+207865,Southwestern Oklahoma State University,Weatherford,OK,https://www.swosu.edu/,public,3514,839,,8713,18698
+207971,University of Tulsa,Tulsa,OK,https://utulsa.edu/,private nonprofit,2813,1062,0.6151,52566,23013
+208646,Eastern Oregon University,La Grande,OR,https://www.eou.edu/,public,2172,392,0.9831,25854,14526
+208822,George Fox University,Newberg,OR,https://www.georgefox.edu/,private nonprofit,2699,1562,0.9351,44430,20458
+209056,Lewis & Clark College,Portland,OR,https://www.lclark.edu/,private nonprofit,2120,1365,0.7849,68048,17378
+209065,Linfield University,McMinnville,OR,https://www.linfield.edu/,private nonprofit,1621,57,0.8517,52650,18810
+209241,Mount Angel Seminary,Saint Benedict,OR,https://www.mountangelabbey.org/seminary,private nonprofit,38,86,1,32748,21518
+209296,National University of Natural Medicine,Portland,OR,https://www.nunm.edu/,private nonprofit,41,370,,,
+209409,Bushnell University,Eugene,OR,https://www.bushnell.edu/,private nonprofit,517,241,0.6728,36950,15750
+209490,Oregon Health & Science University,Portland,OR,https://www.ohsu.edu/,public,836,2106,,,
+209542,Oregon State University,Corvallis,OR,https://oregonstate.edu/,public,30743,5910,0.773,40077,21501
+209551,University of Oregon,Eugene,OR,https://www.uoregon.edu/,public,20497,3782,0.883,46077,17547
+209603,Pacific Northwest College of Art,Portland,OR,https://willamette.edu/pnca/index.html,private nonprofit,420,44,0.7485,51940,24888
+209612,Pacific University,Forest Grove,OR,https://www.pacificu.edu/,private nonprofit,1516,1838,0.8956,58348,15102
+209807,Portland State University,Portland,OR,https://www.pdx.edu/,public,13182,4537,0.9087,32565,20403
+209825,University of Portland,Portland,OR,https://www.up.edu/,private nonprofit,2957,299,0.8917,60100,19114
+210146,Southern Oregon University,Ashland,OR,https://www.sou.edu/,public,2751,878,0.8862,33314,21480
+210331,Corban University,Salem,OR,https://www.corban.edu/,private nonprofit,678,143,0.939,39166,20966
+210368,Western Seminary,Portland,OR,https://www.westernseminary.edu/,private nonprofit,,755,,,
+210401,Willamette University,Salem,OR,https://www.willamette.edu/,private nonprofit,1592,519,0.7709,54224,21034
+210429,Western Oregon University,Monmouth,OR,https://wou.edu/,public,3103,555,0.981,32787,16551
+210438,University of Western States,Portland,OR,https://www.uws.edu/,private nonprofit,0,959,,,
+210571,Albright College,Reading,PA,https://www.albright.edu/home/,private nonprofit,1217,150,0.7633,31025,19250
+210739,DeSales University,Center Valley,PA,https://www.desales.edu/,private nonprofit,2128,806,0.7709,48300,19479
+210775,Alvernia University,Reading,PA,https://www.alvernia.edu/,private nonprofit,2152,604,0.5806,47550,18560
+211088,Arcadia University,Glenside,PA,https://www.arcadia.edu/,private nonprofit,1948,1374,0.8022,50940,30490
+211273,Bryn Mawr College,Bryn Mawr,PA,https://www.brynmawr.edu/,private nonprofit,1359,319,0.2943,69220,
+211431,Carlow University,Pittsburgh,PA,https://www.carlow.edu/,private nonprofit,1348,1061,0.8695,37132,18532
+211440,Carnegie Mellon University,Pittsburgh,PA,https://www.cmu.edu/,private nonprofit,7304,8511,0.1166,68776,20164
+211468,Cedar Crest College,Allentown,PA,https://www.cedarcrest.edu/,private nonprofit,834,420,0.8407,47714,19271
+211556,Chatham University,Pittsburgh,PA,https://www.chatham.edu/,private nonprofit,1232,759,0.6196,45986,16504
+211583,Chestnut Hill College,Philadelphia,PA,https://www.chc.edu/,private nonprofit,815,420,0.7446,40240,29528
+211981,Delaware Valley University,Doylestown,PA,https://www.delval.edu/,private nonprofit,1628,431,0.9321,46190,18380
+212054,Drexel University,Philadelphia,PA,https://drexel.edu/,private nonprofit,13233,7844,0.7944,64212,22910
+212106,Duquesne University,Pittsburgh,PA,https://www.duq.edu/,private nonprofit,5350,2863,0.8356,51068,22658
+212115,East Stroudsburg University of Pennsylvania,East Stroudsburg,PA,https://www.esu.edu/,public,4814,742,0.9205,20230,24704
+212133,Eastern University,Saint Davids,PA,https://www.eastern.edu/about/student-consumer-information,private nonprofit,2404,6227,0.9077,40116,23166
+212197,Elizabethtown College,Elizabethtown,PA,https://www.etown.edu/,private nonprofit,1868,380,0.7787,39370,10882
+212601,Gannon University,Erie,PA,https://www.gannon.edu/,private nonprofit,2365,1421,0.7416,42641,20749
+212656,Geneva College,Beaver Falls,PA,https://www.geneva.edu/,private nonprofit,1096,106,,34480,10900
+212832,Gwynedd Mercy University,Gwynedd Valley,PA,https://www.gmercyu.edu/,private nonprofit,1067,716,0.8963,41960,25520
+212984,Holy Family University,Philadelphia,PA,https://www.holyfamily.edu/,private nonprofit,2464,582,0.7104,36388,15176
+213011,Immaculata University,Immaculata,PA,https://www.immaculata.edu/,private nonprofit,1320,860,0.8576,30170,17544
+213020,Indiana University of Pennsylvania,Indiana,PA,https://www.iup.edu/,public,6764,1720,0.9077,16804,17672
+213321,King's College,Wilkes-Barre,PA,https://www.kings.edu/,private nonprofit,1484,371,0.9311,45100,20841
+213349,Kutztown University of Pennsylvania,Kutztown,PA,https://www.kutztown.edu/,public,6180,1161,0.9075,16665,19744
+213358,La Roche University,Pittsburgh,PA,https://www.laroche.edu/,private nonprofit,751,325,0.7576,35684,18976
+213367,La Salle University,Philadelphia,PA,https://www.lasalle.edu/,private nonprofit,1953,1073,0.9659,40000,21160
+213400,Lancaster Bible College,Lancaster,PA,https://www.lbc.edu/,private nonprofit,1569,726,0.5589,30690,17684
+213507,Lebanon Valley College,Annville,PA,https://www.lvc.edu/,private nonprofit,1684,426,0.8377,53640,20174
+213543,Lehigh University,Bethlehem,PA,https://www.lehigh.edu/,private nonprofit,5898,1781,0.2593,67920,20680
+213598,Lincoln University,Lincoln University,PA,https://www.lincoln.edu/,public,1539,125,0.6572,20358,18211
+213631,United Lutheran Seminary,Gettysburg,PA,https://www.unitedlutheranseminary.edu/,private nonprofit,,254,,,
+213826,Marywood University,Scranton,PA,https://www.marywood.edu/,private nonprofit,1784,697,0.6058,43448,18463
+213987,Mercyhurst University,Erie,PA,https://www.mercyhurst.edu/,private nonprofit,2191,358,0.8102,47270,18917
+213996,Messiah University,Mechanicsburg,PA,https://www.messiah.edu/,private nonprofit,2259,755,0.7897,43580,19680
+214041,Millersville University of Pennsylvania,Millersville,PA,https://www.millersville.edu/,public,5728,1152,0.8619,23896,16560
+214069,Misericordia University,Dallas,PA,https://www.misericordia.edu/,private nonprofit,1672,480,0.7093,43000,26942
+214157,Moravian University,Bethlehem,PA,https://www.moravian.edu/,private nonprofit,1949,753,0.5417,55560,20270
+214166,Mount Aloysius College,Cresson,PA,https://www.mtaloy.edu/,private nonprofit,1094,13,0.8205,27884,16461
+214272,Neumann University,Aston,PA,https://www.neumann.edu/,private nonprofit,1533,586,0.8128,40272,22840
+214591,Pennsylvania State University-Penn State Erie-Behrend College,Erie,PA,https://behrend.psu.edu/,public,3240,92,0.9683,27254,24800
+214607,Pennsylvania State University-Penn State Great Valley,Malvern,PA,https://greatvalley.psu.edu/,public,,212,,,
+214713,Pennsylvania State University-Penn State Harrisburg,Middletown,PA,https://harrisburg.psu.edu/,public,4031,431,0.976,27254,24800
+214777,Pennsylvania State University-Main Campus,University Park,PA,https://psu.edu/,public,42284,8133,0.6056,43490,24800
+214971,Pennsylvania Academy of the Fine Arts,Philadelphia,PA,https://www.pafa.org/,private nonprofit,23,16,,35500,15000
+215062,University of Pennsylvania,Philadelphia,PA,https://www.upenn.edu/,private nonprofit,10650,17631,0.054,71236,23466
+215114,Cairn University-Langhorne,Langhorne,PA,https://www.cairn.edu/,private nonprofit,775,241,0.8817,35069,16200
+215123,Philadelphia College of Osteopathic Medicine,Philadelphia,PA,https://www.pcom.edu/,private nonprofit,,2901,,,
+215293,University of Pittsburgh-Pittsburgh Campus,Pittsburgh,PA,https://www.pitt.edu/,public,20370,9824,0.5808,43432,19176
+215424,Pittsburgh Theological Seminary,Pittsburgh,PA,https://www.pts.edu/,private nonprofit,,202,,,
+215442,Point Park University,Pittsburgh,PA,https://www.pointpark.edu/,private nonprofit,2331,1111,0.9691,41000,6450
+215619,Reconstructionist Rabbinical College,Wyncote,PA,https://www.rrc.edu/,private nonprofit,,46,,,
+215655,Robert Morris University,Moon Township,PA,https://www.rmu.edu/,private nonprofit,2896,950,0.8989,37350,19180
+215691,Rosemont College,Rosemont,PA,https://www.rosemont.edu/,private nonprofit,486,295,0.7634,26276,18067
+215743,Saint Francis University,Loretto,PA,https://www.francis.edu/,private nonprofit,1557,396,0.7682,45700,19264
+215770,Saint Joseph's University - Philadelphia,Philadelphia,PA,https://www.sju.edu/,private nonprofit,4948,2115,0.8883,55380,19822
+215798,Saint Vincent College,Latrobe,PA,https://www.stvincent.edu/,private nonprofit,1259,156,0.6173,43696,17682
+215813,Saint Vincent Seminary,Latrobe,PA,https://www.saintvincentseminary.edu/,private nonprofit,,79,,,
+215929,University of Scranton,Scranton,PA,https://www.scranton.edu/,private nonprofit,3554,1111,0.8123,55713,13372
+215947,Seton Hill University,Greensburg,PA,https://www.setonhill.edu/,private nonprofit,1492,426,0.7953,44424,15562
+216010,Shippensburg University of Pennsylvania,Shippensburg,PA,https://www.ship.edu/,public,4086,790,0.865,16418,17768
+216038,Slippery Rock University of Pennsylvania,Slippery Rock,PA,https://www.sru.edu/,public,6788,1541,0.7147,15162,17158
+216047,Saint Charles Borromeo Seminary-Overbrook,Ambler,PA,https://www.scs.edu/,private nonprofit,38,132,1,26805,9500
+216339,Temple University,Philadelphia,PA,https://www.temple.edu/,public,20970,8183,0.8041,36887,25091
+216357,Thiel College,Greenville,PA,https://www.thiel.edu/,private nonprofit,788,117,0.7155,39900,19300
+216366,Thomas Jefferson University,Philadelphia,PA,https://www.jefferson.edu/,private nonprofit,3755,4466,0.8097,49450,21587
+216597,Villanova University,Villanova,PA,https://www.villanova.edu/,private nonprofit,6938,3037,0.2698,70826,21930
+216694,Waynesburg University,Waynesburg,PA,https://www.waynesburg.edu/,private nonprofit,1009,201,0.8982,31350,17050
+216764,West Chester University of Pennsylvania,West Chester,PA,https://www.wcupa.edu/,public,14164,2722,0.784,23876,30592
+216852,Widener University,Chester,PA,https://www.widener.edu/,private nonprofit,2951,2738,0.7093,58280,12820
+216931,Wilkes University,Wilkes-Barre,PA,https://www.wilkes.edu/,private nonprofit,1985,3305,0.9064,44742,18056
+217013,Wilson College,Chambersburg,PA,https://www.wilson.edu/,private nonprofit,865,528,0.9211,27150,16638
+217156,Brown University,Providence,RI,https://www.brown.edu/,private nonprofit,7226,4046,0.0539,74650,
+217165,Bryant University,Smithfield,RI,https://www.bryant.edu/,private nonprofit,3194,436,0.6546,54404,14900
+217235,Johnson & Wales University-Providence,Providence,RI,https://www.jwu.edu/campuses/providence/,private nonprofit,3868,395,0.8841,44581,15858
+217305,New England Institute of Technology,East Greenwich,RI,https://www.neit.edu/,private nonprofit,1718,126,0.6673,38325,16872
+217402,Providence College,Providence,RI,https://www.providence.edu/,private nonprofit,4229,430,0.5089,65960,19430
+217420,Rhode Island College,Providence,RI,https://www.ric.edu/,public,5049,1001,0.9182,28268,17526
+217484,University of Rhode Island,Kingston,RI,https://web.uri.edu/,public,13381,2834,0.7216,38398,19148
+217493,Rhode Island School of Design,Providence,RI,https://www.risd.edu/,private nonprofit,2084,433,0.1866,65136,25300
+217518,Roger Williams University,Bristol,RI,https://www.rwu.edu/,private nonprofit,3946,312,0.8771,45978,19328
+217536,Salve Regina University,Newport,RI,https://www.salve.edu/,private nonprofit,2121,656,0.6817,52230,21326
+217633,Anderson University,Anderson,SC,https://www.andersonuniversity.edu/,private nonprofit,3183,1027,0.5471,36360,20612
+217688,Charleston Southern University,Charleston,SC,https://www.charlestonsouthern.edu/,private nonprofit,2893,706,0.9646,34080,15310
+217721,Benedict College,Columbia,SC,https://www.benedict.edu/,private nonprofit,1536,63,0.957,18103,14303
+217776,Southern Wesleyan University,Central,SC,https://www.swu.edu/,private nonprofit,747,196,0.9953,30550,14570
+217819,College of Charleston,Charleston,SC,https://www.charleston.edu/,public,10558,1046,0.6003,38844,21033
+217864,Citadel Military College of South Carolina,Charleston,SC,https://citadel.edu/,public,2705,1056,0.2272,40061,41804
+217873,Claflin University,Orangeburg,SC,https://www.claflin.edu/,private nonprofit,1706,121,0.6493,19075,24020
+217882,Clemson University,Clemson,SC,https://www.clemson.edu/,public,23300,5676,0.3834,42378,21276
+217925,Columbia International University,Columbia,SC,https://www.ciu.edu/,private nonprofit,716,1949,0.9447,27900,17140
+217961,Converse University,Spartanburg,SC,https://www.converse.edu/,private nonprofit,1173,614,0.6774,34144,21270
+217998,Erskine College,Due West,SC,https://www.erskine.edu/,private nonprofit,766,109,0.6274,36710,15651
+218061,Francis Marion University,Florence,SC,https://www.fmarion.edu/,public,2628,420,0.8639,21544,16684
+218070,Furman University,Greenville,SC,https://www.furman.edu/,private nonprofit,2379,171,0.4295,61444,20814
+218229,Lander University,Greenwood,SC,https://www.lander.edu/,public,3397,602,0.8131,21300,18155
+218335,Medical University of South Carolina,Charleston,SC,https://musc.edu/,public,303,2943,,,
+218441,North Greenville University,Tigerville,SC,https://www.ngu.edu/,private nonprofit,1819,284,0.6667,26820,19300
+218539,Presbyterian College,Clinton,SC,https://www.presby.edu/,private nonprofit,852,242,0.6837,46160,23273
+218645,University of South Carolina Aiken,Aiken,SC,https://www.usca.edu/,public,2962,733,0.7854,21218,20070
+218663,University of South Carolina-Columbia,Columbia,SC,https://www.sc.edu/,public,29820,8345,0.6015,37376,20048
+218724,Coastal Carolina University,Conway,SC,https://www.coastal.edu/,public,10377,537,0.7527,29926,16790
+218733,South Carolina State University,Orangeburg,SC,https://scsu.edu/,public,2934,292,0.8262,21750,20000
+218742,University of South Carolina-Upstate,Spartanburg,SC,https://www.uscupstate.edu/,public,4038,429,0.6726,23090,18183
+218964,Winthrop University,Rock Hill,SC,https://www.winthrop.edu/,public,3523,925,0.7925,28720,25576
+219000,Augustana University,Sioux Falls,SD,https://www.augie.edu/,private nonprofit,1965,387,0.6775,41768,22576
+219198,Mount Marty University,Yankton,SD,https://www.mountmarty.edu/,private nonprofit,697,262,0.4257,35775,16914
+219259,Northern State University,Aberdeen,SD,https://northern.edu/,public,1273,539,0.93,12057,15247
+219277,Oglala Lakota College,Kyle,SD,https://www.olc.edu/,public,1097,49,,2684,12850
+219347,South Dakota School of Mines and Technology,Rapid City,SD,https://www.sdsmt.edu/,public,2071,360,0.7987,16200,19500
+219356,South Dakota State University,Brookings,SD,https://www.sdstate.edu/,public,9198,1337,0.9834,13166,17614
+219374,Sinte Gleska University,Mission,SD,https://www.sintegleska.edu/,public,487,77,,4714,18000
+219383,University of Sioux Falls,Sioux Falls,SD,https://www.usiouxfalls.edu/,private nonprofit,1218,209,0.8289,22900,17230
+219471,University of South Dakota,Vermillion,SD,https://www.usd.edu/,public,5439,3000,0.9878,13299,17334
+219602,Austin Peay State University,Clarksville,TN,https://www.apsu.edu/,public,7560,1513,0.9641,15216,20134
+219709,Belmont University,Nashville,TN,https://www.belmont.edu/,private nonprofit,7137,1628,0.9528,43750,27010
+219718,Bethel University,McKenzie,TN,https://www.bethelu.edu/,private nonprofit,1547,262,0.6023,18712,17060
+219806,Carson-Newman University,Jefferson City,TN,https://www.cn.edu/,private nonprofit,1387,1073,0.9045,38700,17397
+219833,Christian Brothers University,Memphis,TN,https://www.cbu.edu/,private nonprofit,905,617,0.867,39750,21921
+219949,Cumberland University,Lebanon,TN,https://www.cumberland.edu/,private nonprofit,2104,712,0.6733,28540,19280
+219976,Lipscomb University,Nashville,TN,https://www.lipscomb.edu/,private nonprofit,2997,1681,0.6773,42596,22704
+220075,East Tennessee State University,Johnson City,TN,https://www.etsu.edu/,public,10004,2899,0.8619,15194,22797
+220215,Freed-Hardeman University,Henderson,TN,https://www.fhu.edu/,private nonprofit,1212,433,0.5968,26260,9415
+220473,Johnson University,Knoxville,TN,https://johnsonu.edu/,private nonprofit,743,232,0.6511,21854,19033
+220516,King University,Bristol,TN,https://www.king.edu/,private nonprofit,908,193,0.9972,37564,20374
+220552,South College,Knoxville,TN,https://www.south.edu/,private for-profit,8745,2775,,19360,24120
+220613,Lee University,Cleveland,TN,https://www.leeuniversity.edu/,private nonprofit,2617,443,0.7052,24870,16130
+220631,Lincoln Memorial University,Harrogate,TN,https://www.lmunet.edu/,private nonprofit,1572,4413,0.6259,27368,15505
+220701,The University of Tennessee Southern,Pulaski,TN,https://www.utsouthern.edu/,public,864,34,0.8671,11264,19775
+220792,Meharry Medical College,Nashville,TN,https://www.mmc.edu/,private nonprofit,,1226,,,
+220862,University of Memphis,Memphis,TN,https://www.memphis.edu/,public,12701,4506,0.7203,15960,19280
+220978,Middle Tennessee State University,Murfreesboro,TN,https://www.mtsu.edu/,public,16301,2446,0.6909,33428,18950
+221351,Rhodes College,Memphis,TN,https://www.rhodes.edu/,private nonprofit,1836,23,0.5035,59082,18336
+221519,The University of the South,Sewanee,TN,https://www.sewanee.edu/,private nonprofit,1607,80,0.569,58226,18878
+221661,Southern Adventist University,Collegedale,TN,https://www.southern.edu/,private nonprofit,2773,300,0.655,28900,19200
+221731,Tennessee Wesleyan University,Athens,TN,https://www.tnwesleyan.edu/,private nonprofit,846,280,0.6885,32050,15464
+221740,The University of Tennessee-Chattanooga,Chattanooga,TN,https://utc.edu/,public,10074,1573,0.8109,19068,18396
+221759,The University of Tennessee-Knoxville,Knoxville,TN,https://www.utk.edu/,public,30418,8164,0.416,33256,20604
+221838,Tennessee State University,Nashville,TN,https://www.tnstate.edu/,public,4848,1253,0.7011,22848,28360
+221847,Tennessee Technological University,Cookeville,TN,https://www.tntech.edu/,public,8698,1324,0.7613,16126,22054
+221892,Trevecca Nazarene University,Nashville,TN,https://www.trevecca.edu/,private nonprofit,1737,1292,0.6944,33300,27684
+221971,Union University,Jackson,TN,https://www.uu.edu/,private nonprofit,1607,779,0.6041,41470,19294
+221999,Vanderbilt University,Nashville,TN,https://www.vanderbilt.edu/,private nonprofit,7208,6354,0.0586,71226,
+222628,Amberton University,Garland,TX,https://www.amberton.edu/,private nonprofit,114,774,,,
+222831,Angelo State University,San Angelo,TX,https://www.angelo.edu/,public,5643,1840,0.8301,18180,17966
+222983,Austin College,Sherman,TX,https://www.austincollege.edu/,private nonprofit,1165,52,0.4765,50014,13408
+223001,Austin Presbyterian Theological Seminary,Austin,TX,https://www.austinseminary.edu/,private nonprofit,,155,,,
+223223,Baylor College of Medicine,Houston,TX,https://www.bcm.edu/,private nonprofit,,1774,,,
+223232,Baylor University,Waco,TX,https://www.baylor.edu/,private nonprofit,14785,5711,0.5128,63620,21140
+224147,Texas A & M University-Corpus Christi,Corpus Christi,TX,https://www.tamucc.edu/,public,8034,2946,0.8858,20673,17244
+224226,Dallas Baptist University,Dallas,TX,https://www.dbu.edu/,private nonprofit,2403,1339,0.8884,41870,18720
+224305,Dallas Theological Seminary,Dallas,TX,https://www.dts.edu/,private nonprofit,,2589,,,
+224323,University of Dallas,Irving,TX,https://udallas.edu/,private nonprofit,1403,634,0.5344,56630,16878
+224545,Texas A&M University-Texarkana,Texarkana,TX,https://www.tamut.edu/,public,1982,430,0.6354,20607,20320
+224554,East Texas A&M University,Commerce,TX,https://www.etamu.edu/,public,9912,3260,0.9224,22176,18654
+224712,Episcopal Theological Seminary of the Southwest,Austin,TX,https://www.ssw.edu/,private nonprofit,,109,,,
+225247,Hardin-Simmons University,Abilene,TX,https://www.hsutx.edu/,private nonprofit,1283,374,0.9,34260,16100
+225399,Houston Christian University,Houston,TX,https://www.hc.edu/,private nonprofit,2886,1377,0.8444,40680,20514
+225414,University of Houston-Clear Lake,Houston,TX,https://www.uhcl.edu/,public,6078,1998,0.9052,21114,19712
+225432,University of Houston-Downtown,Houston,TX,https://www.uhd.edu/,public,12555,1108,0.8996,17428,23152
+225502,Texas A&M University-Victoria,Victoria,TX,https://www.tamuv.edu/,public,2513,959,0.959,16869,14764
+225511,University of Houston,Houston,TX,https://www.uh.edu/,public,38380,8723,0.7392,22427,19186
+225575,Huston-Tillotson University,Austin,TX,https://www.htu.edu/,private nonprofit,1005,35,0.3909,26709,14010
+225627,University of the Incarnate Word,San Antonio,TX,https://www.uiw.edu/,private nonprofit,4440,2409,0.9814,38650,19372
+226091,Lamar University,Beaumont,TX,https://www.lamar.edu/,public,8150,9588,0.8641,18625,16830
+226152,Texas A & M International University,Laredo,TX,https://www.tamiu.edu/,public,6667,1781,0.4437,19334,14527
+226383,Lubbock Christian University,Lubbock,TX,https://lcu.edu/,private nonprofit,1252,282,0.731,30220,18360
+226471,University of Mary Hardin-Baylor,Belton,TX,https://go.umhb.edu/,private nonprofit,2759,518,0.9576,33140,17544
+226833,Midwestern State University,Wichita Falls,TX,https://www.msutexas.edu/,public,4087,1021,0.9352,22730,16316
+227216,University of North Texas,Denton,TX,https://www.unt.edu/,public,34341,12406,0.7223,21029,19103
+227289,Oblate School of Theology,San Antonio,TX,https://www.ost.edu/,private nonprofit,,173,,,
+227331,Our Lady of the Lake University,San Antonio,TX,https://www.ollusa.edu/,private nonprofit,1066,860,,32138,16202
+227368,The University of Texas Rio Grande Valley,Edinburg,TX,https://www.utrgv.edu/,public,28666,5207,0.9419,19713,17393
+227526,Prairie View A & M University,Prairie View,TX,https://www.pvamu.edu/,public,8877,1045,0.7931,26874,16571
+227757,Rice University,Houston,TX,https://www.rice.edu/,private nonprofit,4776,4172,0.08,67857,24765
+227845,Saint Edward's University,Austin,TX,https://www.stedwards.edu/,private nonprofit,2493,534,0.8142,51890,23038
+227863,University of St Thomas,Houston,TX,https://www.stthom.edu/,private nonprofit,3220,936,0.8992,35754,16528
+227881,Sam Houston State University,Huntsville,TX,https://www.shsu.edu/,public,17743,3252,0.9026,19068,17230
+228149,St. Mary's University,San Antonio,TX,https://www.stmarytx.edu/,private nonprofit,1951,1307,0.9776,38670,8300
+228246,Southern Methodist University,Dallas,TX,https://www.smu.edu/,private nonprofit,7277,4831,0.6335,69722,17758
+228431,Stephen F Austin State University,Nacogdoches,TX,https://www.sfasu.edu/,public,8728,1343,0.9399,20948,17352
+228459,Texas State University,San Marcos,TX,https://www.txst.edu/,public,36177,4438,0.8932,22821,18190
+228501,Sul Ross State University,Alpine,TX,https://www.sulross.edu/,public,1396,494,0.9871,17672,21934
+228529,Tarleton State University,Stephenville,TX,https://www.tarleton.edu/,public,12673,2179,0.8955,18019,18925
+228635,University of Texas Southwestern Medical Center,Dallas,TX,https://www.utsouthwestern.edu/,public,,2549,,,
+228644,The University of Texas Health Science Center at San Antonio,San Antonio,TX,https://www.uthscsa.edu/,public,930,2856,,,
+228653,The University of Texas Medical Branch at Galveston,Galveston,TX,https://www.utmb.edu/,public,545,2696,,,
+228705,Texas A&M University-Kingsville,Kingsville,TX,https://www.tamuk.edu/,public,4748,1478,0.9092,25806,18343
+228723,Texas A&M University-College Station,College Station,TX,https://www.tamu.edu/,public,59615,17611,0.5743,39974,18114
+228769,The University of Texas at Arlington,Arlington,TX,https://www.uta.edu/,public,32294,12411,0.799,29432,20156
+228778,The University of Texas at Austin,Austin,TX,https://www.utexas.edu/,public,42855,10699,0.2664,44816,21576
+228787,The University of Texas at Dallas,Richardson,TX,https://www.utdallas.edu/,public,21751,8028,0.6513,40164,21263
+228796,The University of Texas at El Paso,El Paso,TX,https://www.utep.edu/,public,21005,3921,0.9992,25110,19046
+228802,The University of Texas at Tyler,Tyler,TX,https://www.uttyler.edu/,public,7440,2679,0.9402,25184,22008
+228875,Texas Christian University,Fort Worth,TX,https://www.tcu.edu/,private nonprofit,11026,1889,0.4449,63590,23142
+228909,University of North Texas Health Science Center,Fort Worth,TX,https://www.unthealth.edu/,public,41,2291,,,
+228981,Texas Lutheran University,Seguin,TX,https://www.tlu.edu/,private nonprofit,1304,104,0.9571,37800,21560
+229018,The University of Texas Permian Basin,Odessa,TX,https://www.utpb.edu/,public,3911,1367,0.9489,21836,22494
+229027,The University of Texas at San Antonio,San Antonio,TX,https://www.utsa.edu/,public,30580,4643,0.8679,21939,19470
+229063,Texas Southern University,Houston,TX,https://www.tsu.edu/,public,6844,1860,0.9691,21473,26352
+229115,Texas Tech University,Lubbock,TX,https://www.ttu.edu/,public,32394,8177,0.7265,24451,17234
+229160,Texas Wesleyan University,Fort Worth,TX,https://www.txwes.edu/,private nonprofit,1741,691,0.6916,40844,19406
+229179,Texas Woman's University,Denton,TX,https://www.twu.edu/,public,8767,5322,0.9612,18720,18861
+229267,Trinity University,San Antonio,TX,https://new.trinity.edu/,private nonprofit,2505,169,0.2592,56496,17802
+229300,The University of Texas Health Science Center at Houston,Houston,TX,https://www.uth.edu/,public,465,4473,,,
+229337,Texas Tech University Health Sciences Center,Lubbock,TX,https://www.ttuhsc.edu/,public,1482,3616,,,
+229780,Wayland Baptist University,Plainview,TX,https://www.wbu.edu/,private nonprofit,2041,722,0.5596,23902,20282
+229814,West Texas A & M University,Canyon,TX,https://www.wtamu.edu/,public,6917,2119,0.9868,24829,19396
+230038,Brigham Young University,Provo,UT,https://byu.edu/,private nonprofit,32952,2921,0.6778,6888,16604
+230171,Utah Tech University,Saint George,UT,https://utahtech.edu/,public,8552,161,,18712,17386
+230366,Eagle Gate College-Murray,Murray,UT,https://eaglegatecollege.edu/,private for-profit,351,47,,16606,
+230603,Southern Utah University,Cedar City,UT,https://www.suu.edu/,public,9289,2318,0.8179,21646,14400
+230728,Utah State University,Logan,UT,https://www.usu.edu/,public,20272,3198,0.9247,26259,15006
+230737,Utah Valley University,Orem,UT,https://www.uvu.edu/,public,28453,997,,18992,17458
+230764,University of Utah,Salt Lake City,UT,https://www.utah.edu/,public,27264,8830,0.8598,31768,37400
+230782,Weber State University,Ogden,UT,https://www.weber.edu/,public,16360,1029,,17745,21532
+230807,Westminster University,Salt Lake City,UT,https://www.westminsteru.edu/,private nonprofit,823,313,0.6657,44980,17132
+230816,Bennington College,Bennington,VT,https://www.bennington.edu/,private nonprofit,780,130,0.4453,68746,23025
+230959,Middlebury College,Middlebury,VT,https://www.middlebury.edu/college/,private nonprofit,2738,43,0.1075,70640,17538
+230995,Norwich University,Northfield,VT,https://www.norwich.edu/,private nonprofit,2428,523,0.7444,51710,19480
+231059,Saint Michael's College,Colchester,VT,https://www.smcvt.edu/,private nonprofit,1092,203,0.8451,52550,21464
+231068,SIT Graduate Institute,Brattleboro,VT,https://www.sit.edu/,private nonprofit,0,59,,,
+231165,Vermont State University,Randolph,VT,https://vermontstate.edu/,public,3590,985,0.8167,23094,21630
+231174,University of Vermont,Burlington,VT,https://www.uvm.edu/,public,11743,2200,0.653,47554,21332
+231554,Bluefield University,Bluefield,VA,https://www.bluefield.edu/,private nonprofit,614,332,0.5931,26770,12668
+231624,William & Mary,Williamsburg,VA,https://www.wm.edu/,public,7055,2755,0.3407,52725,20781
+231651,Regent University,Virginia Beach,VA,https://www.regent.edu/,private nonprofit,4729,5608,0.3812,22740,17096
+231712,Christopher Newport University,Newport News,VA,https://cnu.edu/,public,4365,85,0.8604,31440,21548
+232025,Emory & Henry University,Emory,VA,https://www.emoryhenry.edu/,private nonprofit,1078,228,0.8365,39975,11400
+232043,Eastern Mennonite University,Harrisonburg,VA,https://emu.edu/,private nonprofit,754,363,1,45650,16370
+232186,George Mason University,Fairfax,VA,https://www.gmu.edu/,public,27752,11432,0.8748,39312,28410
+232265,Hampton University,Hampton,VA,https://www.hamptonu.edu/,private nonprofit,3727,516,0.6225,31512,20588
+232308,Hollins University,Roanoke,VA,https://www.hollins.edu/,private nonprofit,665,96,0.6795,44640,21310
+232423,James Madison University,Harrisonburg,VA,https://www.jmu.edu/index.shtml,public,20888,1767,0.7152,32230,20522
+232557,Liberty University,Lynchburg,VA,https://www.liberty.edu/,private nonprofit,50012,51366,0.9898,23171,21488
+232566,Longwood University,Farmville,VA,https://www.longwood.edu/,public,3015,1298,0.9022,29146,22830
+232609,University of Lynchburg,Lynchburg,VA,https://www.lynchburg.edu/,private nonprofit,1577,721,0.4301,38150,22839
+232672,Mary Baldwin University,Staunton,VA,https://www.marybaldwin.edu/,private nonprofit,1090,648,,35357,17000
+232681,University of Mary Washington,Fredericksburg,VA,https://www.umw.edu/,public,3566,166,0.7978,28810,18660
+232706,Marymount University,Arlington,VA,https://www.marymount.edu/,private nonprofit,1810,1557,0.9316,42986,26320
+232885,Sentara College of Health Sciences,Chesapeake,VA,https://www.sentara.edu/,private nonprofit,242,61,,,
+232937,Norfolk State University,Norfolk,VA,https://www.nsu.edu/,public,5392,643,0.8777,21806,17752
+232982,Old Dominion University,Norfolk,VA,https://www.odu.edu/,public,17514,5997,0.9036,34325,22143
+233277,Radford University,Radford,VA,https://www.radford.edu/,public,6038,1651,0.8953,26734,19123
+233301,Randolph College,Lynchburg,VA,https://www.randolphcollege.edu/,private nonprofit,658,122,0.9371,31590,
+233374,University of Richmond,University of Richmond,VA,https://www.richmond.edu/,private nonprofit,2980,667,0.222,67840,20620
+233426,Roanoke College,Salem,VA,https://www.roanoke.edu/,private nonprofit,1767,11,0.8306,39208,19106
+233541,Shenandoah University,Winchester,VA,https://www.su.edu/,private nonprofit,2116,1813,0.7695,37860,17220
+233842,Union Presbyterian Seminary,Richmond,VA,https://www.upsem.edu/,private nonprofit,,159,,,
+233921,Virginia Polytechnic Institute and State University,Blacksburg,VA,https://www.vt.edu/,public,30923,7822,0.5478,38914,21460
+234030,Virginia Commonwealth University,Richmond,VA,https://www.vcu.edu/,public,20753,7254,0.9262,40654,30366
+234076,University of Virginia-Main Campus,Charlottesville,VA,https://www.virginia.edu/,public,17597,8524,0.1681,61457,20350
+234155,Virginia State University,Petersburg,VA,https://www.vsu.edu/,public,5074,481,0.8863,23404,21756
+234164,Virginia Union University,Richmond,VA,https://www.vuu.edu/,private nonprofit,1203,441,0.9799,19660,35302
+234173,Virginia Wesleyan University,Virginia Beach,VA,https://www.vwu.edu/,private nonprofit,1256,104,0.7287,38780,16890
+234827,Central Washington University,Ellensburg,WA,https://www.cwu.edu/,public,7833,494,0.9062,28362,20971
+235097,Eastern Washington University,Cheney,WA,https://www.ewu.edu/,public,6222,3540,0.9075,26073,21357
+235167,The Evergreen State College,Olympia,WA,https://www.evergreen.edu/,public,2160,214,0.9637,32925,22928
+235316,Gonzaga University,Spokane,WA,https://www.gonzaga.edu/,private nonprofit,5198,2189,0.8169,57250,23554
+235422,Heritage University,Toppenish,WA,https://www.heritage.edu/,private nonprofit,812,122,,21556,22546
+235547,Bastyr University,Kenmore,WA,https://www.bastyr.edu/,private nonprofit,39,695,,,
+236133,Northwest University,Kirkland,WA,https://www.northwestu.edu/,private nonprofit,645,378,0.832,37360,16084
+236230,Pacific Lutheran University,Tacoma,WA,https://www.plu.edu/,private nonprofit,2401,351,0.7802,53096,17348
+236328,University of Puget Sound,Tacoma,WA,https://www.pugetsound.edu/,private nonprofit,1594,270,0.7225,65886,21860
+236452,Saint Martin's University,Lacey,WA,https://www.stmartin.edu/,private nonprofit,1158,201,0.898,46856,24787
+236577,Seattle Pacific University,Seattle,WA,https://spu.edu/,private nonprofit,1762,485,0.834,44367,22249
+236595,Seattle University,Seattle,WA,https://www.seattleu.edu/,private nonprofit,4062,3111,0.7692,58965,20963
+236896,Walla Walla University,College Place,WA,https://www.wallawalla.edu/,private nonprofit,1252,113,,35757,14721
+236939,Washington State University,Pullman,WA,https://wsu.edu/,public,21099,4230,0.8664,30994,18572
+236948,University of Washington-Seattle Campus,Seattle,WA,https://www.washington.edu/,public,31942,16313,0.3915,44640,22332
+237011,Western Washington University,Bellingham,WA,https://wwu.edu/,public,13544,958,0.9325,29091,21978
+237066,Whitworth University,Spokane,WA,https://www.whitworth.edu/,private nonprofit,1858,447,0.8978,55450,22993
+237181,Bethany College,Bethany,WV,https://www.bethanywv.edu/,private nonprofit,614,25,0.5879,38896,11468
+237312,University of Charleston,Charleston,WV,https://www.ucwv.edu/,private nonprofit,2259,714,0.6152,33990,16570
+237330,Concord University,Athens,WV,https://www.concord.edu/,public,1504,334,0.9256,22192,17820
+237525,Marshall University,Huntington,WV,https://www.marshall.edu/,public,7266,2812,0.9573,20390,18220
+237792,Shepherd University,Shepherdstown,WV,https://www.shepherd.edu/,public,2344,307,0.9678,19706,15000
+237899,West Virginia State University,Institute,WV,https://www.wvstateu.edu/,public,1321,136,0.9596,14990,19080
+237932,West Liberty University,West Liberty,WV,https://www.westliberty.edu/,public,1511,365,0.9727,17442,18660
+237969,West Virginia Wesleyan College,Buckhannon,WV,https://www.wvwc.edu/,private nonprofit,954,84,0.9334,34416,17047
+238032,West Virginia University,Morgantown,WV,https://www.wvu.edu/,public,17385,5437,0.89,30432,21146
+238078,Wheeling University,Wheeling,WV,https://www.wheeling.edu/,private nonprofit,589,155,0.6316,31090,16283
+238193,Alverno College,Milwaukee,WI,https://www.alverno.edu/,private nonprofit,631,644,0.8574,35112,22476
+238324,Bellin College,Green Bay,WI,https://www.bellincollege.edu/,private nonprofit,372,271,0.9718,31949,28354
+238458,Carroll University,Waukesha,WI,https://www.carrollu.edu/,private nonprofit,2523,557,0.6684,40680,14542
+238476,Carthage College,Kenosha,WI,https://www.carthage.edu/,private nonprofit,2660,169,0.8706,41000,17705
+238616,Concordia University-Wisconsin,Mequon,WI,https://www.cuw.edu/,private nonprofit,2197,2852,0.782,36530,21430
+238661,Edgewood University,Madison,WI,https://www.edgewood.edu/,private nonprofit,1107,1223,0.7573,37120,14910
+238980,Lakeland University,Plymouth,WI,https://www.lakeland.edu/,private nonprofit,1212,402,0.8628,34516,18354
+239080,Marian University,Fond Du Lac,WI,https://www.marianuniversity.edu/,private nonprofit,1010,225,0.7498,37422,13364
+239105,Marquette University,Milwaukee,WI,https://www.marquette.edu/,private nonprofit,7660,3701,0.8134,53270,20280
+239169,Medical College of Wisconsin,Milwaukee,WI,https://www.mcw.edu/,private nonprofit,,1677,,,
+239318,Milwaukee School of Engineering,Milwaukee,WI,https://www.msoe.edu/,private nonprofit,2654,249,0.5893,52228,13382
+239390,Mount Mary University,Milwaukee,WI,https://www.mtmary.edu/,private nonprofit,631,430,0.6233,36490,15652
+239424,Nashotah House,Nashotah,WI,https://www.nashotah.edu/,private nonprofit,,143,,,
+239637,Sacred Heart Seminary and School of Theology,Franklin,WI,https://www.shsst.edu/,private nonprofit,,128,,,
+239716,Saint Norbert College,De Pere,WI,https://www.snc.edu/,private nonprofit,1662,62,0.8574,46696,15981
+240107,Viterbo University,La Crosse,WI,https://www.viterbo.edu/,private nonprofit,1249,795,0.7243,35790,16628
+240189,University of Wisconsin-Whitewater,Whitewater,WI,https://www.uww.edu/,public,9405,1662,0.8572,19147,11860
+240213,Wisconsin School of Professional Psychology,Milwaukee,WI,https://www.wspp.edu/,private nonprofit,,78,,,
+240268,University of Wisconsin-Eau Claire,Eau Claire,WI,https://www.uwec.edu/,public,8895,698,0.8234,20272,11834
+240277,University of Wisconsin-Green Bay,Green Bay,WI,https://www.uwgb.edu/,public,6341,542,0.8859,17573,13786
+240329,University of Wisconsin-La Crosse,La Crosse,WI,https://www.uwlax.edu/,public,9277,945,0.755,20453,11362
+240365,University of Wisconsin-Oshkosh,Oshkosh,WI,https://www.uwosh.edu/,public,6877,959,0.865,17302,15518
+240374,University of Wisconsin-Parkside,Kenosha,WI,https://www.uwp.edu/,public,2844,741,0.7539,18275,14978
+240392,Herzing University-Madison,Madison,WI,https://www.herzing.edu/,private nonprofit,2494,2753,0.943,13820,
+240417,University of Wisconsin-Stout,Menomonie,WI,https://www.uwstout.edu/,public,5842,790,0.8767,20188,
+240426,University of Wisconsin-Superior,Superior,WI,https://www.uwsuper.edu/,public,1807,796,0.9301,17581,14930
+240444,University of Wisconsin-Madison,Madison,WI,https://www.wisc.edu/,public,36902,13004,0.452,44191,19558
+240453,University of Wisconsin-Milwaukee,Milwaukee,WI,https://uwm.edu/,public,16758,4162,0.9068,23515,16264
+240462,University of Wisconsin-Platteville,Platteville,WI,https://www.uwplatt.edu/,public,5837,344,0.8938,18438,14089
+240471,University of Wisconsin-River Falls,River Falls,WI,https://www.uwrf.edu/,public,4205,363,0.8172,18321,17130
+240480,University of Wisconsin-Stevens Point,Stevens Point,WI,https://www.uwsp.edu/,public,7306,743,0.918,18689,12894
+240727,University of Wyoming,Laramie,WY,https://www.uwyo.edu/,public,7944,2683,0.9688,25015,16000
+240754,University of Guam,Mangilao,GU,https://www.uog.edu/,public,2515,347,,11414,24623
+241191,Universidad Adventista de las Antillas,Mayaguez,PR,https://www.uaa.edu/,private nonprofit,830,91,1,8350,13160
+241216,Atlantic University,Guaynabo,PR,https://www.atlanticu.edu/,private nonprofit,1451,89,,8928,10515
+241225,Universidad Central de Bayamon,Bayamón,PR,https://ucb.edu.pr/,private nonprofit,539,135,0.6594,6370,12875
+241331,Albizu University-San Juan,San Juan,PR,https://www.albizu.edu/,private nonprofit,728,1775,1,8505,27284
+241377,Caribbean University-Bayamon,Bayamon,PR,https://www.caribbean.edu/,private nonprofit,639,260,,8844,21965
+241395,Pontifical Catholic University of Puerto Rico-Arecibo,Arecibo,PR,https://www.pucpr.edu/arecibo,private nonprofit,273,342,0.9378,6670,18808
+241410,Pontifical Catholic University of Puerto Rico-Ponce,Ponce,PR,https://www.pucpr.edu/,private nonprofit,3874,1562,0.9808,6770,19263
+241614,Universidad Teologica del Caribe,Trujillo Alto,PR,https://utcpr.edu/,private nonprofit,173,92,,6660,9850
+241739,Universidad Ana G. Mendez-Cupey Campus,San Juan,PR,https://uagm.edu/,private nonprofit,4540,1485,,7910,14500
+241793,Center for Advanced Studies On Puerto Rico and the Caribbean,San Juan,PR,https://ceaprc.edu/,private nonprofit,,358,,,
+241836,EDP University of Puerto Rico Inc-San Sebastian,San Sebastian,PR,https://www.edpuniversity.edu/,private nonprofit,1032,31,0.9574,14125,14200
+242617,Inter American University of Puerto Rico-San German,San German,PR,https://www.sg.inter.edu/,private nonprofit,2569,501,0.4248,5780,20284
+242626,Inter American University of Puerto Rico-Aguadilla,Aguadilla,PR,https://aguadilla.inter.edu/,private nonprofit,2906,191,0.4176,5742,20284
+242635,Inter American University of Puerto Rico-Arecibo,Arecibo,PR,https://www.arecibo.inter.edu/,private nonprofit,2220,199,0.382,5780,20284
+242644,Inter American University of Puerto Rico-Barranquitas,Barranquitas,PR,https://www.br.inter.edu/,private nonprofit,937,73,0.8595,5742,20284
+242653,Inter American University of Puerto Rico-Metro,San Juan,PR,https://metro.inter.edu/,private nonprofit,2607,1390,0.6972,5780,20284
+242662,Inter American University of Puerto Rico-Ponce,Mercedita,PR,https://ponce.inter.edu/,private nonprofit,2404,489,0.3373,5780,20284
+242680,Inter American University of Puerto Rico-Fajardo,Fajardo,PR,https://fajardo.inter.edu/,private nonprofit,1072,88,0.2654,5780,20284
+242705,Inter American University of Puerto Rico-Bayamon,Bayamon,PR,https://bayamon.inter.edu/,private nonprofit,3476,48,0.3962,5780,20284
+242972,NUC University,Bayamon,PR,https://www.nuc.edu/,private for-profit,28918,1820,,17327,14056
+243081,Ponce Health Sciences University,Ponce,PR,https://www.phsu.edu/,private for-profit,,970,,20949,38049
+243197,University of Puerto Rico-Mayaguez,Mayaguez,PR,https://www.uprm.edu/,public,9539,854,0.5652,5954,20185
+243203,University of Puerto Rico-Medical Sciences,San Juan,PR,https://www.rcm.upr.edu/,public,233,1711,,,
+243221,University of Puerto Rico-Rio Piedras,San Juan,PR,https://www.uprrp.edu/,public,8572,2602,0.5459,5354,20185
+243346,Universidad Ana G. Mendez-Carolina Campus,Carolina,PR,https://uagm.edu/,private nonprofit,4468,621,,8560,14500
+243443,Universidad del Sagrado Corazon,Santurce,PR,https://www.sagrado.edu/,private nonprofit,4442,543,0.5802,6700,21000
+243498,Seminario Evangelico de Puerto Rico,San Juan,PR,https://www.se-pr.edu/,private nonprofit,,135,,,
+243577,Universidad Politecnica de Puerto Rico,Hato Rey,PR,https://www.pupr.edu/,private nonprofit,3594,553,,10722,22849
+243586,Pontifical Catholic University of Puerto Rico-Mayaguez,Mayaguez,PR,https://recintomayaguez.pucpr.edu/,private nonprofit,555,98,0.9917,6670,17799
+243601,Universidad Ana G. Mendez-Gurabo Campus,Gurabo,PR,https://uagm.edu/,private nonprofit,7868,2003,,8560,14500
+243665,University of the Virgin Islands,Charlotte Amalie,VI,https://www.uvi.edu/,public,1518,223,0.9898,16557,17854
+243744,Stanford University,Stanford,CA,https://www.stanford.edu/,private nonprofit,7554,10721,0.0361,68544,
+243780,Purdue University-Main Campus,West Lafayette,IN,https://www.purdue.edu/,public,44503,13839,0.4987,28794,17150
+243832,EDP University of Puerto Rico Inc-San Juan,San Juan,PR,https://edpuniversity.edu/,private nonprofit,1404,99,0.6067,14125,14200
+245652,St. John's College,Santa Fe,NM,https://www.sjc.edu/,private nonprofit,368,99,0.5315,42130,15444
+245838,Antioch University-Los Angeles,Culver City,CA,https://www.antiochla.edu/,private nonprofit,60,850,,,
+245847,Antioch University-Santa Barbara,Santa Barbara,CA,https://www.antiochsb.edu/,private nonprofit,55,208,,,
+245865,Antioch University-New England,Keene,NH,https://www.antiochne.edu/,private nonprofit,,992,,,
+245883,Antioch University-Seattle,Seattle,WA,https://www.antiochseattle.edu/,private nonprofit,74,697,,,
+245892,Antioch University,Yellow Springs,OH,https://www.antioch.edu/,private nonprofit,77,409,,,
+246789,HJ International Graduate School for Peace and Public Leadership,New York,NY,https://www.uts.edu/,private nonprofit,,155,,,
+248934,ECPI University,Virginia Beach,VA,https://www.ecpi.edu/,private for-profit,12090,408,0.7452,18484,
+251312,South University-Columbia,Columbia,SC,"https://www.southuniversity.edu/columbia#location=Columbia, SC",private for-profit,450,54,,18145,18817
+366252,Pennsylvania College of Technology,Williamsport,PA,https://www.pct.edu/,public,4464,49,,26640,17835
+366368,New York Academy of Art,New York,NY,https://nyaa.edu/,private nonprofit,,106,,,
+366711,California State University-San Marcos,San Marcos,CA,https://www.csusm.edu/,public,14877,1260,0.951,21774,29540
+367954,University of St. Augustine for Health Sciences,San Marcos,CA,https://www.usa.edu/,private for-profit,,4370,,,
+374024,Adler Graduate School,Minnetonka,MN,https://www.alfredadler.edu/,private nonprofit,,275,,,
+377555,University of Washington-Bothell Campus,Bothell,WA,https://www.uwb.edu/,public,5457,586,0.906,44706,22548
+377564,University of Washington-Tacoma Campus,Tacoma,WA,https://www.tacoma.uw.edu/,public,4185,758,0.8252,44811,20853
+381352,Colorado Chinese Medicine University,Denver,CO,https://www.ccmu.edu/,private for-profit,,89,,,
+381459,Phoenix Seminary,Scottsdale,AZ,https://www.ps.edu/,private nonprofit,,296,,,
+383020,Midwest College of Oriental Medicine-Racine,Racine,WI,https://www.acupuncture.edu/,private for-profit,1,36,,,
+384306,Acupuncture and Integrative Medicine College-Berkeley,Berkeley,CA,https://www.aimc.edu/,private nonprofit,,115,,,
+385415,Albert Einstein College of Medicine,Bronx,NY,https://www.einsteinmed.edu/,private nonprofit,,1424,,,
+401223,World Mission University,Los Angeles,CA,https://www.wmu.edu/,private nonprofit,207,303,,7400,15983
+407629,Lake Erie College of Osteopathic Medicine,Erie,PA,https://lecom.edu/,private nonprofit,4,4129,,,
+408844,Florida National University-Main Campus,Hialeah,FL,https://www.fnu.edu/,private for-profit,2449,295,,17368,20417
+409254,Erikson Institute,Chicago,IL,https://www.erikson.edu/,private nonprofit,,297,,,
+409698,California State University-Monterey Bay,Seaside,CA,https://csumb.edu/,public,6819,806,0.974,21465,30760
+414966,Phillips Theological Seminary,Tulsa,OK,https://www.ptstulsa.edu/,private nonprofit,,103,,,
+416801,The University of Texas MD Anderson Cancer Center,Houston,TX,https://www.mdanderson.org/,public,334,25,,,
+418126,New York College of Health Professions,Syosset,NY,https://nycollege.edu/,private nonprofit,58,33,,16395,17625
+423643,Midwestern University-Glendale,Glendale,AZ,https://www.midwestern.edu/,private nonprofit,,3738,,,
+428259,Ottawa University-Milwaukee,Brookfield,WI,https://www.ottawa.edu/,private nonprofit,41,75,,,
+429085,American College of Acupuncture and Oriental Med,Houston,TX,https://www.acaom.edu/,private for-profit,,76,,,
+430670,San Juan Bautista School of Medicine,Caguas,PR,https://www.sanjuanbautista.edu/,private nonprofit,94,331,1,12747,16280
+430704,Texas Health and Science University,Austin,TX,https://thsu.edu/,private for-profit,,92,,,
+433004,American University of Health Sciences,Signal Hill,CA,https://www.auhs.edu/,private for-profit,351,122,0.5,24800,27996
+433660,Florida Gulf Coast University,Fort Myers,FL,https://www.fgcu.edu/,public,13874,2149,0.6344,25162,20942
+434441,Florida College of Integrative Medicine,Orlando,FL,https://www.fcim.edu/,private for-profit,,54,,,
+435000,Louisiana State University Health Sciences Center-Shreveport,Shreveport,LA,https://www.lsuhs.edu/,public,21,1082,,,
+439446,Atlantic Institute of Oriental Medicine,Fort Lauderdale,FL,https://www.atom.edu/,private nonprofit,,89,,,
+439701,The King's University,Southlake,TX,https://www.tku.edu/,private nonprofit,251,289,0.6064,13780,19221
+439783,New York College of Traditional Chinese Medicine,Mineola,NY,https://www.nyctcm.edu/,private nonprofit,3,169,,,
+439914,Seattle Institute of East Asian Medicine,Seattle,WA,https://www.sieam.edu/,private nonprofit,,50,,,
+440031,Keck Graduate Institute,Claremont,CA,https://www.kgi.edu/,private nonprofit,,622,,,
+440651,Atenas University,Manati,PR,https://www.atenasuniversity.edu/,private nonprofit,597,25,,8198,14665
+440794,Pillar College,Newark,NJ,https://www.pillar.edu/,private nonprofit,498,44,,27352,31500
+440916,Southern University Law Center,Baton Rouge,LA,https://www.sulc.edu/,public,607,152,,,
+441104,Richmont Graduate University,Chattanooga,TN,https://www.richmont.edu/,private nonprofit,,329,,,
+441131,The Seattle School of Theology & Psychology,Seattle,WA,https://theseattleschool.edu/,private nonprofit,,243,,,
+441900,Nevada State University,Henderson,NV,https://nevadastate.edu/,public,3762,85,0.8682,22765,27255
+441937,California State University-Channel Islands,Camarillo,CA,https://www.csuci.edu/,public,5013,474,0.9481,20916,29406
+442064,Won Institute of Graduate Studies,Warminster,PA,https://www.woninstitute.edu/,private nonprofit,,118,,,
+443076,Hood Theological Seminary,Salisbury,NC,https://www.hoodseminary.edu/,private nonprofit,,115,,,
+443410,DigiPen Institute of Technology,Redmond,WA,https://www.digipen.edu/,private for-profit,995,68,0.6442,40070,26699
+443562,Dewey University-Hato Rey,Hato Rey,PR,https://dewey.edu/,private nonprofit,244,142,,8180,11000
+444103,Byzantine Catholic Seminary of Saints Cyril and Methodius,Pittsburgh,PA,https://www.bcs.edu/,private nonprofit,,24,,,
+444699,Institute of Clinical Acupuncture & Oriental Medicine,Honolulu,HI,https://www.orientalmedicine.edu/,private for-profit,,61,,,
+445133,American InterContinental University-Houston,Houston,TX,https://www.aiuniv.edu/online-campus/campus-locations/houston,private for-profit,94,22,,14843,12988
+445188,University of California-Merced,Merced,CA,https://ucmerced.edu/,public,8372,738,0.9053,53873,22893
+445267,Central Methodist University-College of Graduate and Extended Studies,Fayette,MO,https://www.centralmethodist.edu/,private nonprofit,2092,337,0.8753,7200,16836
+445735,Roseman University of Health Sciences,Henderson,NV,https://www.roseman.edu/,private nonprofit,536,831,,,
+445869,Divine Mercy University,Sterling,VA,https://www.divinemercy.edu/,private nonprofit,,463,,,
+446039,Arizona School of Acupuncture and Oriental Medicine,Tucson,AZ,https://www.asaom.edu/,private for-profit,,19,,,
+446048,Ave Maria University,Ave Maria,FL,https://www.avemaria.edu/,private nonprofit,1298,122,0.4139,31712,20276
+446224,Eastern School of Acupuncture and Traditional Medicine,Bloomfield,NJ,https://www.esatm.edu/,private for-profit,2,40,,,
+446561,Stanbridge University,Irvine,CA,https://www.stanbridge.edu/,private for-profit,2643,285,0.1,,
+446640,Harrisburg University of Science and Technology,Harrisburg,PA,https://www.harrisburgu.edu/,private nonprofit,615,2944,0.8735,25100,16300
+447050,United States University,Sandy Springs,CA,https://www.usuniversity.edu/,private for-profit,153,2295,,7158,28096
+447263,Joyce University of Nursing and Health Sciences,Draper,UT,https://www.joyce.edu/,private for-profit,2058,15,0.6188,23710,12943
+447801,University of East-West Medicine,Sunnyvale,CA,https://www.uewm.edu/,private for-profit,,81,,,
+449481,Dragon Rises College of Oriental Medicine,Bradenton,FL,https://www.dragonrises.edu/,private nonprofit,,71,,,
+449898,South University-Tampa,Tampa,FL,"https://www.southuniversity.edu/tampa#location=Tampa, FL",private for-profit,388,364,,18145,18817
+450304,Brite Divinity School,Fort Worth,TX,https://www.brite.edu/,private nonprofit,,153,,,
+451079,Academy for Five Element Acupuncture,Gainesville,FL,https://www.acupuncturist.edu/,private nonprofit,,39,,,
+451103,Miami Regional University,Miami Springs,FL,https://www.mru.edu/,private for-profit,312,604,,,
+454582,Ottawa University-Online,Overland Park,KS,https://www.ottawa.edu/,private nonprofit,259,471,,13464,21282
+454838,Institute of Taoist Education and Acupuncture,Louisville,CO,https://www.itea.edu/,private nonprofit,,32,,,
+455099,Urshan Graduate School of Theology,Wentzville,MO,https://urshan.edu/ugst,private nonprofit,,116,,,
+455178,Daoist Traditions College of Chinese Medical Arts,Asheville,NC,https://daoisttraditions.edu/,private for-profit,,102,,,
+455406,Pacific Northwest University of Health Sciences,Yakima,WA,https://www.pnwu.edu/,private nonprofit,,665,,,
+455433,The Chicago School at Anaheim,Anaheim,CA,https://www.thechicagoschool.edu/in-the-community/locations/,private nonprofit,,523,,,
+455664,The Chicago School at Los Angeles,Los Angeles,CA,https://www.thechicagoschool.edu/in-the-community/locations/,private nonprofit,337,3007,0.4634,22782,38732
+455804,Institute of World Politics,Washington,DC,https://www.iwp.edu/,private nonprofit,,173,,,
+455813,Pontifical John Paul II Institute for Studies on Marriage and Family,Washington,DC,https://www.johnpaulii.edu/,private nonprofit,,65,,,
+455992,Vermont College of Fine Arts,Montpelier,VT,https://www.vcfa.edu/,private nonprofit,,190,,,
+456542,Geisinger Commonwealth School of Medicine,Scranton,PA,https://www.geisinger.edu/gchs,private nonprofit,88,577,,16203,25474
+459259,South University-Richmond,Glen Allen,VA,"https://www.southuniversity.edu/richmond#location=Richmond, VA",private for-profit,232,89,,18145,18817
+459268,South University-Virginia Beach,Virginia Beach,VA,"https://www.southuniversity.edu/virginia-beach#location=Virginia Beach, VA",private for-profit,240,18,,18145,18817
+459736,Touro University California,Vallejo,CA,https://www.tu.edu/,private nonprofit,23,1121,,20448,31919
+459745,The Chicago School at Washington DC,Washington,DC,https://www.thechicagoschool.edu/washington-dc/,private nonprofit,,564,,,
+459824,Touro University Nevada,Henderson,NV,https://www.tun.touro.edu/,private nonprofit,22,1578,,,
+459949,Texas A&M University-San Antonio,San Antonio,TX,https://www.tamusa.edu/,public,6599,894,0.928,23376,19372
+461139,Jung Tao School of Classical Chinese Medicine,Sugar Grove,NC,https://www.jungtao.edu/,private nonprofit,,69,,,
+461148,New York Film Academy,Burbank,CA,https://www.nyfa.edu/,private for-profit,849,283,,38274,28425
+461883,Millennia Atlantic University,Doral,FL,https://www.maufl.edu/en/home,private for-profit,184,36,,13898,29925
+464226,Ottawa University-Surprise,Surprise,AZ,https://www.ottawa.edu/ouaz/home,private nonprofit,836,75,0.7815,36550,23196
+475273,Springfield College-Regional Online and Continuing Education,Springfield,MA,https://springfield.edu/academics/online-programs,private nonprofit,176,204,,,
+475495,Rocky Mountain University of Health Professions,Provo,UT,https://rm.edu/,private for-profit,,1686,,,
+479956,Pennsylvania State University-World Campus,University Park,PA,https://worldcampus.psu.edu/,public,7877,5723,0.9115,15510,24800
+480198,Warner Pacific University Professional and Graduate Studies,Portland,OR,https://www.warnerpacific.edu/,private nonprofit,144,113,0.5935,15480,23124
+480790,Rocky Vista University,Parker,CO,https://www.rvu.edu/,private for-profit,,1903,,,
+481094,Sotheby's Institute of Art-NY,New York,NY,https://www.sothebysinstitute.com/Programmes/PNewyork.aspx,private for-profit,,188,,,
+482149,Augusta University,Augusta,GA,https://www.augusta.edu/,public,5613,4851,0.8641,25202,23346
+482431,DeVry University-California,Ontario,CA,https://www.devry.edu/,private for-profit,2378,21,0.985,15992,27568
+482468,DeVry University-Georgia,Decatur,GA,https://www.devry.edu/,private for-profit,516,6,1,15992,27568
+482635,DeVry University-Texas,Irving,TX,https://www.devry.edu/,private for-profit,8,9,,15992,27568
+482680,University of North Georgia,Dahlonega,GA,https://www.ung.edu/,public,16146,969,0.6794,17289,19440
+482705,Northeastern University Professional Programs,Boston,MA,https://www.northeastern.edu/,private nonprofit,1802,4995,,,
+482936,Florida Polytechnic University,Lakeland,FL,https://floridapoly.edu/,public,1689,79,0.5752,21005,19465
+483036,Texas A&M University-Central Texas,Killeen,TX,https://tamuct.edu/,public,1750,648,1,17174,17114
+484862,University of West Los Angeles,Inglewood,CA,https://www.uwla.edu/,private for-profit,7,360,,,
+484905,University of North Texas at Dallas,Dallas,TX,https://untdallas.edu/,public,2878,841,0.8445,21750,14218
+485403,High Tech High Graduate School of Education,San Diego,CA,https://hthgse.edu/,private nonprofit,,99,,,
+485768,Atlantis University,Miami,FL,https://atlantisuniversity.edu/,private for-profit,330,416,,12820,21336
+486239,San Ignacio University,Doral,FL,https://www.sanignaciouniversity.edu/,private for-profit,77,130,,10405,9984
+486840,Kennesaw State University,Kennesaw,GA,https://www.kennesaw.edu/,public,41254,5004,0.6919,18072,25418
+486901,Milligan University,Milligan,TN,https://www.milligan.edu/,private nonprofit,818,375,0.7229,41100,20776
+487010,The University of Tennessee Health Science Center,Memphis,TN,https://www.uthsc.edu/,public,394,2707,,,
+487524,Husson University,Bangor,ME,https://www.husson.edu/,private nonprofit,2618,604,0.8095,24126,14600
+487649,California Institute of Advanced Management,Alhambra,CA,https://www.ciam.edu/,private nonprofit,,344,,,
+487995,Alhambra Medical University,Alhambra,CA,https://www.amu.edu/,private for-profit,45,81,,,
+488448,Seattle Film Institute,Seattle,WA,https://www.sfi.edu/#fronttable,private for-profit,65,20,,33000,22834
+488527,Arkansas Colleges of Health Education,Fort Smith,AR,https://achehealth.edu/,private nonprofit,,870,,,
+488572,California Health Sciences University,Clovis,CA,https://chsu.edu/,private for-profit,,607,,,
+488679,Indiana Wesleyan University-National & Global,Marion,IN,https://www.indwes.edu/,private nonprofit,6656,7430,,8448,15160
+488776,John Patrick University of Health and Applied Sciences,South Bend,IN,https://jpu.edu/,private for-profit,480,100,0.8235,24500,28651
+488800,Teachers College of San Joaquin,Stockton,CA,https://www.teacherscollegesj.edu/,public,642,332,,6926,43500
+488907,Wongu University of Oriental Medicine,Las Vegas,NV,https://www.wongu.edu/,private nonprofit,,29,,,
+489858,West Coast University-Center for Graduate Studies,Los Angeles,CA,https://westcoastuniversity.edu/,private for-profit,,548,,,
+490106,Virginia University of Integrative Medicine,Vienna,VA,https://www.vuim.edu/,private nonprofit,,457,,,
+490753,Maine Media College,Rockport,ME,https://www.mainemedia.edu/college/,private nonprofit,3,39,,,
+490805,Purdue University Northwest,Hammond,IN,https://www.pnw.edu/,public,5671,850,0.7236,16577,15208
+491190,The Chicago School at San Diego,San Diego,CA,https://www.thechicagoschool.edu/in-the-community/locations/,private nonprofit,2,110,,,
+492689,Texas Tech University Health Sciences Center El Paso,El Paso,TX,https://elpaso.ttuhsc.edu/,public,242,755,,27938,36800
+492704,Ponce Health Sciences University-Centro Universitario de San Juan,San Juan,PR,https://www.psm.edu/,private for-profit,,240,,,
+493673,Professional University Dr. Carlos J. Borrero Rios,Hato Rey,PR,https://upcjbr.university/,private for-profit,7,185,,7050,14810
+494010,Ponce Health Sciences University-St Louis,St. Louis,MO,https://phsu.edu/,private for-profit,,164,,,
+495192,Alder Graduate School of Education,Redwood City,CA,https://aldergse.edu/,private nonprofit,,558,,,
+496043,California University of Science and Medicine,Colton,CA,https://www.cusm.edu/,private nonprofit,,590,,,
+496326,Eagle Gate College-Boise Campus,Boise,ID,https://www.eaglegatecollege.edu/,private for-profit,594,41,,19506,
+496627,California Northstate University,Elk Grove,CA,https://www.cnsu.edu/,private for-profit,37,944,0.9247,56042,29972
+498562,Commonwealth University of Pennsylvania,Bloomsburg,PA,https://www.commonwealthu.edu/,public,9210,1245,0.9309,23976,15988
+498571,Pennsylvania Western University,California,PA,https://www.pennwest.edu/,public,7451,3248,0.9433,17006,16214

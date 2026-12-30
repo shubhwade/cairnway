@@ -1,0 +1,38 @@
+name: Release
+
+# Push a tag such as v1.0.0 to test that exact commit and publish it with its
+# section of CHANGELOG.md as the notes.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Test and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Read the notes for this version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/release-notes.js "$TAG" > "$RUNNER_TEMP/notes.md"
+      - name: Publish, or update a release that already exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Cairnway ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Cairnway ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          fi

@@ -7,7 +7,8 @@ const { PAGES, DOORS } = require("../../app/lib/pages");
 
 const PUBLIC = path.join(__dirname, "..", "..", "app", "public");
 const JS = path.join(PUBLIC, "js");
-const read = (name) => fs.readFileSync(path.join(JS, name), "utf8");
+// admit-math.js is served from the server's own estimate code.
+const read = (name) => (name === "admit-math.js" ? "export const estimateAdmission, RULES" : fs.readFileSync(path.join(JS, name), "utf8"));
 
 test("pages", async (t) => {
   const base = await startApp();

@@ -1,5 +1,6 @@
 import { $, addToShortlist, ago, api, dialog, draw, empty, failed, html, on, percent, post, run, still, toast } from "./core.js";
 import { estimateView } from "./estimate.js";
+import { lab } from "./lab.js";
 
 const picked = new Map();
 const found = new Map();
@@ -43,6 +44,9 @@ async function loadHistory() {
 $("#run").addEventListener("click", (e) => run(e.target, async () => {
   ({ results } = await post("/api/predictions/shortlist", { courseIds: [...picked.keys()] }));
   draw($("#results"), html`<h2 style="margin-bottom:8px">Your list, from safe to dream</h2>${Object.entries(results).filter(([, list]) => list.length).map(([name, list]) => html`<h3 style="margin:28px 0 10px"><span class="tag ${name}">${name}</span> <span class="quiet">${ADVICE[name]}</span></h3><ul class="list">${list.map((p) => html`<li><div><h3>${p.course_name}</h3><p>${p.university_name}</p></div><div class="side-note">About ${percent(p.probability)}<span class="acts"><button class="btn line small" type="button" data-why="${p.id}">See why</button><button class="btn line small" type="button" data-keep="${p.id}">Add to shortlist</button></span></div></li>`)}</ul>`)}`);
+  const basis = await api(`/api/predictions/basis?courses=${[...picked.keys()].join(",")}`);
+  lab($("#lab"), basis);
+  $("#lab").hidden = false;
   $("#results").scrollIntoView({ behavior: still ? "auto" : "smooth" });
   await loadHistory();
 }));

@@ -10,10 +10,10 @@ const say = (text) => {
 };
 
 // Each page of the way in adds a stone.
-const STONES = [[330, 96, "#39475a", "#6f8098"], [250, 82, "#aeb7c4", "#e4e8ee"], [180, 68, "#e8482b", "#ff8d72"]];
+const STONES = [[330, 96, "#39475a"], [250, 82, "#aeb7c4"], [180, 68, "#e8482b"]];
 let y = 742;
-const shown = STONES.slice(0, { login: 3, "reset-password": 2, register: 1 }[page]).map(([w, h, f, l], i) => {
-  const s = `<g class="stone">${stone(360 + [0, 9, -7][i], y, w, h, f, l)}</g>`;
+const shown = STONES.slice(0, { login: 3, "reset-password": 2, register: 1 }[page]).map(([w, h, f], i) => {
+  const s = `<g class="stone">${stone(360 + [0, 9, -7][i], y, w, h, f)}</g>`;
   y -= h - 3;
   return s;
 });

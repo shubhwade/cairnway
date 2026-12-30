@@ -6,6 +6,10 @@ async function load(code) {
   const c = list.find((x) => x.code === code);
   const { work, afterStudy, options } = await api(`/api/countries/${code}/earning`);
   const limit = work.value;
+  const needs = list.filter((x) => x.work_hrs_week_during_study).map((x) => {
+    const local = x.living_cost_year_local / (x.work_hrs_week_during_study * 52);
+    return { code: x.code, name: x.name, currency: x.currency, local, inr: local * x.exchange_rate_to_inr };
+  }).sort((a, b) => a.inr - b.inr);
   draw($("#body"), html`
     <div class="split">
       <section><dl class="facts">
@@ -16,6 +20,7 @@ async function load(code) {
         <div class="fields" style="margin:16px 0 22px"><label class="field"><span>Pay an hour, in ${c.currency}</span><input name="wage" type="number" min="0" step="any" required /></label><label class="field"><span>Hours a week</span><input name="hours" type="number" min="0" max="${limit ?? 40}" step="any" value="${limit ?? 0}" /></label></div>
         <div id="cover" aria-live="polite"><p class="quiet">Enter the hourly pay from a real job advert.</p></div></form>
     </div>
+    <section><h2>Hourly pay that would cover living costs</h2><p class="quiet" style="margin:6px 0 20px">Working every permitted hour of the year, before tax. Compare it with real job adverts near your university. If they pay less, savings have to cover the rest.</p>${bars(needs.map((n) => ({ name: n.name, hot: n.code === code, value: (n.inr / needs.at(-1).inr) * 100, text: `${money(n.local, n.currency)}, ${rupees(n.inr)}` })))}</section>
     <section><h2 style="margin-bottom:14px">Ways students earn</h2><ul class="list">${options.map((o) => html`<li><div><h3>${o.title}</h3><p>${o.detail}</p><p><b>First step:</b> ${o.first}</p></div><span class="tag">${o.kind}</span></li>`)}</ul></section>`);
   $("#pay").addEventListener("submit", (e) => e.preventDefault());
   $("#pay").addEventListener("input", () => {

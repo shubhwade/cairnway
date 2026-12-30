@@ -6,10 +6,17 @@ Versions follow [semantic versioning](https://semver.org).
 
 ### New
 
-- A landscape behind every heading that follows the time of day, with a hiker on the trail and a landmark for each page.
-- A globe you can turn on the country pages, with flights from India to the countries you choose.
+- A new homepage built from the catalogue: seven fields drawn by what their graduates earn, every programme's pay against its cost, a live admit estimate and a loan shown payment by payment.
+- **Courses:** pay ranges for 144 fields, each programme plotted against the same field at other universities, and how long the loan would last in three futures.
+- **Admit estimate:** sliders for your scores, the odds of each number of offers, and which change would help most.
+- **Loans:** what moves the payment, a grid of rates and lengths, the saving from paying extra, and two loans side by side.
+- **Countries:** a ranking you weight yourself, each country's place among the 13, and what a weaker rupee would cost.
+- **Universities:** cost against selectivity on one plot, and each programme's pay against the usual for its field.
+- **Shortlist, scholarships, resume, profile and part-time work:** a side-by-side table, a map of awards by country and degree, the points each fix is worth, where your score has room, and the hourly pay that would cover living costs.
+- A landscape behind every heading that follows the time of day.
+- A globe you can turn on the country pages, with routes from India to the countries you choose.
 - Loan charts, bars and totals that move to their new values, and a dashboard cairn that leans away from the pointer.
-- New lettering: National Park, drawn from trail signs, with Atkinson Hyperlegible Next for reading.
+- New lettering, Geist, on every page.
 
 ### Fixed
 

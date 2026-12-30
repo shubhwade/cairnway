@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
@@ -25,6 +26,9 @@ app.set("trust proxy", 1);
 app.use(securityHeaders);
 app.use("/fonts", express.static(path.join(__dirname, "public", "fonts"), { maxAge: "30d" }));
 app.use(express.static(path.join(__dirname, "public"), { index: false })); // browsers check for a new version each time
+// The page's sliders run the server's own estimate code, so the two always agree.
+const estimateCode = `const code = { exports: {} };\n((module) => {\n${fs.readFileSync(path.join(__dirname, "lib", "admitEstimate.js"), "utf8")}\n})(code);\nexport const { estimateAdmission, RULES } = code.exports;\n`;
+app.get("/js/admit-math.js", (req, res) => res.type("js").send(estimateCode));
 app.use(rateLimitMiddleware(1000, 15 * 60 * 1000));
 
 // Links from Google or an email arrive without the browser's copy of the account.

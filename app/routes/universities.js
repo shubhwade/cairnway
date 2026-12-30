@@ -45,13 +45,24 @@ router.get("/", (req, res) => {
     .prepare(
       `SELECT u.id, u.name, u.slug, u.city, u.state_province, u.website, u.university_type, u.data_source,
               u.grad_students, u.undergrad_admission_rate,
-              co.code AS country_code, co.name AS country_name, co.flag_emoji, co.currency,
+              co.code AS country_code, co.name AS country_name, co.currency,
               ${PROGRAMMES} AS programme_count, ${COST} AS cost_year_local,
               ROUND(${COST} * co.exchange_rate_to_inr) AS cost_year_inr
        ${from} ORDER BY ${order} LIMIT ? OFFSET ?`,
     )
     .all(...values, limit, offset);
   return res.json({ ok: true, universities, total, page, pages: Math.ceil(total / limit) || 1 });
+});
+
+/** Every US university that publishes a cost and an admission rate, small enough to plot at once. */
+router.get("/map", (req, res) => {
+  const points = getDB()
+    .prepare(
+      `SELECT u.slug, u.name, u.state_province AS state, u.grad_students AS students, u.undergrad_admission_rate AS rate, ${COST} AS cost
+       FROM universities u WHERE u.data_source = 'college_scorecard' AND u.undergrad_admission_rate > 0 AND ${COST} IS NOT NULL ORDER BY u.name`,
+    )
+    .all();
+  return res.json({ ok: true, points });
 });
 
 router.get("/global-search", asyncHandler(async (req, res) => {
@@ -82,7 +93,7 @@ router.get("/compare", (req, res) => {
   if (!ids.length) return res.status(400).json({ error: "ids required" });
   const universities = getDB()
     .prepare(
-      `SELECT u.*, co.code AS country_code, co.flag_emoji FROM universities u
+      `SELECT u.*, co.code AS country_code FROM universities u
        JOIN countries co ON co.id = u.country_id WHERE u.id IN (${ids.map(() => "?").join(",")})`,
     )
     .all(...ids);
@@ -94,7 +105,7 @@ router.get("/:slug", (req, res) => {
   const university = db
     .prepare(
       `SELECT u.*, ${COST} AS cost_year_local, ROUND(${COST} * co.exchange_rate_to_inr) AS cost_year_inr,
-              co.code AS country_code, co.name AS country_name, co.flag_emoji, co.currency, co.exchange_rate_to_inr
+              co.code AS country_code, co.name AS country_name, co.currency, co.exchange_rate_to_inr
        FROM universities u JOIN countries co ON co.id = u.country_id WHERE u.slug = ?`,
     )
     .get(req.params.slug);

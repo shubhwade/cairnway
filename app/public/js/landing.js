@@ -1,147 +1,184 @@
-import { monthly as emiFor } from "./loan-math.js";
-import { stone } from "./stones.js";
+import { $, $$, count, draw, html, still } from "./core.js";
+import { estimateAdmission } from "./admit-math.js";
+import { countries, courses, hills, plots, range, resume } from "./home-data.js";
+import { monthly } from "./loan-math.js";
+import { middle, shareBelow } from "./odds.js";
+import { scatter, squares } from "./plots.js";
+import { lakh, money, percent, rupees } from "./text.js";
 
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Hero cairn, bottom stone first.
-const layers = [
-  ["Your profile", 330, 88, "#39475a", "#6f8098", "#fff"],
-  ["Resume check", 276, 76, "#8a94a3", "#c3cad4", "#1b2430"],
-  ["Admit estimate", 236, 70, "#f7f3e6", "#ffffff", "#1b2430"],
-  ["Scholarships", 190, 62, "#5b6b80", "#93a2b6", "#fff"],
-  ["Loan plan", 146, 56, "#c3cad4", "#eef1f5", "#1b2430"],
-  ["Shortlist", 118, 50, "#e8482b", "#ff8d72", "#fff"],
-];
-const cairn = $("#cairn");
-let y = 734;
-cairn.innerHTML = layers
-  .map(([name, w, h, fill, light, ink], i) => {
-    const x = 1085 + [0, 9, -8, 7, -5, 3][i];
-    const s = `<g class="stone">${stone(x, y, w, h, fill, light)}<text x="${x}" y="${y - h * 0.36}" fill="${ink}" ${w < 130 ? 'style="font-size:19px"' : ""}>${name}</text></g>`;
-    y -= h - 3;
-    return s;
-  })
-  .join("");
-const stones = $$(".stone", cairn);
-
-// On small screens, frame the cairn below the text instead of cropping it.
-const phone = matchMedia("(max-width: 700px)"), tablet = matchMedia("(max-width: 940px)");
-const frame = () => $("#scene").setAttribute("viewBox", phone.matches ? "885 -380 400 1200" : tablet.matches ? "690 -380 750 1200" : "0 0 1440 820");
-[phone, tablet].forEach((q) => q.addEventListener("change", frame));
-frame();
-
-const drop = (el, delay, from = -620) =>
-  el.animate(
-    [
-      { transform: `translateY(${from}px) rotate(-7deg)`, easing: "cubic-bezier(.5,0,.9,.5)" },
-      { transform: "translateY(0) scale(1.05,.86)", offset: 0.6, easing: "ease-out" },
-      { transform: "translateY(-13px) rotate(1.5deg)", offset: 0.76, easing: "ease-in" },
-      { transform: "translateY(0) scale(1.02,.96)", offset: 0.9 },
-      { transform: "none" },
-    ],
-    { duration: 780, delay, fill: "backwards" },
-  );
-if (!still) {
-  stones.forEach((s, i) => {
-    drop(s, 250 + i * 260);
-    s.addEventListener("pointerenter", () => {
-      // Everything above the touched stone wobbles with it.
-      stones.slice(i).forEach((t, k) =>
-        t.animate(
-          [{ transform: "none" }, { transform: `translateX(${4 + k * 2}px) rotate(1.4deg)` }, { transform: `translateX(${-3 - k}px) rotate(-1deg)` }, { transform: "none" }],
-          { duration: 620, delay: k * 35, easing: "ease-in-out" },
-        ),
-      );
-    });
-  });
-
-  // Ridges shift by depth as the pointer moves.
-  const hero = $(".hero");
-  const ridges = $$("[data-depth]", hero);
-  let tx = 0, cx = 0, raf = 0;
-  const step = () => {
-    cx += (tx - cx) * 0.08;
-    ridges.forEach((r) => r.setAttribute("transform", `translate(${(-cx * r.dataset.depth).toFixed(2)} 0)`));
-    raf = Math.abs(tx - cx) > 0.002 ? requestAnimationFrame(step) : 0;
+const dollars = (n) => money(n, "USD");
+const short = (n) => `$${Math.round(n / 1000)}k`;
+/** A row of buttons where one is chosen. */
+function choices(el, names, choose) {
+  draw(el, html`${names.map((n, i) => html`<button type="button" data-i="${i}">${n}</button>`)}`);
+  const pick = (i) => {
+    $$("button", el).forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    choose(i);
   };
-  hero.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    tx = e.clientX / innerWidth - 0.5;
-    raf ||= requestAnimationFrame(step);
-  });
+  el.addEventListener("click", (e) => e.target.dataset.i && pick(Number(e.target.dataset.i)));
+  pick(0);
 }
 
-// Names below were checked against the catalogue; the second run makes the loop seamless.
-const names = ["University of Oxford", "Carnegie Mellon University", "University of Toronto", "Stanford University", "University of Edinburgh", "Massachusetts Institute of Technology", "University of Melbourne", "National University of Singapore", "University of Waterloo", "Georgia Institute of Technology", "University of Cambridge", "Technische Hochschule Köln"];
-const run = (hide) => names.map((n) => `<span${hide}>${n}</span>`).join("");
-$("#ticker").innerHTML = run("") + run(' aria-hidden="true"');
-
-const I = "#1b2430", R = "#e8482b", W = "#fff", Y = "#ffd23f";
-const rows = (x, yy, ws) => ws.map((w, i) => `<rect x="${x}" y="${yy + i * 15}" width="${w}" height="6" rx="3" fill="${i ? "#aeb7c4" : I}"/>`).join("");
-const features = [
-  ["Resume check", "Upload a resume and get profile gaps, ATS signals and specific next actions.",
-    `<rect x="98" y="18" width="104" height="132" rx="8" fill="${W}"/>${rows(112, 36, [52, 76, 70, 76, 44, 66])}<circle cx="206" cy="58" r="21" fill="${R}"/><path d="M196 58l8 8 13-15" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`],
-  ["Admit estimate", "Estimate your chances for a course from academics, tests, projects, work and budget fit.",
-    `<path d="M80 122a70 70 0 0 1 140 0" fill="none" stroke="${W}" stroke-width="22" stroke-linecap="round"/><path d="M80 122a70 70 0 0 1 90-67" fill="none" stroke="${R}" stroke-width="22" stroke-linecap="round"/><g class="needle"><path d="M150 122l27-56" stroke="${I}" stroke-width="7" stroke-linecap="round"/></g><circle cx="150" cy="122" r="10" fill="${I}"/>`],
-  ["Loan planning", "Understand repayment, break-even salary and monthly risk before you commit.",
-    [34, 52, 74, 60, 44, 26].map((h, i) => `<rect x="${66 + i * 29}" y="${132 - h}" width="20" height="${h}" rx="5" fill="${i === 2 ? R : I}"/>`).join("") + `<path d="M56 138h188" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`],
-  ["Shortlist board", "Compare universities, deadlines, scholarships, living costs and your own notes.",
-    [0, 1, 2].map((c) => `<rect x="${58 + c * 64}" y="22" width="54" height="112" rx="8" fill="${W}"/>` + [0, 1, 2].slice(c).map((_, r) => `<rect x="${64 + c * 64}" y="${32 + r * 30}" width="42" height="23" rx="5" fill="${c === 2 ? R : c ? Y : I}"/>`).join("")).join("")],
-  ["Scholarship matching", "Rank awards by eligibility, deadline pressure and how practical they are to apply for.",
-    `<path d="M126 84l-22 58 26-10 14 20 14-48zM174 84l22 58-26-10-14 20-14-48z" fill="${R}"/><circle cx="150" cy="66" r="44" fill="${Y}"/><circle cx="150" cy="66" r="31" fill="${W}"/><path d="M137 66l9 10 18-21" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
-  ["Country guides", "Compare visas, work rights and living costs across countries, then go back to your saved plan.",
-    `<path d="M58 40l60-16 64 16 60-16v90l-60 16-64-16-60 16z" fill="${W}"/><path d="M118 24v90M182 40v90" stroke="#aeb7c4" stroke-width="3"/><path d="M78 100c20-34 46 8 66-20s34-22 52-10" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M200 72c-15-18-17-24-17-31a17 17 0 0 1 34 0c0 7-2 13-17 31z" fill="${R}"/><circle cx="200" cy="41" r="6" fill="${W}"/>`],
-];
-$("#six").innerHTML = features.map(([t, d, art]) => `<article><svg viewBox="0 0 300 160" aria-hidden="true">${art}</svg><h3>${t}</h3><p>${d}</p></article>`).join("");
-
-// Workflow: each step carries one more stone.
-const small = [[112, 40, "#39475a", "#6f8098"], [84, 34, "#aeb7c4", "#e4e8ee"], [56, 28, R, "#ff8d72"]];
-$$("[data-stones]").forEach((svg) => {
-  let b = 128;
-  svg.innerHTML = small.slice(0, +svg.dataset.stones).map(([w, h, f, l], i) => {
-    const s = `<g class="stone">${stone(80 + [0, 4, -3][i], b, w, h, f, l)}</g>`;
-    b -= h - 2;
-    return s;
-  }).join("");
-});
-if (!still && "IntersectionObserver" in window) {
-  const seen = new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      seen.unobserve(e.target);
-      const n = $$("#walk svg").indexOf(e.target);
-      if (n >= 0) drop($(".stone:last-child", e.target), n * 220, -110);
-      else $$("svg > *", e.target).forEach((p, i) => p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 45, easing: "ease-out", fill: "backwards" }));
-    });
-  }, { threshold: 0.35 });
-  $$("#walk svg, #six article").forEach((el) => seen.observe(el));
+// ---- The hills ----
+const FILLS = ["#f8cb4a", "#f0b040", "#dd9044", "#a95a34", "#8b4d46", "#4c4253", "#1b2430"];
+const svg = $("#hills"), walk = $("#walk");
+let X, tall, skyline;
+function landscape(first) {
+  const w = svg.clientWidth, h = svg.clientHeight, phone = w < 700;
+  const side = phone ? 0 : Math.max(20, (w - 1200) / 2);
+  X = (pay) => side + ((pay - range.from) / (range.to - range.from)) * (w - side * 2);
+  const ground = h - 34, gap = (ground - h * (phone ? 0.36 : 0.44)) / (hills.length - 1);
+  tall = h * (phone ? 0.27 : 0.33);
+  skyline = hills[0].outline.map(() => ground);
+  const labels = [];
+  draw(svg, html`<g>${hills.map((hill, i) => {
+    const base = ground - (hills.length - 1 - i) * gap;
+    const y = (v) => (base - (v / 100) * tall).toFixed(1);
+    const at = hill.outline.map((v, k) => [X(range.from + k * range.step), Number(y(v))]);
+    // Each corner becomes a bend, so the outline reads as a hillside.
+    const line = `L${at[0].join(" ")}${at.slice(1, -1).map((p, k) => `Q${p.map((n) => n.toFixed(1)).join(" ")} ${((p[0] + at[k + 2][0]) / 2).toFixed(1)} ${((p[1] + at[k + 2][1]) / 2).toFixed(1)}`).join("")}`;
+    skyline = skyline.map((top, k) => Math.min(top, at[k][1]));
+    const peak = range.from + hill.outline.indexOf(100) * range.step;
+    const tx = Math.min(w - 74, Math.max(74, X(peak)));
+    labels.push(html`<g class="${i > 2 ? "light" : ""}" stroke="${FILLS[i]}" transform="translate(${tx} ${Number(y(100)) + (phone ? 20 : 26)})"><text class="name">${phone ? hill.name.replace(" engineering", " eng.").replace(/ (science|administration)$/, i ? "" : " science") : hill.name}</text><text class="says" y="${phone ? 15 : 19}"></text></g>`);
+    return html`<g class="hill"><path fill="${FILLS[i]}" d="M0 ${h}V${y(hill.outline[0])}${line}L${w} ${y(hill.outline.at(-1))}V${h}z"/></g>`;
+  })}</g>
+  <path class="ground" d="M${X(range.from)} ${ground + 2}H${X(range.to)}"/>
+  ${[40, 80, 120, 160].map((k) => html`<text class="tick" x="${X(k * 1000)}" y="${h - 10}">$${k},000</text>`)}
+  <g id="pole"><path/><rect x="-64" width="128" height="30" rx="7"/><text></text></g><g class="labels">${labels}</g>`);
+  svg.dataset.ground = ground;
+  read();
+  if (first && !still) $$(".hill", svg).forEach((g, i) => g.animate([{ transform: `translateY(${tall + 60}px)` }, { transform: "none" }], { duration: 1100, delay: i * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
 }
-
-const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
-const lakh = (n) => "₹" + (n / 1e5).toFixed(1).replace(/\.0$/, "") + " lakh";
-const calc = $("#calc");
-const draw = () => {
-  const v = (id) => +$("#" + id).value;
-  const p = v("amt") * 1e5, x = emiFor(p, v("rate"), v("years") * 12, v("grace"));
-  $("#amt-o").textContent = lakh(p);
-  $("#rate-o").textContent = v("rate").toFixed(2) + "%";
-  $("#years-o").textContent = v("years") + " years";
-  $("#grace-o").textContent = v("grace");
-  $("#emi").textContent = inr(x.emi);
-  const parts = [["You borrow", p, ""], ["Interest while you study", x.early, "hot"], ["Interest while you repay", x.interest, "hot"]];
-  const top = Math.max(...parts.map((a) => a[1]), 1);
-  const bars = $("#bars");
-  if (!bars.children.length) bars.innerHTML = parts.map(([n, , c]) => `<section><div><span>${n}</span><span></span></div><i class="${c}"></i></section>`).join("");
-  parts.forEach(([, n], i) => {
-    $("span:last-child", bars.children[i]).textContent = lakh(n);
-    $("i", bars.children[i]).style.width = Math.max(1, (n / top) * 100) + "%";
-  });
+let moved = false;
+function read() {
+  const pay = Number(walk.value);
+  // The sign stands just clear of the highest hill at this point.
+  const top = skyline[Math.min(skyline.length - 1, Math.max(0, Math.round((pay - range.from) / range.step)))] - 46;
+  $("#pole", svg).setAttribute("transform", `translate(${Math.min(svg.clientWidth - 66, Math.max(66, X(pay)))} 0)`);
+  $("#pole path", svg).setAttribute("d", `M0 ${top + 30}V${svg.dataset.ground}`);
+  $("#pole rect", svg).setAttribute("y", top);
+  $("#pole text", svg).setAttribute("y", top + 20);
+  $("#pole text", svg).textContent = `${dollars(pay)} a year`;
+  $$(".says", svg).forEach((t, i) => (t.textContent = moved ? `${percent(1 - shareBelow(hills[i].pays, pay / 100))} pay more` : `${dollars(hills[i].median)} is typical`));
+  walk.setAttribute("aria-valuetext", `${dollars(pay)}. ${hills.map((hill) => `${hill.name}: ${percent(1 - shareBelow(hill.pays, pay / 100))} of programmes pay more`).join(". ")}`);
+}
+const stroll = (value) => {
+  moved = true;
+  walk.value = value;
+  read();
 };
-calc.addEventListener("input", draw);
-calc.addEventListener("submit", (e) => e.preventDefault());
-draw();
+walk.addEventListener("input", () => stroll(walk.value));
+$(".hero .hills").addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch" || e.target === walk) return;
+  const box = svg.getBoundingClientRect(), a = X(range.from), b = X(range.to);
+  stroll(range.from + ((e.clientX - box.left - a) / (b - a)) * (range.to - range.from));
+});
+let size = 0;
+new ResizeObserver(() => {
+  if (svg.clientWidth === size) return;
+  landscape(!size);
+  size = svg.clientWidth;
+}).observe(svg);
+
+// ---- Pay against cost ----
+choices($("#fields"), plots.map((p) => p.name), (i) => {
+  const points = plots[i].points.map(([name, x, y]) => ({ name, x, y, note: `Costs about ${dollars(x)} a year. Graduates earned a median of ${dollars(y)} a year later.` }));
+  const byPay = [...points].sort((a, b) => a.y - b.y), low = byPay[0], high = byPay.at(-1);
+  const mid = { x: middle(points.map((p) => p.x)), y: middle(points.map((p) => p.y)) };
+  const bargains = points.filter((p) => p.x < mid.x && p.y > mid.y).length;
+  $("#spread").textContent = `${plots[i].name}: ${dollars(low.y)} at ${low.name}, ${dollars(high.y)} at ${high.name}. Of these ${points.length} programmes, ${bargains} cost less than the middle one and still pay more. They are the dots in the top left.`;
+  scatter($("#scatter"), {
+    points, middle: mid, label: `${points.length} programmes, by yearly cost and by pay one year after graduating.`,
+    x: { name: "Cost for a year, with living", format: short }, y: { name: "Median pay after one year", format: short },
+  });
+});
+
+// ---- Admit estimate ----
+let open = 2;
+const asha = () => {
+  const v = (id) => Number($(`#${id}`).value);
+  return { bachelors_gpa: v("gpa"), bachelors_gpa_scale: 10, gre_total: v("gre"), ielts_overall: v("ielts"), total_work_exp_months: v("work"), projects_count: 2 };
+};
+function estimates() {
+  const profile = asha();
+  $("#gpa-o").textContent = profile.bachelors_gpa.toFixed(1);
+  $("#gre-o").textContent = profile.gre_total;
+  $("#ielts-o").textContent = profile.ielts_overall.toFixed(1);
+  $("#work-o").textContent = profile.total_work_exp_months;
+  const all = courses.map((c) => estimateAdmission(profile, { undergrad_admission_rate: c.rate }));
+  const tracks = $("#tracks");
+  if (!tracks.children.length) {
+    draw(tracks, html`<div class="zones" aria-hidden="true"><span>Dream</span><span>Reach</span><span>Moderate</span><span>Safety</span></div>${courses.map((c, i) => html`<button type="button" data-open="${i}"><b>${c.university.replace("The University of", "University of")}</b><strong></strong><i><u></u></i></button>`)}`);
+  }
+  $$("[data-open]", tracks).forEach((b, i) => {
+    b.setAttribute("aria-pressed", i === open);
+    b.style.setProperty("--n", all[i].probability * 100);
+    $("strong", b).textContent = `${all[i].category}, ${percent(all[i].probability)}`;
+  });
+  const e = all[open];
+  $("#ledger-name").textContent = `How ${courses[open].university.replace("The University of", "University of")} got to ${percent(e.probability)}`;
+  draw($("#ledger"), html`<tr><td>Starts from how many it admits</td><td class="num">${Math.round(e.start.value * 100)}</td></tr>${e.steps.map((s) => html`<tr class="${s.change < 0 ? "down" : ""}"><td>${s.factor}</td><td class="num">${s.change > 0 ? "+" : s.change < 0 ? "−" : ""}${Math.abs(s.change * 100).toFixed(1).replace(/\.0$/, "")}</td></tr>`)}`);
+}
+$("#asha").addEventListener("input", estimates);
+$("#tracks").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-open]");
+  if (!b) return;
+  open = Number(b.dataset.open);
+  estimates();
+});
+estimates();
+
+// ---- The loan ----
+const calc = $("#calc");
+function loan() {
+  const v = (id) => Number($(`#${id}`).value);
+  const principal = v("amt") * 1e5, rate = v("rate"), months = v("years") * 12, x = monthly(principal, rate, months, v("grace"));
+  $("#amt-o").textContent = lakh(principal);
+  $("#rate-o").textContent = `${rate.toFixed(2)}%`;
+  $("#years-o").textContent = `${v("years")} years`;
+  $("#grace-o").textContent = v("grace");
+  count($("#emi"), x.emi, rupees);
+  const shares = [];
+  for (let left = x.owed, i = 0; i < months; i += 1) {
+    const interest = (left * rate) / 1200;
+    shares.push(interest / x.emi);
+    left -= x.emi - interest;
+  }
+  const mostly = shares.filter((s) => s > 0.5).length, total = x.early + x.interest;
+  draw($("#squares"), squares(months, (i) => shares[i]));
+  $("#squares").setAttribute("aria-label", `${months} payments. In ${mostly} of them more than half is interest.`);
+  $("#sum").textContent = `You borrow ${lakh(principal)} and pay back ${lakh(principal + total)}. ${lakh(x.early)} of the interest builds up before your first payment${mostly ? `, and it takes ${mostly} payments before most of your money goes towards the loan itself` : ""}.`;
+}
+calc.addEventListener("input", loan);
+for (const form of [calc, $("#asha")]) form.addEventListener("submit", (e) => e.preventDefault());
+loan();
+
+// ---- Countries ----
+const MEASURES = [
+  { name: "Longest stay after a master's", key: "stay", text: (v) => `${v} months`, gap: "No fixed route" },
+  { name: "Most work hours in term", key: "hours", text: (v) => `${v} hours a week`, gap: "Permit needed" },
+  { name: "Least money for a year", key: "living", text: lakh, gap: "", less: true },
+];
+choices($("#measures"), MEASURES.map((m) => m.name), (i) => {
+  const m = MEASURES[i], list = $("#signs");
+  const before = new Map($$("li", list).map((li) => [li.dataset.name, li.getBoundingClientRect().top]));
+  const rank = (c) => (c[m.key].value === null ? Infinity : m.less ? c[m.key].value : -c[m.key].value);
+  const rows = [...countries].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  const top = Math.max(...rows.map((c) => c[m.key].value || 0));
+  draw(list, html`${rows.map((c) => html`<li data-name="${c.name}" style="--n:${((c[m.key].value || 0) / top) * 100}"><span>${c.name}</span><b>${c[m.key].value === null ? m.gap : m.text(c[m.key].value)}</b><small class="${c[m.key].status}">${{ official: "Official", secondary: "Reported", estimate: "Estimate" }[c[m.key].status]}</small></li>`)}`);
+  if (still || !before.size) return;
+  for (const li of $$("li", list)) li.animate([{ transform: `translateY(${before.get(li.dataset.name) - li.getBoundingClientRect().top}px)` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,.7,.2,1)" });
+});
+
+// ---- The resume ----
+const HEADS = new Set(["Education", "Experience", "Projects", "Skills"]);
+choices($("#drafts"), ["First draft", "After the check"], (i) => {
+  const { lines, score, notes } = resume[i];
+  draw($("#sheet"), html`${lines.map((line, k) => html`<p class="${k ? (HEADS.has(line) ? "head" : i ? "fixed" : "weak") : "who"}"><span>${line}</span></p>`)}`);
+  count($("#score"), score);
+  draw($("#notes"), html`${i ? html`<li class="ok">Results have numbers</li><li class="ok">Points start with a verb</li><li class="ok">Tools are named</li><li class="ok">A link a reviewer can open</li>` : ""}${notes.map((n) => html`<li>${n}</li>`)}`);
+});
 
 // Refresh the counts from the live catalogue. The dated figures in the page stay if it fails.
 fetch("/api/status")
@@ -155,7 +192,10 @@ fetch("/api/status")
   .catch(() => {});
 
 const burger = $(".burger"), links = $("#links");
-const open = (on) => { links.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); };
-burger.addEventListener("click", () => open(!links.classList.contains("open")));
-links.addEventListener("click", (e) => e.target.closest("a") && open(false));
-document.addEventListener("keydown", (e) => e.key === "Escape" && open(false));
+const menu = (on) => {
+  links.classList.toggle("open", on);
+  burger.setAttribute("aria-expanded", String(on));
+};
+burger.addEventListener("click", () => menu(!links.classList.contains("open")));
+links.addEventListener("click", (e) => e.target.closest("a") && menu(false));
+document.addEventListener("keydown", (e) => e.key === "Escape" && menu(false));

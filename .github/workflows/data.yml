@@ -23,6 +23,7 @@ jobs:
       - run: python3 scripts/build_scorecard.py
       - run: python3 scripts/build_universities.py
       - run: python3 scripts/build_rates.py
+      - run: node scripts/build-home.js
       - name: List links that no longer answer
         run: node scripts/check-links.js >> "$GITHUB_STEP_SUMMARY"
       - name: Push a branch if anything changed

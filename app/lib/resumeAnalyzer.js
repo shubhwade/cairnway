@@ -43,6 +43,7 @@ function mergeAi(base, data, provider) {
   return {
     ...base,
     source: provider,
+    possibleScore: undefined, // the rules cannot price the model's own suggestions
     summary: typeof data.summary === "string" && data.summary ? data.summary : base.summary,
     overallScore: score(data.overallScore, base.overallScore),
     academicScore: score(data.academicScore, base.academicScore),

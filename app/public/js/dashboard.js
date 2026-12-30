@@ -2,18 +2,19 @@ import { $, $$, api, count, draw, drawing, empty, failed, html, me, percent, que
 import { bars } from "./charts.js";
 import { stone } from "./stones.js";
 import { skyAt } from "./scene.js";
+import { planFacts } from "./lab.js";
 
-const SHAPES = [[330, 80, "#39475a", "#6f8098", "#fff"], [278, 70, "#8a94a3", "#c3cad4", "#1b2430"], [240, 64, "#f7f3e6", "#fff", "#1b2430"], [198, 58, "#5b6b80", "#93a2b6", "#fff"], [158, 52, "#c3cad4", "#eef1f5", "#1b2430"], [126, 46, "#e8482b", "#ff8d72", "#fff"]];
+const SHAPES = [[330, 80, "#39475a", "#fff"], [278, 70, "#8a94a3", "#1b2430"], [240, 64, "#f7f3e6", "#1b2430"], [198, 58, "#5b6b80", "#fff"], [158, 52, "#c3cad4", "#1b2430"], [126, 46, "#e8482b", "#fff"]];
 
 /** Placed stones are solid. The ones still to place are outlines you can press. */
 function cairn(steps) {
   let y = 468;
-  const parts = SHAPES.map(([w, h, fill, light, ink], i) => {
+  const parts = SHAPES.map(([w, h, fill, ink], i) => {
     const step = steps[i];
     const x = 300 + [0, 9, -8, 7, -5, 3][i];
     const body = step.done
-      ? stone(x, y, w, h, fill, light)
-      : stone(x, y, w, h, "#ffffff99", "none").replace("/>", ' stroke="#1b2430" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>');
+      ? stone(x, y, w, h, fill)
+      : stone(x, y, w, h, "#ffffff99").replace("/>", ' stroke="#1b2430" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>');
     const label = html`<a class="spot" href="${step.href}" aria-label="${step.name}: ${step.done ? "placed" : "not placed yet"}"><g class="stone ${step.done ? "set" : ""}">${drawing(body)}<text x="${x}" y="${y - h * 0.36}" fill="${step.done ? ink : "#1b2430"}">${step.name}</text></g></a>`;
     y -= h - 3;
     return label;
@@ -21,8 +22,7 @@ function cairn(steps) {
   const time = skyAt(new Date().getHours());
   const ridge = { dawn: ["#f0a878", "#cf7f5c"], day: ["#f6b93b", "#c9803a"], dusk: ["#e07a4d", "#a4544a"], night: ["#4a5f85", "#31425f"] }[time];
   const paper = { dawn: "#ffd9b0", day: "#ffd23f", dusk: "#f9b071", night: "#22304a" }[time];
-  const cloud = (x, y, k, slow) => `<g class="drift ${slow}"><path transform="translate(${x} ${y}) scale(${k})" fill="#fff" fill-opacity="${time === "night" ? 0.12 : 0.8}" d="M0 30q0-15 16-15 4-15 22-15 16 0 21 13 6-3 12 0 9-1 12 17z"/></g>`;
-  const air = `<rect x="-600" y="-200" width="1800" height="760" fill="${paper}"/>${time === "night" ? Array.from({ length: 34 }, (_, i) => `<circle class="star" style="--i:${i % 7}" cx="${-240 + ((i * 197) % 1080)}" cy="${(i * 53) % 260}" r="1.8" fill="#fff"/>`).join("") : ""}<g class="deep" style="--d:-14px"><circle cx="300" cy="190" r="165" fill="${time === "night" ? "#f7f3e6" : "#fff3c4"}"/></g>${cloud(20, 60, 1.3, "")}${cloud(430, 120, 1.7, "slow")}<g class="bird" style="--y:80px;--i:0;--w:700px"><path d="M-9-4Q-4-8 0 0 4-8 9-4" fill="none" stroke="#1b2430" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  const air = `<rect x="-600" y="-200" width="1800" height="760" fill="${paper}"/>${time === "night" ? Array.from({ length: 34 }, (_, i) => `<circle class="star" style="--i:${i % 7}" cx="${-240 + ((i * 197) % 1080)}" cy="${(i * 53) % 260}" r="1.8" fill="#fff"/>`).join("") : ""}<g class="deep" style="--d:-14px"><circle cx="300" cy="190" r="165" fill="${time === "night" ? "#f7f3e6" : "#fff3c4"}"/></g>`;
   draw($("#cairn"), html`${drawing(`${air}<path fill="${ridge[0]}" d="M-300 560V330c110-40 170-90 270-70s120 60 230 40 150-80 260-60 150 60 240 50 120-40 200-40v310z"/><path fill="${ridge[1]}" d="M-300 560V410c140-10 210-60 340-46s180 50 300 40 180-50 290-44 160 30 270 24v176z"/><path fill="#1b2430" d="M-300 560V478c190-10 330-18 480-18s360 10 720 24v76z"/>`)}${parts}`);
   if (still) return;
   $$("#cairn .set").forEach((el, i) =>
@@ -85,6 +85,11 @@ async function load() {
   draw($("#estimates"), latest.length
     ? html`${latest.map((p) => html`<a href="/course-detail?id=${p.course_id}"><div><h3>${p.course_name}</h3><p>${p.university_name}</p></div><div class="side-note">${percent(p.admit_probability)}<span class="tag ${p.admit_category}">${p.admit_category}</span></div></a>`)}`
     : empty("No estimates yet", "Pick a course and see each step of the estimate.", ["Estimate a course", "/predict"]));
+  if (latest.length) {
+    const ids = [...new Set(predictions.map((p) => p.course_id))].slice(0, 10);
+    planFacts($("#facts"), await api(`/api/predictions/basis?courses=${ids.join(",")}`));
+    $("#facts").hidden = false;
+  }
   draw($("#awards"), matched.length
     ? html`${matched.slice(0, 4).map((s) => html`<li><div><h3><a href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">${s.name}</a></h3><p>${s.provider}. ${s.reasons[0]}.</p></div>${s.saved ? html`<span class="tag done">Saved</span>` : ""}</li>`)}`
     : empty("No matches", "Add your target countries and degree to find some.", ["Edit profile", "/profile#targets"]));

@@ -1,5 +1,7 @@
       <div class="head"><div><h1>Universities</h1><p>4,596 universities in 13 countries. US listings carry federal figures on cost, size and graduate pay. The others are a directory with links.</p></div><a class="btn line small" href="/courses">Browse courses</a></div>
-      <form class="bar" id="filters">
+      <div class="tabs" role="tablist" aria-label="Views"><button type="button" role="tab" data-view="list" aria-selected="true">List</button><button type="button" role="tab" data-view="map" aria-selected="false">Cost against selectivity</button></div>
+      <div id="map" hidden><form class="bar" id="map-form"><label class="field"><span>State</span><select name="state"><option value="">All of the US</option></select></label><label class="field"><span>Yearly cost up to</span><select name="top"><option value="">Any</option><option value="30000">$30,000</option><option value="45000">$45,000</option><option value="60000">$60,000</option></select></label></form><p id="map-says" role="status"></p><div id="dots"></div><p class="quiet">Undergraduate admission rate and out-of-state undergraduate tuition with living costs, the only figures published nationally. Choose a dot to open the university.</p></div>
+      <div id="browse"><form class="bar" id="filters">
         <label class="field grow"><span>Name or city</span><input name="search" type="search" /></label>
         <label class="field"><span>Country</span><select name="country"><option value="">All countries</option></select></label>
         <label class="field"><span>Order by</span><select name="sortBy"><option value="graduates">Most graduate students</option><option value="programmes">Most programmes</option><option value="cost">Lowest yearly cost</option><option value="admission">Most selective</option><option value="name">Name</option></select></label>
@@ -8,4 +10,4 @@
       </form>
       <p class="quiet" id="count" role="status"></p>
       <div class="list" id="list" aria-busy="true"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>
-      <div id="pages"></div>
+      <div id="pages"></div></div>

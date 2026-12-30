@@ -1,5 +1,7 @@
       <div class="head"><div><h1>Courses</h1><p>13,720 master's programmes at US universities, with what their graduates earn. Pay covers graduates who received US federal student aid, so few international students are counted.</p></div></div>
-      <form class="bar" id="filters">
+      <div class="tabs" role="tablist" aria-label="Views"><button type="button" role="tab" data-view="list" aria-selected="true">Programmes</button><button type="button" role="tab" data-view="fields" aria-selected="false">Fields compared</button></div>
+      <div id="fields" hidden><form class="bar" id="field-form"><label class="field grow"><span>Find a field</span><input name="q" type="search" /></label><label class="field"><span>Order by</span><select name="by"><option value="median">Highest typical pay</option><option value="spread">Widest gap between universities</option><option value="ratio">Most pay for a year's cost</option><option value="reporting">Most programmes</option></select></label></form><p class="quiet" id="field-count" role="status"></p><div id="ranges"></div></div>
+      <div id="programmes"><form class="bar" id="filters">
         <label class="field grow"><span>Subject or university</span><input name="search" type="search" placeholder="computer carnegie" /></label>
         <label class="field"><span>Order by</span><select name="sortBy"><option value="graduates">Most graduates</option><option value="salary">Highest pay after 1 year</option><option value="cost">Lowest yearly cost</option></select></label>
         <label class="field"><span>Yearly cost up to</span><select name="tuitionMaxINR"><option value="">Any</option><option value="2500000">₹25 lakh</option><option value="4000000">₹40 lakh</option><option value="5500000">₹55 lakh</option><option value="7000000">₹70 lakh</option></select></label>
@@ -7,4 +9,4 @@
       </form>
       <p class="quiet" id="count" role="status"></p>
       <ul class="list" id="list" aria-busy="true"><li class="ghost"></li><li class="ghost"></li><li class="ghost"></li></ul>
-      <div id="pages"></div>
+      <div id="pages"></div></div>

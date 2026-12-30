@@ -1,6 +1,6 @@
 const express = require("express");
 const { getDB } = require("../database/db");
-const { scoreProfile } = require("../lib/profileScore");
+const { scoreProfile, WEIGHTS } = require("../lib/profileScore");
 
 const router = express.Router();
 
@@ -61,7 +61,7 @@ function readField(name, value) {
   return { value: empty ? null : String(value).trim().slice(0, 1000) };
 }
 
-router.get("/", (req, res) => res.json({ ok: true, profile: getProfile(req.user.id) }));
+router.get("/", (req, res) => res.json({ ok: true, profile: getProfile(req.user.id), weights: WEIGHTS }));
 
 router.put("/", (req, res) => {
   const current = getProfile(req.user.id);

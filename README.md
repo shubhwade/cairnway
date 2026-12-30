@@ -2,7 +2,7 @@
 
 Cairnway helps Indian students plan a degree abroad. It estimates admission chances, matches scholarships, compares living costs in 13 countries and shows what an education loan really costs, and it tells you where every figure comes from.
 
-![Six stones, one for each part of a plan, drop into a balanced cairn](docs/images/cairn.gif)
+![Seven hills, each shaped by what graduates of one field earn, with a marker moving along the pay scale](docs/images/home.gif)
 
 [![CI](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-1b2430)](LICENSE)
 
@@ -15,13 +15,23 @@ Hikers stack stones into a cairn so the next person can find the way. In Cairnwa
 | Stone | What it does |
 | --- | --- |
 | **Profile** | Scores your academics, tests, work, research and finances with a fixed, published formula. |
-| **Resume check** | Reads a PDF and lists what to fix first. It works without AI, and a key adds written advice. |
+| **Resume check** | Reads a PDF and lists what to fix first, with the points each fix is worth. It works without AI, and a key adds written advice. |
 | **Admit estimate** | Estimates up to ten courses at once and shows every step behind each number. |
 | **Scholarships** | Matches 48 awards to your countries and degree, with a link to each provider. |
 | **Loan plan** | Works out payments, study-period interest and total cost, compares lenders and tracks real loans. |
 | **Shortlist** | A board you drag cards across, from researching to decision. |
 
-There are also country guides with a globe you can turn, a side-by-side comparison, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
+There are also country guides with a globe you can turn, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
+
+## Questions it can answer
+
+- **Does this programme pay for its price?** Every US programme is plotted against the same field elsewhere, by cost and by pay after one and four years.
+- **When would the loan be gone?** Change your savings, rate and pay, and compare staying in the US, earning a quarter less and returning to India.
+- **What should I improve first?** Move your scores and watch the whole list respond, with the odds of each number of offers.
+- **Which country suits me?** Weight living costs, stay-back time, work hours and visa fees, and all 13 countries re-rank.
+- **What makes a loan expensive?** See which term moves the payment most, and what an extra ₹5,000 a month saves.
+
+![Pay against yearly cost for every programme in one field](docs/images/course.png)
 
 <table>
   <tr>
@@ -30,7 +40,7 @@ There are also country guides with a globe you can turn, a side-by-side comparis
   </tr>
   <tr>
     <td><img src="docs/images/countries.png" alt="Germany, the UK and the US compared, each figure labelled with its source" /></td>
-    <td><img src="docs/images/shortlist.png" alt="Applications on the shortlist board" /></td>
+    <td><img src="docs/images/shortlist.png" alt="Applications on the shortlist board, compared side by side" /></td>
   </tr>
 </table>
 

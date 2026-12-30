@@ -1,7 +1,28 @@
 import Sortable from "../vendor/sortable.esm.js";
-import { $, $$, COLUMNS, api, dialog, draw, failed, html, on, onSubmit, run, shortlist, still, toast, webLink } from "./core.js";
+import { $, $$, COLUMNS, api, dialog, draw, failed, html, lakh, on, percent, onSubmit, run, shortlist, still, toast, webLink } from "./core.js";
+
+import { chances } from "./lab.js";
+import { payback } from "./odds.js";
 
 let state;
+/** Every course card in one table, with the best figure in each column marked. */
+async function together() {
+  const cards = COLUMNS.flatMap((stage) => state[stage].map((item) => ({ stage, id: Number(item.id.match(/^course-(\d+)$/)?.[1]) }))).filter((c) => c.id);
+  if (cards.length < 2) return draw($("#together"), html`<h2>Side by side</h2><p style="margin-top:8px;color:var(--soft)">Add two or more courses from <a href="/predict">Admit estimate</a> or a course page, and their chance, cost, pay and loan are compared here.</p>`);
+  const basis = await api(`/api/predictions/basis?courses=${cards.slice(0, 12).map((c) => c.id).join(",")}`);
+  const odds = chances(basis), stage = new Map(cards.map((c) => [c.id, c.stage]));
+  const rows = basis.courses.map((c, i) => {
+    const loan = c.costYear && c.pay1 ? payback({ costYear: c.costYear, savings: (basis.profile.savings_lakhs || 0) * 1e5, rate: 10.5, share: 0.3, pay: c.pay1 }) : null;
+    return { ...c, stage: stage.get(c.id), chance: odds[i], cost: c.costYear ? c.costYear * 2 : null, months: loan ? loan.months ?? Infinity : null };
+  }).sort((a, b) => b.chance - a.chance);
+  const best = (key, most) => {
+    const known = rows.map((r) => r[key]).filter((v) => v !== null && Number.isFinite(v));
+    return most ? Math.max(...known) : Math.min(...known);
+  };
+  const top = { chance: best("chance", true), cost: best("cost"), pay1: best("pay1", true), months: best("months") };
+  const cell = (r, key, text) => html`<td class="num ${r[key] === top[key] ? "best" : ""}">${r[key] === null ? "Not published" : text(r[key])}</td>`;
+  return draw($("#together"), html`<h2>Side by side</h2><p class="quiet" style="margin:6px 0 16px">The best figure in each column is marked. Loan time uses your savings, 10.5% interest and 30% of US pay before tax.</p><div class="scroll"><table class="abreast"><thead><tr><th>Course</th><th>Stage</th><th class="num">Chance</th><th class="num">Two years</th><th class="num">Pay after 1 year</th><th class="num">Loan gone in</th></tr></thead><tbody>${rows.map((r) => html`<tr><th scope="row"><a href="/course-detail?id=${r.id}">${r.university}</a><small>${r.name}</small></th><td>${r.stage}</td>${cell(r, "chance", percent)}${cell(r, "cost", lakh)}${cell(r, "pay1", lakh)}${cell(r, "months", (m) => (Number.isFinite(m) ? (m ? `${(m / 12).toFixed(1)} years` : "No loan") : "Never"))}</tr>`)}</tbody></table></div>`);
+}
 const place = (id) => {
   for (const column of COLUMNS) {
     const index = state[column].findIndex((i) => i.id === id);
@@ -30,6 +51,7 @@ const change = (edit) => run(null, async () => {
   show();
   try {
     await shortlist.save(state);
+    together().catch(() => {});
   } catch (err) {
     state = before;
     show();
@@ -86,4 +108,5 @@ onSubmit("#own", async ({ title }, form) => {
 shortlist.load().then((loaded) => {
   state = loaded;
   show();
+  together().catch((err) => failed($("#together"), err));
 }, (err) => failed($("#board"), err));

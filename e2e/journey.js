@@ -131,12 +131,24 @@ async function main() {
     await page.getByRole("dialog").getByText("Starting point", { exact: true }).waitFor();
     await page.keyboard.press("Escape");
   });
+  await step("the list answers when scores change", async () => {
+    const one = page.locator("[data-one]"), before = await one.textContent();
+    await page.locator("#lab [name=bachelors_gpa]").fill("5");
+    if ((await one.textContent()) === before) throw new Error("the estimates did not move");
+    await page.getByRole("button", { name: "Back to my profile" }).click();
+    if ((await one.textContent()) !== before) throw new Error("the estimates did not return");
+  });
   await step("a course shows its estimate and accepts a result", async () => {
     await open("/course-detail?id=2114401101");
     await page.getByRole("button", { name: "Estimate my chances" }).click();
     await page.getByRole("heading", { name: "Your admit estimate" }).waitFor();
     await page.evaluate(() => scrollTo(0, 0));
     await shoot("estimate");
+    await page.locator("#peers circle").first().waitFor();
+    await page.getByRole("button", { name: "After 4 years" }).click();
+    await page.locator("#free [name=savings]").fill("100");
+    await page.locator("#against").evaluate((el) => scrollTo(0, el.offsetTop - 90));
+    if (SHOOT) await page.screenshot({ path: path.join(IMAGES, "course.png") });
     await page.getByRole("button", { name: "Add your result" }).click();
     await page.getByText("Admitted", { exact: true }).click();
     await page.getByRole("button", { name: "Add result" }).click();
@@ -152,10 +164,23 @@ async function main() {
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await says("Saved");
   });
+  await step("fields and universities are plotted", async () => {
+    await open("/courses");
+    await page.getByRole("tab", { name: "Fields compared" }).click();
+    await page.getByLabel("Find a field").fill("statistics");
+    await page.locator(".ranges a", { hasText: "Statistics" }).first().waitFor();
+    await open("/universities");
+    await page.getByRole("tab", { name: "Cost against selectivity" }).click();
+    await page.locator("#map-form [name=state]").selectOption("TX");
+    await page.locator("#dots circle").first().waitFor();
+  });
   await step("countries are compared", async () => {
     await open("/countries");
     await page.locator("#table table").waitFor();
     await shoot("countries");
+    await page.locator("#weights [name=living]").fill("10");
+    for (const name of ["stay", "hours", "visa"]) await page.locator(`#weights [name=${name}]`).fill("0");
+    await page.locator("#ranking li:first-child", { hasText: "Japan" }).waitFor();
     await open("/country-detail?code=uk");
     await page.getByText("Official visa page").waitFor();
     await open("/earning?code=uk");
@@ -174,7 +199,9 @@ async function main() {
     await open("/shortlist");
     await page.locator("[data-column=Applying] article").waitFor();
     await page.getByText("Deadline 15 January").waitFor();
-    await shoot("shortlist");
+    await page.getByRole("heading", { name: "Side by side" }).waitFor();
+    await page.locator(".abreast tbody tr").nth(2).waitFor();
+    await shoot("shortlist", { fullPage: true });
   });
   await step("a scholarship is saved", async () => {
     await open("/scholarships?view=matched");
@@ -188,6 +215,9 @@ async function main() {
     await says("largest loan");
     await page.locator("#chart svg").waitFor();
     await shoot("loan");
+    await page.getByRole("button", { name: "Keep these terms" }).click();
+    await page.locator("[data-rate='8.5'][data-years='10']").click();
+    await page.getByText("The sliders would cost").waitFor();
     await page.getByRole("tab", { name: "Lenders" }).click();
     await page.locator("#lenders li").first().waitFor();
     await page.getByRole("tab", { name: "Living costs" }).click();

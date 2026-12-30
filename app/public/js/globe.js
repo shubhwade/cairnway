@@ -101,28 +101,25 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
       pin(at(p), p[2], countryName(names, code));
     });
   }
-  function plane(x, y, angle) {
-    const s = size / 34;
-    c.save();
-    c.translate(x, y);
-    c.rotate(angle);
+  /** The point travelling along a route. */
+  function plane(x, y) {
     c.fillStyle = "#fff";
     c.beginPath();
-    for (const [px, py] of [[1, 0], [0.25, 0.16], [-0.15, 0.95], [-0.42, 0.95], [-0.2, 0.17], [-0.7, 0.14], [-0.92, 0.42], [-1.08, 0.42], [-0.95, 0], [-1.08, -0.42], [-0.92, -0.42], [-0.7, -0.14], [-0.2, -0.17], [-0.42, -0.95], [-0.15, -0.95], [0.25, -0.16]]) c.lineTo(px * s, py * s);
+    c.arc(x, y, size / 110, 0, 7);
     c.fill();
-    c.restore();
   }
-  /** Three small stones and a name. */
+  /** A marker and a name. */
   function pin([x, y], z, name, home = false) {
     if (z < 0.05) return;
     const s = size / 60;
-    [[1.5, 0, "#1b2430"], [1.1, 1.1, home ? "#1b2430" : "#8a94a3"], [0.7, 2, home ? "#fff" : "#e8482b"]].forEach(([w, up, fill]) => {
-      c.fillStyle = fill;
-      c.beginPath();
-      c.ellipse(x, y - up * s, w * s, s * 0.62, 0, 0, 7);
-      c.fill();
-    });
-    c.font = `700 ${Math.max(13, size / 30)}px "National Park", sans-serif`;
+    c.fillStyle = home ? "#fff" : "#e8482b";
+    c.strokeStyle = "#1b2430";
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.arc(x, y, s * 0.8, 0, 7);
+    c.stroke();
+    c.fill();
+    c.font = `600 ${Math.max(13, size / 32)}px Geist, sans-serif`;
     const left = x > size * 0.72;
     c.textAlign = left ? "right" : "left";
     c.lineWidth = 4;
@@ -191,7 +188,7 @@ export function globe(canvas, { names = [], codes = [] } = {}) {
     const added = next.find((code) => !chosen.includes(code)) || next.at(-1);
     chosen = next.filter((code) => PLACES[code]);
     began = performance.now();
-    canvas.setAttribute("aria-label", `A globe with a flight from India to ${chosen.map((code) => countryName(names, code)).join(", ") || "nowhere yet"}. Drag it or use the arrow keys to turn it.`);
+    canvas.setAttribute("aria-label", `A globe with a route from India to ${chosen.map((code) => countryName(names, code)).join(", ") || "nowhere yet"}. Drag it or use the arrow keys to turn it.`);
     if (PLACES[added]) {
       // Face the middle of the newest route, so both ends can be seen.
       const m = along(vector(HOME), vector(PLACES[added]), 0.55);

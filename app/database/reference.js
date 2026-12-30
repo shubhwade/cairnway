@@ -97,7 +97,7 @@ function upsert(db, table, columns, key = "id") {
 function loadCountries(db, rates) {
   const { checked_on: checkedOn, countries } = readJson("countries.json");
   const columns = [
-    "id", "code", "name", "continent", "currency", "currency_symbol", "flag_emoji",
+    "id", "code", "name", "continent", "currency", "currency_symbol",
     "exchange_rate_to_inr", "exchange_rate_updated_at",
     "student_visa_name", "visa_application_url", "post_study_work_name",
     "student_visa_fee_local", "work_hrs_week_during_study", "post_study_work_months", "living_cost_year_local",

@@ -31,13 +31,13 @@ function place() {
   if (parts.at(-1).getBoundingClientRect().top < innerHeight) return parts.length - 1; // the last view waits until the numbers cover the view
   const centres = parts.map((el) => el.offsetTop + el.offsetHeight / 2 - innerHeight / 2);
   const i = Math.max(0, centres.findLastIndex((y) => y <= scrollY));
-  return i >= parts.length - 1 ? parts.length - 1 : i + Math.min(1, Math.max(0, (scrollY - centres[i]) / (centres[i + 1] - centres[i])));
+  return i >= parts.length - 1 ? parts.length - 1 : i + Math.min(1, Math.max(0, (scrollY - centres[i]) / Math.max(1, centres[i + 1] - centres[i])));
 }
 
 const began = performance.now(), pointer = { x: 0, y: 0, atX: 0, atY: 0 };
 let at = place(), last = began;
 function frame(now) {
-  const dt = Math.min(60, now - last), age = still ? 1e6 : now - began;
+  const dt = Math.max(0, Math.min(60, now - last)), age = still ? 1e6 : now - began;
   last = now;
   const to = place();
   if ((to === parts.length - 1) !== (at === parts.length - 1)) at = to;

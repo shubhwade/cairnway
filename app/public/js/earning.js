@@ -1,41 +1,37 @@
-(() => {
-  const { fetchAPI, showToast, skeleton } = window.AbroadReady;
-  const grid = document.getElementById("grid");
+import { $, api, countries, draw, failed, html, money, number, origin, query, rupees } from "./core.js";
+import { bars } from "./charts.js";
 
-  function qp(name) {
-    return new URLSearchParams(window.location.search).get(name);
-  }
-
-  async function load(code) {
-    grid.innerHTML = skeleton(6).join("");
-    const data = await fetchAPI(`/api/countries/${encodeURIComponent(code)}/earning`);
-    const rows = data.earning || [];
-    grid.innerHTML = rows.length
-      ? rows
-          .map(
-            (r) => `
-            <div class="card pad er">
-              <div class="h3">${r.title}</div>
-              <div class="caption muted">${r.category}</div>
-              <div class="caption muted">${r.platforms || ""}</div>
-            </div>`,
-          )
-          .join("")
-      : `<div class="caption muted">No seeded earning resources yet.</div>`;
-  }
-
-  document.getElementById("load").addEventListener("click", () => {
-    const code = document.getElementById("code").value.trim().toLowerCase();
-    if (!code) return showToast("Enter a code", "info");
-    load(code).catch((e) => showToast(e.message, "error"));
+let list;
+async function load(code) {
+  const c = list.find((x) => x.code === code);
+  const { work, afterStudy, options } = await api(`/api/countries/${code}/earning`);
+  const limit = work.value;
+  draw($("#body"), html`
+    <div class="split">
+      <section><dl class="facts">
+        <div><dt>Limit during term</dt><dd>${limit === null ? "Permit needed" : `${number(limit, 1)} hours a week`}<small>${work.note} ${origin(work)}</small></dd></div>
+        <div><dt>Work after a master's</dt><dd>${afterStudy.value === null ? "No fixed route" : `${afterStudy.value} months`}<small>${afterStudy.note} ${origin(afterStudy)}</small></dd></div>
+      </dl></section>
+      <form class="panel" id="pay"><h2>What would it cover?</h2>
+        <div class="fields" style="margin:16px 0 22px"><label class="field"><span>Pay an hour, in ${c.currency}</span><input name="wage" type="number" min="0" step="any" required /></label><label class="field"><span>Hours a week</span><input name="hours" type="number" min="0" max="${limit ?? 40}" step="any" value="${limit ?? 0}" /></label></div>
+        <div id="cover" aria-live="polite"><p class="quiet">Enter the hourly pay from a real job advert.</p></div></form>
+    </div>
+    <section><h2 style="margin-bottom:14px">Ways students earn</h2><ul class="list">${options.map((o) => html`<li><div><h3>${o.title}</h3><p>${o.detail}</p><p><b>First step:</b> ${o.first}</p></div><span class="tag">${o.kind}</span></li>`)}</ul></section>`);
+  $("#pay").addEventListener("submit", (e) => e.preventDefault());
+  $("#pay").addEventListener("input", () => {
+    const month = (Number($("[name=wage]").value) * Number($("[name=hours]").value) * 52) / 12;
+    const living = c.living_cost_year_local / 12;
+    const share = Math.round((month / living) * 100);
+    draw($("#cover"), html`<p class="big-number">${money(month, c.currency)}</p><p style="margin:6px 0 18px">a month before tax, or ${rupees(month * c.exchange_rate_to_inr)}</p>${bars([{ name: "Share of living costs", value: share, text: `${share}%` }])}<p class="quiet" style="margin-top:14px">Against ${money(living, c.currency)} a month. Visa officers do not count this income as your funds.</p>`);
   });
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const code = (qp("code") || "").toLowerCase();
-    if (code) {
-      document.getElementById("code").value = code;
-      load(code).catch((e) => showToast(e.message, "error"));
-    }
+}
+countries().then((all) => {
+  list = all;
+  const start = all.some((c) => c.code === query("code")) ? query("code") : "usa";
+  draw($("#country"), html`${all.map((c) => html`<option value="${c.code}" ${c.code === start ? "selected" : ""}>${c.name}</option>`)}`);
+  $("#country").addEventListener("change", (e) => {
+    history.replaceState(null, "", `?code=${e.target.value}`);
+    load(e.target.value).catch((err) => failed($("#body"), err));
   });
-})();
-
+  return load(start);
+}).catch((err) => failed($("#body"), err));

@@ -1,61 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Universities • AbroadReady</title>
-    <link rel="stylesheet" href="/css/global.css" />
-    <link rel="stylesheet" href="/css/universities.css" />
-  </head>
-  <body>
-    <div id="appNav"></div>
-    <main class="page">
-      <div class="container">
-        <div class="row wrap" style="justify-content:space-between;align-items:flex-end">
-          <div>
-            <h1 class="h1">University explorer</h1>
-            <p class="muted">Filter and compare. Prices shown in INR where available.</p>
-          </div>
-          <a class="btn sm" href="/countries">Country guides</a>
-        </div>
-
-        <div class="spacer"></div>
-
-        <section class="card pad filters">
-          <div class="row wrap" style="gap:1rem;width:100%">
-            <input class="input" id="search" placeholder="Search university or city…" style="flex:2" />
-            <select class="select" id="country" style="flex:1">
-              <option value="">All countries</option>
-            </select>
-            <select class="select" id="sort" style="flex:1">
-              <option value="qsRanking">Sort: QS Rank</option>
-              <option value="tuition">Sort: Tuition (min)</option>
-              <option value="placement">Sort: Placement</option>
-            </select>
-            <button class="btn" id="apply" type="button">Apply</button>
-          </div>
-          <div class="spacer" style="height:10px"></div>
-          <label class="row" style="align-items:center;gap:0.5rem;cursor:pointer">
-            <input type="checkbox" id="globalSearch" />
-            <span class="caption">Search all universities in the world (Global API)</span>
-          </label>
-        </section>
-
-        <div class="spacer"></div>
-
-        <section>
-          <div id="grid" class="grid cols-3"></div>
-          <div class="spacer"></div>
-          <div class="row" style="justify-content:space-between">
-            <button class="btn sm" id="prev" type="button">Prev</button>
-            <div class="caption muted" id="pageInfo"></div>
-            <button class="btn sm" id="next" type="button">Next</button>
-          </div>
-        </section>
-      </div>
-    </main>
-    <script src="/js/global.js"></script>
-    <script src="/js/universities.js"></script>
-  </body>
-</html>
-
+      <div class="head"><div><h1>Universities</h1><p>4,596 universities in 13 countries. US listings carry federal figures on cost, size and graduate pay. The others are a directory with links.</p></div><a class="btn line small" href="/courses">Browse courses</a></div>
+      <form class="bar" id="filters">
+        <label class="field grow"><span>Name or city</span><input name="search" type="search" /></label>
+        <label class="field"><span>Country</span><select name="country"><option value="">All countries</option></select></label>
+        <label class="field"><span>Order by</span><select name="sortBy"><option value="graduates">Most graduate students</option><option value="programmes">Most programmes</option><option value="cost">Lowest yearly cost</option><option value="admission">Most selective</option><option value="name">Name</option></select></label>
+        <label class="check"><input name="withData" type="checkbox" value="1" />With US federal figures</label>
+        <label class="check"><input name="world" type="checkbox" value="1" />Search the whole world</label>
+      </form>
+      <p class="quiet" id="count" role="status"></p>
+      <div class="list" id="list" aria-busy="true"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>
+      <div id="pages"></div>

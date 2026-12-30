@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} · Cairnway</title>
+    <meta name="theme-color" content="#ffd23f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/js/{{name}}.js"></script>
+  </head>
+  <body data-page="{{name}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="side" id="side">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34" />Cairnway</a>
+      <nav aria-label="Main">
+        <a href="/dashboard" data-nav>Your plan</a>
+        <h2>Explore</h2>
+        <a href="/universities" data-nav>Universities</a>
+        <a href="/courses" data-nav>Courses</a>
+        <a href="/countries" data-nav>Countries</a>
+        <a href="/earning" data-nav>Part-time work</a>
+        <h2>Prepare</h2>
+        <a href="/profile" data-nav>Profile</a>
+        <a href="/resume" data-nav>Resume check</a>
+        <a href="/portfolio" data-nav>Portfolio check</a>
+        <h2>Decide</h2>
+        <a href="/predict" data-nav>Admit estimate</a>
+        <a href="/shortlist" data-nav>Shortlist</a>
+        <a href="/scholarships" data-nav>Scholarships</a>
+        <a href="/finance" data-nav>Loans and budget</a>
+        <a href="/community" data-nav>Community</a>
+      </nav>
+      <a class="fine" href="/sources">Sources and methods</a>
+    </aside>
+    <header class="top">
+      <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="side"><i></i><i></i></button>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />Cairnway</a>
+      <button class="find" type="button" id="find">Search <kbd>Ctrl K</kbd></button>
+      <div class="me" id="me"></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="banner" id="banner" hidden></p>
+{{main}}
+    </main>
+  </body>
+</html>

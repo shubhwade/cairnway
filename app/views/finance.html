@@ -1,49 +1,17 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Finance • AbroadReady</title>
-    <link rel="stylesheet" href="/css/global.css" />
-    <link rel="stylesheet" href="/css/finance.css" />
-  </head>
-  <body data-requires-auth="1">
-    <div id="appNav"></div>
-    <main class="page">
-      <div class="container">
-        <h1 class="h1">Finance</h1>
-        <p class="muted">Loan calculator + lenders explorer (MVP).</p>
-        <div class="spacer"></div>
-
-        <section class="grid cols-2">
-          <div class="card pad">
-            <div class="h2">Loan calculator</div>
-            <div class="spacer"></div>
-            <div class="grid cols-2">
-              <div><label class="caption">Principal (INR)</label><input class="input" id="p" type="number" value="5000000" /></div>
-              <div><label class="caption">Rate (%)</label><input class="input" id="r" type="number" step="0.1" value="11.5" /></div>
-              <div><label class="caption">Tenure (months)</label><input class="input" id="n" type="number" value="120" /></div>
-              <div><label class="caption">Moratorium (months)</label><input class="input" id="m" type="number" value="18" /></div>
-            </div>
-            <div class="spacer"></div>
-            <button class="btn primary" id="calc" type="button">Calculate</button>
-            <div class="spacer"></div>
-            <div id="out" class="grid"></div>
-          </div>
-
-          <div class="card pad">
-            <div class="row" style="justify-content:space-between">
-              <div class="h2">Lenders</div>
-              <button class="btn sm" id="loadLenders" type="button">Refresh</button>
-            </div>
-            <div class="spacer"></div>
-            <div id="lenders" class="grid"></div>
-          </div>
-        </section>
+      <div class="head"><div><h1>Loans and budget</h1><p>Find a loan you could repay, then keep track once you go.</p></div></div>
+      <div class="tabs" role="tablist" aria-label="Money tools"><button type="button" role="tab" data-tab="cost">Loan cost</button><button type="button" role="tab" data-tab="lenders">Lenders</button><button type="button" role="tab" data-tab="living">Living costs</button><button type="button" role="tab" data-tab="loans">My loans</button><button type="button" role="tab" data-tab="months">My months</button></div>
+      <div data-panel="cost" class="split" hidden>
+        <form id="calc"><label class="slide"><span>Loan amount <output id="o-amt"></output></span><input name="amt" type="range" min="1" max="150" value="40" /></label><label class="slide"><span>Interest rate <output id="o-rate"></output></span><input name="rate" type="range" min="6" max="18" step="0.1" value="10.5" /></label><label class="slide"><span>Repay over <output id="o-years"></output></span><input name="years" type="range" min="1" max="20" value="10" /></label><label class="slide"><span>Months before repayment starts <output id="o-grace"></output></span><input name="grace" type="range" min="0" max="48" value="30" /></label>
+          <h2 style="margin:34px 0 14px">What you owe over time</h2><div id="chart"></div></form>
+        <section class="panel"><p>Monthly payment</p><strong class="big-number" id="emi"></strong><div id="parts" style="margin-top:26px"></div><p style="margin-top:22px" id="salary"></p><button class="btn ink small" type="button" id="limit" style="margin-top:18px">Save as my largest loan</button><p class="quiet" style="margin-top:18px">Assumes simple interest until repayment starts, then added to the loan. Your lender's terms decide the real figure. <a href="/sources#loans">The formula</a></p></section>
       </div>
-    </main>
-    <script src="/js/global.js"></script>
-    <script src="/js/finance.js"></script>
-  </body>
-</html>
-
+      <div data-panel="lenders" hidden>
+        <form class="bar" id="filters"><label class="field"><span>Amount, ₹ lakh</span><input name="loanAmountLakhs" type="number" min="0" max="1000" step="any" /></label><label class="field"><span>Study in</span><select name="country"><option value="">Any country</option></select></label><label class="check"><input name="hasCollateral" type="checkbox" value="1" />I can pledge property or deposits</label></form>
+        <p class="quiet" id="lender-count" role="status"></p><ul class="list" id="lenders"></ul>
+      </div>
+      <div data-panel="living" class="split" hidden>
+        <form id="plan"><div class="fields"><label class="field"><span>Country</span><select name="countryCode" required></select></label><label class="field"><span>Months</span><input name="courseMonths" type="number" min="1" max="72" value="24" required /></label><label class="field"><span>Part-time income a month, <span id="plan-currency"></span></span><input name="partTimeIncome" type="number" min="0" step="any" value="0" /></label></div><div class="row"><button class="btn ink" type="submit">Work it out</button></div></form>
+        <section class="panel" id="plan-out" aria-live="polite"><p>Choose a country to see what living there would cost for your whole course.</p></section>
+      </div>
+      <div data-panel="loans" hidden><div class="title"><h2>My loans</h2><button class="btn ink small" type="button" id="new-loan">Add a loan</button></div><div id="loans"></div></div>
+      <div data-panel="months" hidden><div class="title"><h2>My months</h2><button class="btn ink small" type="button" id="new-month">Add a month</button></div><div id="insights"></div><div id="months"></div></div>

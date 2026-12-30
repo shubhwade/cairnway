@@ -1,260 +1,65 @@
-(() => {
-  const { fetchAPI, skeleton, formatINR, showToast } = window.AbroadReady;
+import { $, $$, api, draw, drawing, empty, failed, html, me, percent, query, shortlist, still, toast, webLink } from "./core.js";
+import { bars } from "./charts.js";
+import { stone } from "./stones.js";
 
-  function card(title, subtitle, rightHTML = "") {
-    return `
-      <div class="card pad">
-        <div class="row" style="justify-content:space-between;align-items:flex-start">
-          <div>
-            <div class="h3">${title}</div>
-            <div class="caption muted">${subtitle || ""}</div>
-          </div>
-          ${rightHTML}
-        </div>
-      </div>
-    `;
-  }
+const SHAPES = [[330, 80, "#39475a", "#6f8098", "#fff"], [278, 70, "#8a94a3", "#c3cad4", "#1b2430"], [240, 64, "#f7f3e6", "#fff", "#1b2430"], [198, 58, "#5b6b80", "#93a2b6", "#fff"], [158, 52, "#c3cad4", "#eef1f5", "#1b2430"], [126, 46, "#e8482b", "#ff8d72", "#fff"]];
 
-  function resumeScoreBadge(score) {
-    if (!score && score !== 0) return `<span class="badge">Not scored</span>`;
-    const n = Math.round(score);
-    const cls = n >= 75 ? "success" : n >= 50 ? "warning" : "danger";
-    return `<span class="badge ${cls}">${n}/100</span>`;
-  }
+/** Placed stones are solid. The ones still to place are outlines you can press. */
+function cairn(steps) {
+  let y = 468;
+  const parts = SHAPES.map(([w, h, fill, light, ink], i) => {
+    const step = steps[i];
+    const x = 300 + [0, 9, -8, 7, -5, 3][i];
+    const body = step.done
+      ? stone(x, y, w, h, fill, light)
+      : stone(x, y, w, h, "#ffffff40", "none").replace("/>", ' stroke="#1b2430" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>');
+    const label = html`<a class="spot" href="${step.href}" aria-label="${step.name}: ${step.done ? "placed" : "not placed yet"}"><g class="stone ${step.done ? "set" : ""}">${drawing(body)}<text x="${x}" y="${y - h * 0.36}" fill="${step.done ? ink : "#1b2430"}">${step.name}</text></g></a>`;
+    y -= h - 3;
+    return label;
+  });
+  draw($("#cairn"), html`${drawing('<circle cx="300" cy="190" r="165" fill="#fff3c4"/><path fill="#f6b93b" d="M-300 560V330c110-40 170-90 270-70s120 60 230 40 150-80 260-60 150 60 240 50 120-40 200-40v310z"/><path fill="#c9803a" d="M-300 560V410c140-10 210-60 340-46s180 50 300 40 180-50 290-44 160 30 270 24v176z"/><path fill="#1b2430" d="M-300 560V478c190-10 330-18 480-18s360 10 720 24v76z"/>')}${parts}`);
+  if (still) return;
+  $$("#cairn .set").forEach((el, i) =>
+    el.animate(
+      [{ transform: "translateY(-520px) rotate(-6deg)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "scale(1.05,.86)", offset: 0.6 }, { transform: "translateY(-11px) rotate(1.5deg)", offset: 0.78 }, { transform: "none" }],
+      { duration: 720, delay: 120 + i * 170, fill: "backwards" },
+    ),
+  );
+}
 
-  async function load() {
-    const actionItemsEl = document.getElementById("actionItems");
-    const topSch = document.getElementById("topScholarships");
-    const preds = document.getElementById("recentPreds");
-    const resumeSection = document.getElementById("resumeSection");
+async function load() {
+  const [user, { profile }, complete, { resumes }, { predictions }, { matched }, saved, board, loans] = await Promise.all([
+    me(), api("/api/profile"), api("/api/profile/completeness"), api("/api/resumes"), api("/api/predictions"), api("/api/scholarships/matched"),
+    api("/api/scholarships?saved=1&limit=1"), shortlist.load(), api("/api/loans"),
+  ]);
+  if (user?.name) $("#hello").textContent = `${user.name.split(" ")[0]}'s plan`;
+  const steps = [
+    { name: "Profile", href: "/profile", done: complete.percent >= 75, todo: `Your profile is ${complete.percent}% complete. Next: ${complete.missing.slice(0, 3).join(", ").toLowerCase()}.` },
+    { name: "Resume", href: "/resume", done: resumes.some((r) => r.analysis_status === "done"), todo: "Add a resume and see what a reviewer would question." },
+    { name: "Admit estimate", href: "/predict", done: predictions.length > 0, todo: "Estimate a few courses to see which are safe and which are a reach." },
+    { name: "Scholarships", href: "/scholarships?view=matched", done: saved.total > 0, todo: "Save a scholarship you would apply for." },
+    { name: "Loan plan", href: "/finance", done: profile.max_loan_lakhs > 0 || loans.loans.length > 0, todo: "Work out a loan you could repay, and save it as your limit." },
+    { name: "Shortlist", href: "/shortlist", done: Object.values(board).flat().length > 0, todo: "Put your first university on the board." },
+  ];
+  cairn(steps);
+  const left = steps.find((s) => !s.done);
+  draw($("#next"), html`<h2>${left ? `Next stone: ${left.name.toLowerCase()}` : "Every stone is placed"}</h2><p>${left ? left.todo : "Keep it current: move your shortlist along, and check each deadline on the university's own page."}</p><div><a class="btn sun" href="${left ? left.href : "/shortlist"}">${left ? "Place it" : "Open my shortlist"}</a></div><ol>${steps.map((s) => html`<li><a class="${s.done ? "set" : ""}" href="${s.href}"><i></i>${s.name}</a></li>`)}</ol>`);
 
-    topSch.innerHTML = skeleton(3).join("");
-    preds.innerHTML = skeleton(3).join("");
-    resumeSection.innerHTML = skeleton(3).join("");
-    actionItemsEl.innerHTML = `<div class="item skeleton" style="height:42px"></div>`;
+  $("#overall").textContent = Math.round(profile.overall_profile_score || 0);
+  draw($("#scores"), bars([["Academics", profile.academic_score], ["Tests", profile.test_score], ["Work", profile.work_exp_score], ["Research", profile.research_score], ["Activities", profile.extracurric_score], ["Finances", profile.financial_health_score]].map(([name, v]) => ({ name, value: Math.round(v || 0) }))));
 
-    try {
-      // Fetch critical data first (parallel)
-      const [comp, profile, resumes] = await Promise.all([
-        fetchAPI("/api/profile/completeness"),
-        fetchAPI("/api/profile"),
-        fetchAPI("/api/resumes"),
-      ]);
+  // Show each course once, with its latest estimate.
+  const latest = [...new Map([...predictions].reverse().map((p) => [p.course_id, p])).values()].reverse().slice(0, 4);
+  draw($("#estimates"), latest.length
+    ? html`${latest.map((p) => html`<a href="/course-detail?id=${p.course_id}"><div><h3>${p.course_name}</h3><p>${p.university_name}</p></div><div class="side-note">${percent(p.admit_probability)}<span class="tag ${p.admit_category}">${p.admit_category}</span></div></a>`)}`
+    : empty("No estimates yet", "Pick a course and see each step of the estimate.", ["Estimate a course", "/predict"]));
+  draw($("#awards"), matched.length
+    ? html`${matched.slice(0, 4).map((s) => html`<li><div><h3><a href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">${s.name}</a></h3><p>${s.provider}. ${s.reasons[0]}.</p></div>${s.saved ? html`<span class="tag done">Saved</span>` : ""}</li>`)}`
+    : empty("No matches", "Add your target countries and degree to find some.", ["Edit profile", "/profile#targets"]));
+  draw($("#resumes"), resumes.length
+    ? html`${resumes.slice(0, 3).map((r) => html`<a href="/resume?id=${r.id}"><div><h3>${r.file_name}</h3><p>${r.is_primary ? "Used in your estimates" : "Not used in estimates"}</p></div><div class="side-note">${r.ai_score_overall === null ? html`<span class="tag failed">Not read</span>` : `${Math.round(r.ai_score_overall)} of 100`}</div></a>`)}`
+    : empty("No resume yet", "The review checks what a reader looks for first.", ["Add a resume", "/resume"]));
+}
 
-      // Render profile section immediately
-      const pct = Number(comp.percent || 0);
-      document.getElementById("completePct").textContent = `${pct}%`;
-
-      // Missing fields as readable badge tags
-      const missingEl = document.getElementById("missingTop");
-      const missingFields = (comp.missing || []).slice(0, 6);
-      if (missingFields.length) {
-        missingEl.innerHTML = missingFields.map((f) => `<span class="badge warning" style="font-size:11px;margin:2px 2px 4px 0">${f}</span>`).join("");
-      } else {
-        missingEl.innerHTML = `<span class="badge success" style="font-size:11px">Profile complete 🎉</span>`;
-      }
-
-      if (window.Chart) {
-        const ctxComp = document.getElementById("completenessChart").getContext("2d");
-        // eslint-disable-next-line no-new
-        new window.Chart(ctxComp, {
-          type: "doughnut",
-          data: {
-            datasets: [
-              {
-                data: [pct, 100 - pct],
-                backgroundColor: ["#f8cf2f", "rgba(33, 29, 18, 0.08)"],
-                borderColor: ["#211d12", "transparent"],
-                borderWidth: [2, 0],
-                hoverOffset: 0,
-              },
-            ],
-          },
-          options: {
-            cutout: "70%",
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { enabled: false },
-            },
-          },
-        });
-      }
-
-      const p = profile.profile || {};
-      document.getElementById("profileScore").textContent = p.overall_profile_score ? `${Math.round(p.overall_profile_score)}/100` : "—";
-
-      const dims = [
-        p.academic_score || 0,
-        p.test_score || 0,
-        p.work_exp_score || 0,
-        p.research_score || 0,
-        p.extracurric_score || 0,
-        p.financial_health_score || 0,
-      ];
-
-      if (window.Chart) {
-        const ctx = document.getElementById("radarChart").getContext("2d");
-        // eslint-disable-next-line no-new
-        new window.Chart(ctx, {
-          type: "radar",
-          data: {
-            labels: ["Academics", "Tests", "Work", "Research", "Extra", "Finance"],
-            datasets: [
-              {
-                data: dims,
-                borderColor: "#211d12",
-                backgroundColor: "rgba(248, 207, 47, 0.4)",
-                borderWidth: 2,
-                pointBackgroundColor: "#f8cf2f",
-                pointBorderColor: "#211d12",
-                pointBorderWidth: 2,
-                pointRadius: 4,
-                pointHoverRadius: 6,
-                fill: true,
-                tension: 0.1,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: "#211d12",
-                titleColor: "#fff",
-                bodyColor: "#fff",
-                cornerRadius: 8,
-                padding: 10,
-                displayColors: false,
-              },
-            },
-            scales: {
-              r: {
-                min: 0,
-                max: 100,
-                beginAtZero: true,
-                ticks: { display: false, stepSize: 25 },
-                angleLines: {
-                  display: true,
-                  color: "rgba(33, 29, 18, 0.15)",
-                  lineWidth: 1,
-                },
-                grid: {
-                  color: "rgba(33, 29, 18, 0.15)",
-                  lineWidth: 1,
-                },
-                pointLabels: {
-                  color: "#17140d",
-                  font: {
-                    family: "Inter, sans-serif",
-                    size: 11,
-                    weight: "700",
-                  },
-                  padding: 10,
-                },
-              },
-            },
-          },
-        });
-      }
-
-      document.getElementById("statResumes").textContent = (resumes.resumes || []).length;
-
-      // Fetch non-critical data (parallel, don't block)
-      const [predList, matched] = await Promise.all([
-        fetchAPI("/api/predictions").catch(() => ({ predictions: [] })),
-        fetchAPI("/api/scholarships/matched").catch(() => ({ matched: [] })),
-      ]);
-
-      document.getElementById("statPreds").textContent = (predList.predictions || []).length;
-      document.getElementById("statSch").textContent = (matched.matched || []).length;
-
-      const actions = [];
-      if (pct < 60) actions.push("Finish onboarding to improve prediction accuracy.");
-      if (!(resumes.resumes || []).length) actions.push("Upload a resume to unlock AI resume scoring.");
-      if (!(predList.predictions || []).length) actions.push("Run 2–3 predictions to calibrate your shortlist.");
-      if (!actions.length) actions.push("Review your weakest radar dimension and improve it this week.");
-      actionItemsEl.innerHTML = actions.slice(0, 3).map((a) => `<div class="item">${a}</div>`).join("");
-
-      const top = (matched.matched || []).slice(0, 3);
-      topSch.innerHTML = top.length
-        ? top
-            .map((s) =>
-              card(
-                s.name,
-                `${s.provider || ""} • ${(s.deadline || "").toString() || "deadline varies"}`,
-                `<span class="badge success">${formatINR(s.total_value_inr || 0)}</span>`,
-              ),
-            )
-            .join("")
-        : `<div class="caption muted">No matches yet. Complete your profile for better results.</div>`;
-
-      const recent = (predList.predictions || []).slice(0, 3);
-      preds.innerHTML = recent.length
-        ? recent
-            .map((p) =>
-              card(
-                `${Math.round((p.admit_probability || 0) * 100)}% • ${p.admit_category || ""}`,
-                `${p.course_name || ""} • ${p.university_name || ""}`,
-              ),
-            )
-            .join("")
-        : `<div class="caption muted">No predictions yet.</div>`;
-
-      // Resume section
-      const resumeList = (resumes.resumes || []).slice(0, 3);
-      if (!resumeList.length) {
-        resumeSection.innerHTML = `
-          <div class="card pad" style="grid-column:1/-1">
-            <div class="caption muted" style="margin-bottom:12px">No resumes uploaded yet. Upload a PDF to get AI scoring and use it in admit predictions.</div>
-            <a class="btn primary sm" href="/resume">Upload your first resume →</a>
-          </div>`;
-      } else {
-        resumeSection.innerHTML = resumeList
-          .map((r) => {
-            const isPrimary = r.is_primary ? `<span class="badge info" style="font-size:11px">Primary</span>` : "";
-            const status = r.analysis_status === "done"
-              ? resumeScoreBadge(r.ai_score_overall)
-              : r.analysis_status === "pending"
-              ? `<span class="badge warning">Analyzing…</span>`
-              : `<span class="badge">Pending</span>`;
-            const summary = r.ai_feedback_summary
-              ? `<div class="caption muted" style="margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${r.ai_feedback_summary}</div>`
-              : "";
-            return `
-              <a class="card pad" href="/resume" style="display:block;text-decoration:none">
-                <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
-                  <div class="h3" style="word-break:break-word;flex:1">${r.file_name || "Resume"}</div>
-                  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0">${status}${isPrimary}</div>
-                </div>
-                ${summary}
-                <div class="caption muted" style="margin-top:8px">${r.uploaded_at ? new Date(r.uploaded_at).toLocaleDateString() : ""}</div>
-              </a>`;
-          })
-          .join("");
-        if ((resumes.resumes || []).length > 3) {
-          resumeSection.innerHTML += `<a class="card pad" href="/resume" style="display:flex;align-items:center;justify-content:center;text-decoration:none"><span class="caption">View all ${(resumes.resumes || []).length} resumes →</span></a>`;
-        }
-      }
-
-      // Forex badge (non-blocking, load last)
-      fetchAPI("/api/countries").then((data) => {
-        const usd = (data.countries || []).find((c) => c.currency === "USD");
-        document.getElementById("forexBadge").textContent = usd?.exchange_rate_to_inr
-          ? `1 USD = ₹${Number(usd.exchange_rate_to_inr).toFixed(2)}`
-          : "Forex unavailable";
-      }).catch(() => {
-        document.getElementById("forexBadge").textContent = "Forex unavailable";
-      });
-
-    } catch (e) {
-      showToast(e.message || "Dashboard failed to load", "error");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", load);
-})();
-
+if (query("verified")) toast("Your email is confirmed");
+load().catch((err) => failed($("#next"), err));

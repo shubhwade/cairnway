@@ -108,7 +108,7 @@ router.post("/logout", (req, res) => {
   res.json({ ok: true });
 });
 
-router.get("/me", requireAuth, (req, res) => res.json({ ok: true, user: publicUser(req.user) }));
+router.get("/me", (req, res) => res.json({ ok: true, user: req.user ? publicUser(req.user) : null }));
 
 router.post("/magic-link", strictLimit, asyncHandler(async (req, res) => {
   const address = readEmail(req.body.email);

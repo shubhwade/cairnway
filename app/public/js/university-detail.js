@@ -1,62 +1,42 @@
-(() => {
-  const { fetchAPI, showToast, formatINR } = window.AbroadReady;
+import { $, addToShortlist, api, draw, empty, failed, html, lakh, money, number, on, percent, post, query, run, toast, webLink } from "./core.js";
 
-  function qp(name) {
-    return new URLSearchParams(window.location.search).get(name);
+const slug = query("slug");
+let courses = [];
+
+const courseRow = (c) => html`<li data-name="${c.name.toLowerCase()}"><div><h3><a href="/course-detail?id=${c.id}">${c.name}</a></h3><p>${number(c.graduates_count)} graduates a year${c.stem_designated ? ". Counts as a STEM field" : ""}</p></div><div class="side-note">${c.median_starting_salary_local ? html`${money(c.median_starting_salary_local, "USD")}<small>median pay after 1 year</small>` : html`<small>Pay not published</small>`}</div></li>`;
+
+async function load() {
+  if (!slug) return draw($("#body"), empty("Choose a university", "Open one from the list.", ["Universities", "/universities"]));
+  const { university: u, courses: found, saved } = await api(`/api/universities/${encodeURIComponent(slug)}`);
+  courses = found;
+  document.title = `${u.name} · Cairnway`;
+  $("#title").textContent = u.name;
+  $("#sub").textContent = [u.city, u.state_province, u.country_name].filter(Boolean).join(", ");
+  const site = webLink(u.website);
+  draw($("#acts"), html`<button class="btn line small" id="save" type="button" aria-pressed="${saved}">${saved ? "Saved" : "Save"}</button><button class="btn ink small" id="add" type="button">Add to shortlist</button>${site ? html`<a class="btn line small" href="${site}" target="_blank" rel="noreferrer">Website</a>` : ""}`);
+  $("#save").addEventListener("click", (e) => run(e.target, async () => {
+    const reply = await post(`/api/universities/${encodeURIComponent(slug)}/save`);
+    e.target.setAttribute("aria-pressed", reply.saved);
+    e.target.textContent = reply.saved ? "Saved" : "Save";
+    toast(reply.saved ? "Saved" : "Removed from saved");
+  }));
+  $("#add").addEventListener("click", (e) => addToShortlist(e.target, { id: u.id, title: u.name, note: u.country_name, slug: u.slug, website: site }));
+
+  if (u.data_source !== "college_scorecard") {
+    return draw($("#body"), html`<div class="panel"><h2>A directory listing</h2><p style="margin:10px 0 18px;max-width:62ch">No national dataset gives comparable course and cost figures for ${u.country_name}, so we do not show any. Read the courses, fees and deadlines on the university's own site, and use the country guide for visa and living costs.</p><div class="acts">${site ? html`<a class="btn ink small" href="${site}" target="_blank" rel="noreferrer">Open the website</a>` : ""}<a class="btn paper small" href="/country-detail?code=${u.country_code}">${u.country_name} guide</a></div></div>`);
   }
-
-  function courseCard(c) {
-    return `
-      <a class="courseRow" href="/course-detail?id=${encodeURIComponent(c.id)}">
-        <div class="h3">${c.name}</div>
-        <div class="caption muted">${c.degree || ""} - ${c.duration_months || ""} months</div>
-        <div class="row wrap" style="margin-top:8px">
-          <span class="badge info">${c.coa_total_inr ? formatINR(c.coa_total_inr) : "COA unavailable"}</span>
-          ${c.stem_designated ? `<span class="badge success">STEM</span>` : ""}
-          ${c.gre_required ? `<span class="badge warning">GRE</span>` : `<span class="badge">GRE optional</span>`}
-        </div>
-      </a>
-    `;
-  }
-
-  async function load() {
-    const slug = qp("slug");
-    if (!slug) {
-      document.getElementById("title").textContent = "University not selected";
-      document.getElementById("sub").textContent = "Open a university from the explorer.";
-      document.getElementById("overview").innerHTML = `<div class="h2">No university selected</div><div class="spacer"></div><a class="btn" href="/universities">Browse universities</a>`;
-      return;
-    }
-    const data = await fetchAPI(`/api/universities/${encodeURIComponent(slug)}`);
-    const u = data.university;
-
-    document.getElementById("title").textContent = u.name;
-    document.getElementById("sub").textContent = `${u.city || ""} - ${u.country_name || ""} - ${u.website || ""}`;
-    document.getElementById("overview").innerHTML = `
-      <div class="h2">Overview</div>
-      <div class="spacer"></div>
-      <div class="row wrap">
-        ${u.qs_ranking_world ? `<span class="badge info">QS #${u.qs_ranking_world}</span>` : `<span class="badge">QS unavailable</span>`}
-        ${u.university_type ? `<span class="badge">${u.university_type}</span>` : ""}
-        ${u.campus_type ? `<span class="badge">${u.campus_type}</span>` : ""}
-      </div>
-      <div class="spacer"></div>
-      <div class="caption muted">Research (OpenAlex): ${u.open_alex_id ? "linked" : "not linked yet"}</div>
-      <div class="caption muted">Placement rate: ${u.overall_placement_rate ? `${Math.round(u.overall_placement_rate)}%` : "Unavailable"}</div>
-    `;
-
-    document.getElementById("courses").innerHTML =
-      (data.courses || []).map(courseCard).join("") || `<div class="caption muted">No courses found.</div>`;
-
-    document.getElementById("saveBtn").addEventListener("click", async () => {
-      try {
-        const r = await fetchAPI(`/api/universities/${encodeURIComponent(slug)}/save`, { method: "POST" });
-        showToast(r.saved ? "Saved" : "Unsaved", "success");
-      } catch (e) {
-        showToast(e.message || "Save failed", "error");
-      }
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => load().catch((e) => showToast(e.message, "error")));
-})();
+  return draw($("#body"), html`
+    <dl class="facts">
+      <div><dt>Graduate students</dt><dd>${number(u.grad_students)}</dd></div>
+      <div><dt>Undergraduate admission rate</dt><dd>${percent(u.undergrad_admission_rate)}<small>No graduate rate is published nationally</small></dd></div>
+      <div><dt>Estimated cost for a year</dt><dd>${lakh(u.cost_year_inr)}<small>${money(u.undergrad_tuition_local, "USD")} tuition and ${money(u.living_cost_local, "USD")} living</small></dd></div>
+      <div><dt>Type</dt><dd style="text-transform:capitalize">${u.university_type || "Not published"}</dd></div>
+    </dl>
+    <p class="quiet" style="margin-top:20px">Tuition is the out-of-state undergraduate price. Master's fees differ by programme, so confirm them with the department. Source: <a href="https://collegescorecard.ed.gov/school/?${u.college_scorecard_id}" target="_blank" rel="noreferrer">College Scorecard</a>.</p>
+    <section><div class="title"><h2>${number(courses.length)} master's programmes</h2><label class="field"><span class="quiet">Find a programme</span><input type="search" id="narrow" /></label></div><ul class="list" id="courses">${courses.map(courseRow)}</ul></section>`);
+}
+on("input", "#narrow", (el) => {
+  const text = el.value.toLowerCase();
+  for (const li of $("#courses").children) li.hidden = !li.dataset.name.includes(text);
+});
+load().catch((err) => failed($("#body"), err));

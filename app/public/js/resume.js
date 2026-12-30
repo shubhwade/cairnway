@@ -1,173 +1,53 @@
-(() => {
-  const { fetchAPI, showToast, showModal, skeleton } = window.AbroadReady;
+import { $, ago, api, confirmFirst, draw, empty, failed, html, on, post, query, run, toast } from "./core.js";
+import { bars } from "./charts.js";
+import { uploadBox } from "./upload.js";
 
-  const list = document.getElementById("list");
-  const status = document.getElementById("status");
+let current = Number(query("id")) || null;
 
-  function scoreBars(r) {
-    const o = Math.round(r.ai_score_overall || 0);
-    return `<span class="badge info">Overall ${o}</span>`;
-  }
-
-  function card(r) {
-    return `
-      <div class="card pad resumeCard">
-        <div class="row" style="justify-content:space-between;align-items:flex-start">
-          <div>
-            <div class="h3">${r.file_name || "Resume"}</div>
-            <div class="caption muted">${r.uploaded_at || ""} - ${(r.analysis_status || "").toUpperCase()}</div>
-          </div>
-          <div class="row wrap">
-            ${r.is_primary ? `<span class="badge success">Primary</span>` : `<button class="btn sm" data-primary="${r.id}">Set primary</button>`}
-            <button class="btn sm" data-view="${r.id}">View</button>
-            <button class="btn sm" data-reanalyze="${r.id}">Re-analyze</button>
-            <button class="btn sm danger" data-delete="${r.id}">Delete</button>
-          </div>
-        </div>
-        <div class="row wrap">
-          ${scoreBars(r)}
-          ${r.ai_feedback_summary ? `<span class="caption muted">${r.ai_feedback_summary}</span>` : `<span class="caption muted">No analysis yet.</span>`}
-        </div>
-      </div>
-    `;
-  }
-
-  async function refresh() {
-    list.innerHTML = skeleton(3).join("");
-    const data = await fetchAPI("/api/resumes");
-    const rows = data.resumes || [];
-    list.innerHTML = rows.length ? rows.map(card).join("") : `<div class="caption muted">No resumes yet.</div>`;
-  }
-
-  async function poll(id) {
-    for (let i = 0; i < 40; i += 1) {
-      const data = await fetchAPI(`/api/resumes/${id}`);
-      const s = data.resume.analysis_status;
-      if (s === "done" || s === "failed") return data;
-      await new Promise((r) => setTimeout(r, 5000));
-    }
-    return null;
-  }
-
-  document.getElementById("upload")?.addEventListener("click", async () => {
-    const file = document.getElementById("file")?.files?.[0];
-    if (!file) return showToast("Choose a PDF first", "info");
-    status.textContent = "Uploading...";
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const resp = await fetch("/api/resumes/upload", { method: "POST", body: fd, credentials: "include" });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data?.error || "Upload failed");
-      status.textContent = "Uploaded. Analysis started. Refreshing...";
-      await refresh();
-      const done = await poll(data.resumeId);
-      if (done) {
-        await refresh();
-        showToast("Resume analysis updated", "success");
-      }
-    } catch (e) {
-      status.textContent = "";
-      showToast(e.message || "Upload failed", "error");
-    }
+async function review() {
+  if (!current) return draw($("#review"), empty("No resume yet", "Add a PDF and the review appears here."));
+  const { resume: r, ai } = await api(`/api/resumes/${current}`);
+  if (!ai) return draw($("#review"), html`<div class="panel"><h2>${r.file_name}</h2><p style="margin-top:10px">${r.ai_feedback_summary || "This file could not be read."}</p></div>`);
+  return draw($("#review"), html`<div class="title"><h2>${r.file_name}</h2><strong class="big-number">${Math.round(ai.overallScore)}</strong></div><p>${ai.summary}</p><p class="quiet" style="margin:8px 0 24px">${ai.source === "rules" ? "Reviewed by fixed rules." : `Reviewed with help from ${ai.source}.`} The score is for your own progress, not something a university uses.</p>
+    ${bars([["Academics", ai.academicScore], ["Skills", ai.skillsScore], ["Experience", ai.experienceScore], ["Presentation", ai.presentationScore]].filter(([, v]) => v !== undefined).map(([name, value]) => ({ name, value: Math.round(value) })))}
+    <h3 style="margin:34px 0 4px">Fix first</h3>${ai.weaknesses.length ? html`<ul class="list">${ai.weaknesses.map((w) => html`<li><div><h3>${w.point}</h3><p>${w.detail}</p>${w.fix ? html`<p><b>Do this:</b> ${w.fix}</p>` : ""}</div></li>`)}</ul>` : html`<p>No common gaps were found.</p>`}
+    ${ai.strengths.length ? html`<h3 style="margin:34px 0 4px">Already working</h3><ul class="list">${ai.strengths.map((s) => html`<li><div><h3>${s.point}</h3><p>${s.detail}</p></div></li>`)}</ul>` : ""}
+    ${ai.skillsFound.length ? html`<h3 style="margin:34px 0 10px">Skills found</h3><p class="tags">${ai.skillsFound.map((s) => html`<span class="tag">${s}</span>`)}</p>` : ""}`);
+}
+async function load() {
+  const { resumes } = await api("/api/resumes");
+  if (!resumes.some((r) => r.id === current)) current = (resumes.find((r) => r.is_primary) || resumes[0])?.id || null;
+  draw($("#list"), resumes.length ? html`${resumes.map((r) => html`<li data-id="${r.id}"><div><h3><a href="?id=${r.id}" data-open>${r.file_name}</a></h3><p>Added ${ago(r.uploaded_at)}${r.is_primary ? ". Used in your estimates" : ""}</p><div class="acts" style="margin-top:10px">${r.is_primary ? "" : html`<button class="btn line small" type="button" data-primary>Use in estimates</button>`}<button class="btn line small" type="button" data-again>Review again</button><a class="btn line small" href="/api/resumes/${r.id}/file" download>Download</a><button class="btn line small" type="button" data-remove>Delete</button></div></div><div class="side-note">${r.ai_score_overall === null ? html`<span class="tag failed">Not read</span>` : Math.round(r.ai_score_overall)}</div></li>`)}` : html`<li>Nothing here yet.</li>`);
+  await review();
+}
+const idOf = (el) => Number(el.closest("[data-id]").dataset.id);
+on("click", "[data-open]", (el, e) => {
+  e.preventDefault();
+  current = idOf(el);
+  history.replaceState(null, "", `?id=${current}`);
+  run(null, review);
+});
+on("click", "[data-primary]", (el) => run(el, async () => {
+  await api(`/api/resumes/${idOf(el)}/primary`, { method: "PUT" });
+  toast("Your estimates will use this one");
+  await load();
+}));
+on("click", "[data-again]", (el) => run(el, async () => {
+  current = idOf(el);
+  await post(`/api/resumes/${current}/reanalyze`);
+  toast("Reviewed again");
+  await load();
+}));
+on("click", "[data-remove]", async (el) => {
+  if (!(await confirmFirst("Delete this resume?", "The file and its review are erased.", "Delete resume"))) return;
+  run(el, async () => {
+    await api(`/api/resumes/${idOf(el)}`, { method: "DELETE" });
+    toast("Deleted");
+    await load();
   });
-
-  document.getElementById("refresh")?.addEventListener("click", () => refresh().catch((e) => showToast(e.message, "error")));
-
-  list?.addEventListener("click", async (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    try {
-      if (btn.dataset.view) {
-        const data = await fetchAPI(`/api/resumes/${btn.dataset.view}`);
-        if (!data.ok) {
-          showToast("Failed to load resume analysis", "error");
-          return;
-        }
-        const r = data.resume || {};
-        const ai = data.ai || {};
-        
-        if (!ai || Object.keys(ai).length === 0) {
-          showToast("No analysis data available yet. Please wait or re-analyze.", "info");
-          return;
-        }
-
-        const ex = ai.extractedData || {};
-        const score = r.ai_score_overall ? `${Math.round(r.ai_score_overall)}/100` : "—";
-        
-        const strengths = (ai.strengths || []).map((s) => `
-          <div style="margin: 8px 0; padding: 8px; border-left: 3px solid #f8cf2f;">
-            <strong>${s.point}</strong> <span style="font-size:11px; color:#666;">${s.impact}</span>
-            <br/><small>${s.detail}</small>
-          </div>
-        `).join("");
-
-        const weaknesses = (ai.weaknesses || []).map((w) => `
-          <div style="margin: 8px 0; padding: 8px; border-left: 3px solid #ff6b6b;">
-            <strong>${w.point}</strong> <span style="font-size:11px; color:#666;">${w.impact}</span>
-            <br/><small>${w.detail}</small>
-            ${w.fix ? `<br/><span style="color:#2ecc71;">💡 ${w.fix}</span>` : ""}
-          </div>
-        `).join("");
-
-        const missing = (ai.missingForTopSchools || []).map((m) => `
-          <div style="margin: 8px 0; padding: 8px; background: #f5f5f5; border-radius: 4px;">
-            <strong>${m.item}</strong> <span style="font-size:11px; color: ${m.urgency === 'critical' ? '#ff6b6b' : m.urgency === 'important' ? '#f39c12' : '#27ae60'};">${m.urgency}</span>
-          </div>
-        `).join("");
-
-        const projects = (ex.topProjects || []).map(p => `
-          <div style="margin: 8px 0; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
-            <strong>${p.title || "Project"}</strong>
-            <p style="margin: 4px 0; font-size: 13px;">${p.description || ""}</p>
-            ${p.impact ? `<small style="color: #666;">Impact: ${p.impact}</small>` : ""}
-          </div>
-        `).join("");
-
-        const research = (ex.researchExperience || []).map(re => `
-          <div style="margin: 8px 0; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
-            <strong>${re.title || "Research"}</strong> <em>(${re.role || "Role"})</em>
-            <p style="margin: 4px 0; font-size: 13px;">${re.summary || ""}</p>
-          </div>
-        `).join("");
-
-        const skills = (ex.skills || []).map(s => `<span style="display:inline-block; margin:3px; padding:4px 8px; background:#f0f0f0; border-radius:3px; font-size:12px;">${s}</span>`).join("");
-
-        showModal("Detailed Resume Analysis", `
-          <div style="max-width: 900px; line-height: 1.6;">
-            <h3 style="color: #f8cf2f; margin-bottom: 10px;">Overall Score: ${score}</h3>
-            <p style="background: #fffbea; padding: 12px; border-radius: 4px; border-left: 4px solid #f8cf2f;"><strong>Summary:</strong> ${r.ai_feedback_summary || "No summary available"}</p>
-            
-            ${strengths ? `<h4 style="margin-top: 16px; color: #27ae60;">✓ Strengths</h4><div>${strengths}</div>` : ""}
-            ${weaknesses ? `<h4 style="margin-top: 16px; color: #e74c3c;">⚠ Areas for Improvement</h4><div>${weaknesses}</div>` : ""}
-            ${skills ? `<h4 style="margin-top: 16px;">Skills Detected</h4><div>${skills || "No skills"}</div>` : ""}
-            ${projects ? `<h4 style="margin-top: 16px;">Top Projects</h4><div>${projects}</div>` : ""}
-            ${research ? `<h4 style="margin-top: 16px;">Research Experience</h4><div>${research}</div>` : ""}
-            ${missing ? `<h4 style="margin-top: 16px;">For Top Schools</h4><div>${missing}</div>` : ""}
-          </div>
-        `);
-      }
-      if (btn.dataset.reanalyze) {
-        await fetchAPI(`/api/resumes/${btn.dataset.reanalyze}/reanalyze`, { method: "POST" });
-        showToast("Re-analysis started", "info");
-        const done = await poll(btn.dataset.reanalyze);
-        if (done) showToast("Re-analysis complete", "success");
-        await refresh();
-      }
-      if (btn.dataset.primary) {
-        await fetchAPI(`/api/resumes/${btn.dataset.primary}/primary`, { method: "PUT" });
-        showToast("Primary updated", "success");
-        await refresh();
-      }
-      if (btn.dataset.delete) {
-        await fetchAPI(`/api/resumes/${btn.dataset.delete}`, { method: "DELETE" });
-        showToast("Deleted", "success");
-        await refresh();
-      }
-    } catch (err) {
-      showToast(err.message || "Action failed", "error");
-    }
-  });
-
-  document.addEventListener("DOMContentLoaded", () => refresh().catch((e) => showToast(e.message, "error")));
-})();
+});
+uploadBox($("#upload"), async (reply) => {
+  current = reply.resumeId;
+  await load();
+});
+load().catch((err) => failed($("#review"), err));

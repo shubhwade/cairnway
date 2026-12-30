@@ -19,6 +19,7 @@ const RULES = {
   floor: 0.05,
   ceiling: 0.9,
   minOutcomes: 5,
+  selectiveRate: 0.25,
 };
 
 function categorize(probability) {
@@ -63,6 +64,11 @@ function blendOutcomes(estimate, outcomes) {
   return { probability: estimate * (1 - weight) + (admitted / total) * weight, weight };
 }
 
+const SELECTIVE = "Very selective university";
+
+/** Very selective universities refuse many strong applicants, so a good profile only lifts the estimate so far. */
+const ceilingFor = (rate) => (rate < RULES.selectiveRate ? 0.15 + 2 * rate : 1);
+
 function estimateAdmission(profile, course, { resumeScore = null, outcomes = [] } = {}) {
   const steps = [];
   const missing = [];
@@ -90,7 +96,10 @@ function estimateAdmission(profile, course, { resumeScore = null, outcomes = [] 
   if (projects) add("Projects", clamp(projects * 0.01, 0, 0.04), `${projects} project${projects === 1 ? "" : "s"}.`);
   if (resumeScore) add("Resume review", clamp((number(resumeScore) - 65) / 500, -0.04, 0.05), `Your resume review scored ${Math.round(resumeScore)} out of 100.`);
 
-  const raw = clamp(start + steps.reduce((sum, s) => sum + s.change, 0), RULES.floor, RULES.ceiling);
+  const sum = () => start + steps.reduce((total, s) => total + s.change, 0);
+  const ceiling = hasRate ? ceilingFor(Number(rate)) : 1;
+  if (sum() > ceiling) add(SELECTIVE, ceiling - sum(), `It refuses most applicants, strong ones included, so the estimate stops at ${Math.round(ceiling * 100)}% whatever the profile.`);
+  const raw = clamp(sum(), RULES.floor, RULES.ceiling);
   const { probability, weight } = blendOutcomes(raw, outcomes);
 
   return {
@@ -106,7 +115,7 @@ function estimateAdmission(profile, course, { resumeScore = null, outcomes = [] 
     steps,
     missing,
     strengths: steps.filter((s) => s.change > 0.005).sort((a, b) => b.change - a.change),
-    gaps: steps.filter((s) => s.change < -0.005 || missing.includes(s.factor)).sort((a, b) => a.change - b.change),
+    gaps: steps.filter((s) => s.factor !== SELECTIVE && (s.change < -0.005 || missing.includes(s.factor))).sort((a, b) => a.change - b.change),
     outcomes: { count: outcomes.length, weight: Math.round(weight * 100) / 100 },
   };
 }

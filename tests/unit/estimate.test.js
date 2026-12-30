@@ -54,3 +54,13 @@ test("the funding check adds savings and the loan limit", () => {
   assert.deepEqual([plan.total, plan.loanNeeded, plan.covered], [8000000, 6000000, 75]);
   assert.equal(fundingCheck({}, null), null);
 });
+
+test("a strong profile cannot turn a very selective university into a safe choice", () => {
+  const result = estimateAdmission(strong, { undergrad_admission_rate: 0.12 });
+  assert.equal(result.probability, 0.39);
+  assert.equal(result.category, "Reach");
+  assert.equal(result.steps.at(-1).factor, "Very selective university");
+  assert.ok(!result.gaps.some((g) => g.factor === "Very selective university"));
+  const total = result.start.value + result.steps.reduce((sum, s) => sum + s.change, 0);
+  assert.ok(Math.abs(total - result.probability) < 0.002, "the steps add up to the estimate");
+});

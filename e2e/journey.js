@@ -38,8 +38,6 @@ async function main() {
   const { base, stop } = MANY ? await startServers() : await startOne();
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", baseURL: base });
-  // The landscape follows the clock, so pictures are always taken at eleven in the morning.
-  if (SHOOT) await context.addInitScript("Date.prototype.getHours = () => 11; Date.prototype.getMinutes = () => 0;");
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const problems = [];
@@ -65,7 +63,7 @@ async function main() {
   await step("the homepage says what Cairnway is and counts the catalogue", async () => {
     await page.goto("/");
     await page.getByRole("heading", { level: 1, name: "Plan your degree abroad" }).waitFor();
-    await page.locator("#globe canvas").waitFor();
+    await page.locator("#cairn").waitFor({ state: "attached" }); // hidden where the browser has no WebGL
     await page.waitForLoadState("networkidle");
     await shoot("home");
     await page.locator("[data-count=courses]").scrollIntoViewIfNeeded();
@@ -116,7 +114,7 @@ async function main() {
     await says("review is ready");
     await go();
     await page.waitForURL("**/dashboard");
-    await page.getByRole("heading", { name: "Next stone" }).waitFor();
+    await page.getByRole("heading", { name: /^Next: / }).waitFor();
   });
   await step("courses are estimated together and shortlisted", async () => {
     await open("/predict");
@@ -255,7 +253,7 @@ async function main() {
   });
   await step("the plan is complete", async () => {
     await open("/dashboard");
-    await page.getByRole("heading", { name: "Every stone is placed" }).waitFor();
+    await page.getByRole("heading", { name: "All six are done" }).waitFor();
     await shoot("dashboard");
     await open("/resume");
     await shoot("resume");

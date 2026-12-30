@@ -1,5 +1,5 @@
-import { $, $$, draw, drawing, html, keepsHere, onSubmit, post, query, run, status, still } from "./core.js";
-import { stone } from "./stones.js";
+import { $, keepsHere, onSubmit, post, query, run, status, still } from "./core.js";
+import { cairnIn, rgb } from "./cairn.js";
 
 const page = document.body.dataset.page;
 // Only a path on this site may follow a sign-in.
@@ -9,22 +9,24 @@ const say = (text) => {
   $("#notice").hidden = false;
 };
 
-// Each page of the way in adds a stone.
-const STONES = [[330, 96, "#33448a"], [250, 78, "#d3202f"], [270, 92, "#17245c"]];
-let y = 742;
-const shown = STONES.slice(0, { login: 3, "reset-password": 2, register: 1 }[page]).map(([w, h, f], i) => {
-  const s = `<g class="stone">${stone(360 + [0, 9, -7][i], y, w, h, f, i % 2)}</g>`;
-  y -= h + 5;
-  return s;
-});
-draw($("#art"), html`${drawing(`<circle cx="360" cy="330" r="190" fill="#e9f3f9"/><path fill="#8dbad8" d="M0 900V560c90-50 150-110 240-90s110 80 210 60 150-90 270-60v430z"/><path fill="#5b8fbd" d="M0 900V680c110-20 180-80 300-60s150 60 240 50 120-30 180-40v270z"/><path fill="#17245c" d="M0 900V760c160-24 240-32 380-32s230 14 340 30v142z"/>${shown.join("")}`)}`);
-if (!still) {
-  $$("#art .stone").forEach((el, i) =>
-    el.animate(
-      [{ transform: "translateY(-700px) rotate(-7deg)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "scale(1.05,.86)", offset: 0.6 }, { transform: "translateY(-13px) rotate(1.5deg)", offset: 0.78 }, { transform: "none" }],
-      { duration: 780, delay: 150 + i * 240, fill: "backwards" },
-    ),
-  );
+// The same cairn as the homepage. Each page of the way in adds to it: signing up starts it, signing in finds it whole.
+const canvas = $("#art"), paint = cairnIn(canvas);
+if (paint) {
+  const style = getComputedStyle(document.documentElement), colour = (name) => rgb(style.getPropertyValue(name).trim());
+  const placed = { register: 3, "reset-password": 4 }[page] || 5, began = performance.now();
+  const tones = { paper: colour("--ground"), line: colour("--on-ground"), ink: colour("--deep"), accent: colour("--way") };
+  const frame = (now) => {
+    const age = still ? 1e6 : now - began, time = still ? 0 : now, low = canvas.clientHeight < 300;
+    paint({
+      ...tones, around: 0.6 + time * 0.00003, up: 0.12, away: low ? 9 : 13 * Math.max(1, (0.62 * canvas.clientHeight) / canvas.clientWidth), aim: 1.5, shift: [0, low ? 0 : -0.04],
+      sun: -0.9 + Math.sin(time * 0.00025) * 0.45, apart: 0, glow: [1, 1, 1, 1, 1],
+      drop: [0, 1, 2, 3, 4].map((n) => (n >= placed ? 30 : 5 * (1 - Math.min(1, Math.max(0, (age - 150 - n * 150) / 1100))) ** 4)),
+      way: Math.min(18, -16 + Math.max(0, age - 400) / 70),
+    });
+    if (!still) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  if (still) addEventListener("resize", () => requestAnimationFrame(frame));
 }
 
 status().then(({ features, problem }) => {

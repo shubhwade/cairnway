@@ -6,17 +6,18 @@ Versions follow [semantic versioning](https://semver.org).
 
 ### New
 
-- A new homepage that says what Cairnway is, with one globe that turns from India to each country as you scroll.
-- New colours, taken from the Indian inland letter: pale blue, navy ink and postbox red. The new logo is three stones that make an arrow.
+- A new homepage: a cairn drawn in fine engraved lines that turns, lifts apart and changes light as you scroll.
+- New colours, burgundy and sky blue, all set from one short list at the top of `base.css`. The new logo is a small cairn.
+- Every page redrawn on white with hairlines and aligned figures, and no illustrations. Your plan now shows your chances, what each course would cost against your money, and the next step.
+- Sign-in pages share the homepage cairn.
 - **Courses:** pay ranges for 144 fields, each programme plotted against the same field at other universities, and how long the loan would last in three futures.
 - **Admit estimate:** sliders for your scores, the odds of each number of offers, and which change would help most.
 - **Loans:** what moves the payment, a grid of rates and lengths, the saving from paying extra, and two loans side by side.
 - **Countries:** a ranking you weight yourself, each country's place among the 13, and what a weaker rupee would cost.
 - **Universities:** cost against selectivity on one plot, and each programme's pay against the usual for its field.
 - **Shortlist, scholarships, resume, profile and part-time work:** a side-by-side table, a map of awards by country and degree, the points each fix is worth, where your score has room, and the hourly pay that would cover living costs.
-- A landscape behind every heading that follows the time of day.
-- A globe you can turn on the country pages, with routes from India to the countries you choose.
-- Loan charts, bars and totals that move to their new values, and a dashboard cairn that leans away from the pointer.
+- An engraved globe you can turn on the country pages, with routes from India to the countries you choose.
+- Loan charts, bars and totals that move to their new values.
 - New lettering, Geist, on every page.
 
 ### Fixed

@@ -1,7 +1,6 @@
 import { $, api, countries, draw, failed, html, on, post, query, run } from "./core.js";
 import { GROUPS, answers, control } from "./fields.js";
 import { uploadBox } from "./upload.js";
-import { walkTo } from "./scene.js";
 
 const steps = [...GROUPS, { id: "resume", title: "Resume", lead: "Optional. A resume review can move your admit estimate up or down a little." }];
 const next = /^\/(?![/\\])/.test(query("next")) ? query("next") : "/dashboard";
@@ -17,7 +16,6 @@ function show() {
   $("#form").hidden = !step.fields;
   $("#upload").hidden = Boolean(step.fields);
   if (step.fields) draw($("#fields"), html`${step.fields.map((f) => control(f, profile[f.name], list))}`);
-  walkTo((at + 1) / steps.length);
   $("#back").disabled = at === 0;
   $("#next").textContent = at === steps.length - 1 ? "See my plan" : "Save and continue";
 }

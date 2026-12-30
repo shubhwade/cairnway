@@ -2,7 +2,7 @@
 @font-face{font-family:Geist;src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;
   /* the theme: a strong ground, its dark and its tint, and one colour for the way */
-  --ground:#0b6e4c;--deep:#0c3a2a;--tint:#a8dcbd;--mist:#edf4ee;--way:#ffb21a;--on-ground:#f2f8f4;
+  --ground:#7d1736;--deep:#430b1d;--tint:#f0bfc4;--mist:#faf0ef;--way:#7fd0f5;--on-ground:#fdf1ef;
   --bg:#fff;--raise:color-mix(in oklab,var(--tint) 14%,#fff);--raise2:color-mix(in oklab,var(--tint) 34%,#fff);--ink:color-mix(in oklab,var(--deep) 62%,#0c0d10);--soft:color-mix(in oklab,var(--deep) 58%,#aab0b4);--line:color-mix(in oklab,var(--deep) 14%,#fff);--line2:color-mix(in oklab,var(--deep) 36%,#fff);--accent:var(--ground);--sign:var(--way);--bad:#a8321f;--text:Geist,system-ui,sans-serif;
   /* older names, still used by some pages */--sun:var(--raise2);--pale:var(--raise);--paper:var(--bg);--red:var(--accent)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

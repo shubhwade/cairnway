@@ -2,13 +2,13 @@
 
 Cairnway helps Indian students plan a degree abroad. It estimates admission chances, matches scholarships, compares living costs in 13 countries and shows what an education loan really costs, and it tells you where every figure comes from.
 
-![A globe turns from India to the countries students choose, beside the words Plan your degree abroad](docs/images/home.gif)
+![A stack of engraved stones turns and lifts apart beside the words Plan your degree abroad](docs/images/home.gif)
 
-[![CI](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-17245c)](LICENSE)
+[![CI](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-7d1736)](LICENSE)
 
-Hikers stack stones into a cairn so the next person can find the way. In Cairnway each part of your plan is a stone, and the dashboard shows which ones you have placed.
+Hikers stack stones into a cairn so the next person can find the way. In Cairnway each part of your plan is a stone, and your plan page shows which ones you have placed.
 
-![A finished plan on the dashboard](docs/images/dashboard.png)
+![A plan with chances, costs and the next step](docs/images/dashboard.png)
 
 ## What you can do
 
@@ -35,7 +35,7 @@ There are also country guides with a globe you can turn, part-time work limits, 
 
 <table>
   <tr>
-    <td><img src="docs/images/estimate.png" alt="An admit estimate with each step explained" /></td>
+    <td><img src="docs/images/estimate.png" alt="Chances at several universities on one scale, with sliders for your scores" /></td>
     <td><img src="docs/images/loan.png" alt="Loan sliders beside the balance over time" /></td>
   </tr>
   <tr>

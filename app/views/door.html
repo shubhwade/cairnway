@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{title}} · Cairnway</title>
-    <meta name="theme-color" content="#b8d6ea" />
+    <meta name="theme-color" content="#7d1736" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/touch.png" />
     <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -14,10 +14,10 @@
   </head>
   <body class="door" data-page="{{name}}">
     <div class="door-art" aria-hidden="true">
-      <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMax slice" id="art"></svg>
+      <canvas id="art"></canvas>
     </div>
     <main id="main">
-      <a class="brand" href="/"><img src="/mark.svg" alt="" width="36" height="36" />Cairnway</a>
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.500 25.200c0-3 4.200-4.100 13-4.100 9.200 0 14 1.300 14 4.100 0 2.700-4.600 3.900-13.400 3.900S2.500 28 2.500 25.200z"/><path d="M8.300 15.500c0-2.500 3.300-3.500 8.700-3.500 5.500 0 8.800 1.100 8.800 3.600 0 2.400-3.400 3.400-8.900 3.400s-8.600-1.100-8.600-3.500z"/><path style="stroke:none;fill:var(--way)" d="M10.200 6.300c0-2.300 1.900-3.500 4.700-3.500s4.800 1.200 4.800 3.500-2 3.500-4.800 3.500-4.700-1.200-4.700-3.500z"/></svg>Cairnway</a>
 {{main}}
     </main>
   </body>

@@ -6,7 +6,7 @@ const form = $("#filters");
 
 const row = (s) => html`<li><div><h3><a href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">${s.name}</a></h3>
   <p>${s.provider}${s.target_countries ? `, for ${s.target_countries.split(",").map((c) => countryName(list, c)).join(", ")}` : ""}${s.target_degrees ? `, ${s.target_degrees.split(",").join(", ")}` : ""}</p>${s.open_to && !s.reasons ? html`<p class="tags"><span class="tag Moderate">${s.open_to}</span></p>` : ""}${s.reasons ? html`<p class="tags">${s.reasons.map((r) => html`<span class="tag ${r === s.open_to ? "Moderate" : ""}">${r}</span>`)}</p>` : ""}</div>
-  <div class="acts"><button class="btn line small" type="button" data-save="${s.id}" aria-pressed="${s.saved}">${s.saved ? "Saved" : "Save"}</button><a class="btn ink small" href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">Provider's page</a></div></li>`;
+  <div class="acts"><button class="btn line small" type="button" data-save="${s.id}" aria-pressed="${s.saved}">${s.saved ? "Saved" : "Save"}</button><a class="btn line small" href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">Provider's page</a></div></li>`;
 
 async function show() {
   for (const tab of $$("[data-view]")) tab.setAttribute("aria-selected", tab.dataset.view === view);

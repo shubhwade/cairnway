@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
+const carry = require("./carry");
+
 const VIEWS = path.join(__dirname, "..", "views");
 
 /** Every page inside the app shell. `open` pages can be read without an account. */
@@ -36,7 +38,7 @@ function render(name) {
   if (cache.has(name)) return cache.get(name);
   const page = PAGES[name];
   const nav = page?.nav || name;
-  const html = fill(read(page ? "layout" : "door"), { name, title: page ? page.title : DOORS[name], main: read(name) })
+  const html = fill(read(page ? "layout" : "door"), { name, accounts: carry.active() ? "browser" : "server", title: page ? page.title : DOORS[name], main: read(name) })
     .replace(`href="/${nav}" data-nav`, `href="/${nav}" data-nav aria-current="page"`);
   if (process.env.NODE_ENV === "production" || process.env.VERCEL) cache.set(name, html);
   return html;

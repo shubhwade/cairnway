@@ -2,14 +2,28 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const crypto = require("crypto");
+const multer = require("multer");
 const cloudinary = require("./cloudinary");
 const { onVercel } = require("../database/db");
+const { UserError } = require("./errors");
 
 function uploadDir() {
   const dir = process.env.UPLOAD_DIR || (onVercel() ? path.join(os.tmpdir(), "cairnway-uploads") : path.join(__dirname, "..", "uploads"));
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
+
+const receive = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, uploadDir()),
+    filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString("hex")),
+  }),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fieldSize: 4 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => (file.mimetype === "application/pdf" ? cb(null, true) : cb(new UserError("Choose a PDF file"))),
+}).single("file");
+/** Puts one uploaded PDF in req.file, unless that has already happened. */
+const resumeUpload = (req, res, next) => (req.file ? next() : receive(req, res, next));
 
 /** Path of a local upload, or null if the name would escape the folder. */
 function localPath(storageId) {
@@ -49,4 +63,4 @@ async function deleteResumeFile(resume) {
   }
 }
 
-module.exports = { uploadDir, storeResume, readResume, deleteResumeFile };
+module.exports = { uploadDir, resumeUpload, storeResume, readResume, deleteResumeFile };

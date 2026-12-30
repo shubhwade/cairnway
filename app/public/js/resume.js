@@ -1,4 +1,4 @@
-import { $, ago, api, confirmFirst, draw, empty, failed, html, on, post, query, run, toast } from "./core.js";
+import { $, ago, api, confirmFirst, draw, empty, failed, html, keepsHere, on, post, query, run, toast } from "./core.js";
 import { bars } from "./charts.js";
 import { uploadBox } from "./upload.js";
 
@@ -17,7 +17,7 @@ async function review() {
 async function load() {
   const { resumes } = await api("/api/resumes");
   if (!resumes.some((r) => r.id === current)) current = (resumes.find((r) => r.is_primary) || resumes[0])?.id || null;
-  draw($("#list"), resumes.length ? html`${resumes.map((r) => html`<li data-id="${r.id}"><div><h3><a href="?id=${r.id}" data-open>${r.file_name}</a></h3><p>Added ${ago(r.uploaded_at)}${r.is_primary ? ". Used in your estimates" : ""}</p><div class="acts" style="margin-top:10px">${r.is_primary ? "" : html`<button class="btn line small" type="button" data-primary>Use in estimates</button>`}<button class="btn line small" type="button" data-again>Review again</button><a class="btn line small" href="/api/resumes/${r.id}/file" download>Download</a><button class="btn line small" type="button" data-remove>Delete</button></div></div><div class="side-note">${r.ai_score_overall === null ? html`<span class="tag failed">Not read</span>` : Math.round(r.ai_score_overall)}</div></li>`)}` : html`<li>Nothing here yet.</li>`);
+  draw($("#list"), resumes.length ? html`${resumes.map((r) => html`<li data-id="${r.id}"><div><h3><a href="?id=${r.id}" data-open>${r.file_name}</a></h3><p>Added ${ago(r.uploaded_at)}${r.is_primary ? ". Used in your estimates" : ""}</p><div class="acts" style="margin-top:10px">${r.is_primary ? "" : html`<button class="btn line small" type="button" data-primary>Use in estimates</button>`}${keepsHere ? "" : html`<button class="btn line small" type="button" data-again>Review again</button><a class="btn line small" href="/api/resumes/${r.id}/file" download>Download</a>`}<button class="btn line small" type="button" data-remove>Delete</button></div></div><div class="side-note">${r.ai_score_overall === null ? html`<span class="tag failed">Not read</span>` : Math.round(r.ai_score_overall)}</div></li>`)}` : html`<li>Nothing here yet.</li>`);
   await review();
 }
 const idOf = (el) => Number(el.closest("[data-id]").dataset.id);

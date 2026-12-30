@@ -2,6 +2,7 @@
  * One made-up student uses the whole site in a real browser.
  *
  *   npm run test:browser             checks every step
+ *   npm run test:servers             the same journey, across three servers that share nothing
  *   npm run screenshots              the same journey, and saves docs/images/*.png
  *
  * It needs Chrome. Set CHROME_PATH if yours is somewhere unusual.
@@ -14,19 +15,31 @@ const path = require("node:path");
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "cairnway-e2e-"));
 Object.assign(process.env, { DB_PATH: ":memory:", UPLOAD_DIR: temporary, SESSION_SECRET: "browser-test-only", CAIRNWAY_OFFLINE: "1" });
 for (const name of ["VERCEL", "NODE_ENV", "KV_REST_API_URL", "UPSTASH_REDIS_REST_URL", "GEMINI_API_KEY", "OPENAI_API_KEY", "HUGGINGFACE_API_KEY", "FIRECRAWL_API_KEY", "SMTP_HOST", "GOOGLE_CLIENT_ID", "CLOUDINARY_CLOUD_NAME", "BASE_URL"]) process.env[name] = "";
-const { app } = require("../app/server");
+const { startServers } = require("./many-servers");
 const { makePdf, SAMPLE_RESUME } = require("../tests/make-pdf");
 
 const SHOOT = process.argv.includes("--screenshots");
+const MANY = process.argv.includes("--servers");
 const IMAGES = path.join(__dirname, "..", "docs", "images");
 
-async function main() {
+async function startOne() {
+  const { app } = require("../app/server");
   const server = await new Promise((resolve) => {
     const s = app.listen(0, "127.0.0.1", () => resolve(s));
   });
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const stop = () => {
+    server.closeAllConnections();
+    server.close();
+  };
+  return { base: `http://127.0.0.1:${server.address().port}`, stop };
+}
+
+async function main() {
+  const { base, stop } = MANY ? await startServers() : await startOne();
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", baseURL: base });
+  // The landscape follows the clock, so pictures are always taken at eleven in the morning.
+  if (SHOOT) await context.addInitScript("Date.prototype.getHours = () => 11; Date.prototype.getMinutes = () => 0;");
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const problems = [];
@@ -237,8 +250,7 @@ async function main() {
     if (problems.length) throw new Error(problems.join("\n"));
   });
   await browser.close();
-  server.closeAllConnections();
-  server.close();
+  stop();
 }
 
 main()

@@ -1,4 +1,4 @@
-import { $, $$, draw, drawing, html, onSubmit, post, query, run, status, still } from "./core.js";
+import { $, $$, draw, drawing, html, keepsHere, onSubmit, post, query, run, status, still } from "./core.js";
 import { stone } from "./stones.js";
 
 const page = document.body.dataset.page;
@@ -27,7 +27,8 @@ if (!still) {
   );
 }
 
-status().then(({ features }) => {
+status().then(({ features, problem }) => {
+  if (problem) say(`For the site's owner: the account database is not connected. ${problem}`);
   if ($("#google")) $("#google").hidden = !features.google;
   if ($("#magic")) $("#magic").hidden = !features.email;
   if ($("#forgot")) $("#forgot").hidden = !features.email;
@@ -45,6 +46,7 @@ const problems = {
   google_not_configured: "Google sign-in is not set up on this site.",
 };
 if (problems[query("error")]) say(problems[query("error")]);
+else if (page === "register" && keepsHere) say("This is a demo. Your account will live in this browser only.");
 else if (page === "login" && next) say("Sign in to open that page.");
 
 onSubmit("#login", async (values) => {

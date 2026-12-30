@@ -12,6 +12,7 @@ Please use **Report a vulnerability** on this repository's Security tab, which i
 - Every request for a loan, resume, estimate or budget checks who owns it.
 - Page templates escape everything they are given. The content policy blocks inline scripts and scripts from other sites.
 - Requests that change something are refused when they come from another site. Sign-in and paid features have rate limits.
+- On a site without a database, the browser keeps an encrypted copy of the account. Only the server can read or change it, and holding a copy signs nobody in.
 - Community posts never reveal their author.
 - Deleting an account erases its rows, stored files and posts.
 

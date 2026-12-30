@@ -14,9 +14,9 @@ const wantsJson = (req) => /^\/(api|auth)\//.test(req.originalUrl) && !req.accep
 
 function page(title, message) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Cairnway</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/global.css"></head>
-<body><main class="page container empty-page"><img src="/favicon.svg" width="72" height="72" alt="">
-<h1 class="h1">${title}</h1><p class="muted">${message}</p><a class="btn primary" href="/">Go to the homepage</a></main></body></html>`;
+<title>${title} · Cairnway</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/app.css"></head>
+<body class="lost"><main><img src="/favicon.svg" width="72" height="72" alt="">
+<h1>${title}</h1><p>${message}</p><a class="btn ink" href="/">Go to the homepage</a></main></body></html>`;
 }
 
 function notFoundHandler(req, res) {

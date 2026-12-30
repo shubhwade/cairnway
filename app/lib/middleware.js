@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const { getDB } = require("../database/db");
+const carry = require("./carry");
 
 function endSession(req) {
   req.session.userId = undefined;
@@ -15,7 +16,8 @@ function loadUser(req, res, next) {
   if (userId) {
     const user = getDB().prepare("SELECT * FROM users WHERE id = ?").get(userId);
     if (user && key && user.session_key === key) req.user = user;
-    else endSession(req);
+    // This server may simply not have met them yet. Their browser can still say.
+    else if (user || !carry.active()) endSession(req);
   }
   next();
 }

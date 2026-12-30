@@ -6,6 +6,24 @@ export const $$ = (selector, el = document) => [...el.querySelectorAll(selector)
 export const query = (name) => new URLSearchParams(location.search).get(name) || "";
 export const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Counts from the number an element last showed to a new one. */
+export function count(el, to, format = Math.round) {
+  const from = el.shown ?? 0;
+  el.shown = to;
+  cancelAnimationFrame(el.counting);
+  if (still || document.hidden) {
+    el.textContent = format(to);
+    return;
+  }
+  const began = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, Math.max(0, now - began) / 600);
+    el.textContent = format(t === 1 ? to : from + (to - from) * (1 - (1 - t) ** 3));
+    if (t < 1) el.counting = requestAnimationFrame(step);
+  };
+  el.counting = requestAnimationFrame(step);
+}
+
 /** Replaces what is inside an element. Only accepts html`` results, so nothing unescaped gets in. */
 export function draw(el, content) {
   if (typeof content === "string") throw new TypeError("draw() needs an html`` template");
@@ -18,7 +36,37 @@ export const loading = (el, lines = 3) => {
   el.setAttribute("aria-busy", "true");
 };
 
-export async function api(path, { method = "GET", body } = {}) {
+// Without a database the server keeps nothing, so this browser holds an
+// encrypted copy of the account and sends it with each request. See app/lib/carry.js.
+const KEEP = "cairnway-account";
+export const keepsHere = document.documentElement.dataset.accounts === "browser";
+const waitTurn = (method, work) =>
+  // Reads may overlap. A change waits for everything else, in every tab, so no copy is lost.
+  navigator.locks ? navigator.locks.request(KEEP, { mode: method === "GET" ? "shared" : "exclusive" }, work) : work();
+
+export function api(path, { method = "GET", body } = {}) {
+  if (!keepsHere || path === "/api/status") return send(path, { method, body });
+  return waitTurn(method, async () => {
+    const carry = localStorage.getItem(KEEP) || "";
+    let data;
+    try {
+      if (body instanceof FormData) {
+        body.set("carry", carry);
+        data = await send(path, { method, body });
+      } else data = await send("/api/carry", { method: "POST", body: { method, path, body, carry } });
+    } catch (err) {
+      if (err.data?.carry === "") localStorage.removeItem(KEEP);
+      if (err.data?.reply?.error) err.message = err.data.reply.error;
+      err.data = err.data?.reply;
+      throw err;
+    }
+    if (data.carry) localStorage.setItem(KEEP, data.carry);
+    else if (data.carry === "") localStorage.removeItem(KEEP);
+    return data.reply;
+  });
+}
+
+async function send(path, { method, body }) {
   const form = body instanceof FormData;
   let response;
   try {
@@ -133,6 +181,10 @@ export const pager = (page, pages) =>
 
 /** Shows a problem where the content would have been, with a way to retry. */
 export function failed(el, err) {
+  if (err.status === 401) {
+    location.href = signInUrl();
+    return;
+  }
   draw(el, html`<div class="empty"><h3>This did not load</h3><p>${err.message}</p><button class="btn line small" type="button" data-retry>Try again</button></div>`);
   $("[data-retry]", el).addEventListener("click", () => location.reload());
 }
@@ -189,11 +241,14 @@ async function account() {
 }
 
 async function banner() {
-  const { durable, features } = await status();
+  const { durable, features, problem } = await status();
   const user = await me();
   const spot = $("#banner");
-  if (!durable) {
-    spot.textContent = "This is a demo server: accounts and plans saved here are cleared from time to time.";
+  if (problem) {
+    draw(spot, html`<b>For the site's owner:</b> the account database is not connected. ${problem}`);
+    spot.hidden = false;
+  } else if (!durable) {
+    spot.textContent = "This is a demo. Your account and plan are kept in this browser only, so clearing its data removes them.";
     spot.hidden = false;
   } else if (user && !user.email_verified && features.email) {
     draw(spot, html`Confirm your email so you can get back in if you forget your password. <button type="button" id="resend">Send the link again</button>`);

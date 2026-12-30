@@ -1,6 +1,9 @@
 /* Shared by every page: type, colour, buttons and motion preferences. */
 @font-face{font-family:Geist;src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--raise:#f3f7f4;--raise2:#e2efe7;--ink:#0f2a20;--soft:#55695f;--line:#dbe4de;--line2:#a9bbb1;--accent:#0b8058;--sign:#ffb21a;--bad:#a8321f;--text:Geist,system-ui,sans-serif;
+:root{color-scheme:light;
+  /* the theme: a strong ground, its dark and its tint, and one colour for the way */
+  --ground:#0b6e4c;--deep:#0c3a2a;--tint:#a8dcbd;--mist:#edf4ee;--way:#ffb21a;--on-ground:#f2f8f4;
+  --bg:#fff;--raise:color-mix(in oklab,var(--tint) 14%,#fff);--raise2:color-mix(in oklab,var(--tint) 34%,#fff);--ink:color-mix(in oklab,var(--deep) 62%,#0c0d10);--soft:color-mix(in oklab,var(--deep) 58%,#aab0b4);--line:color-mix(in oklab,var(--deep) 14%,#fff);--line2:color-mix(in oklab,var(--deep) 36%,#fff);--accent:var(--ground);--sign:var(--way);--bad:#a8321f;--text:Geist,system-ui,sans-serif;
   /* older names, still used by some pages */--sun:var(--raise2);--pale:var(--raise);--paper:var(--bg);--red:var(--accent)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;min-width:0}
@@ -14,7 +17,7 @@ h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:99px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
-.btn.ink,.btn.sun{background:#0c3a2a;color:var(--bg)}.btn.ink:hover,.btn.sun:hover{background:#0b6e4c}
+.btn.ink,.btn.sun{background:var(--deep);color:var(--bg)}.btn.ink:hover,.btn.sun:hover{background:var(--ground)}
 .btn.paper,.btn.line{background:transparent;border-color:var(--line2);color:var(--ink)}.btn.paper:hover,.btn.line:hover{border-color:var(--ink)}
 .btn.small{min-height:40px;padding:0 15px;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

@@ -7,15 +7,21 @@ const paint = cairnIn(canvas);
 if (!paint) canvas.hidden = true;
 
 // Where the camera stands at each part of the page, which stone is lit (-1 for all), and the light of that hour.
-const PINE = "#0c3a2a", GREEN = "#0b6e4c", MIST = "#edf4ee", LEAF = "#a8dcbd", MARIGOLD = "#ffb21a";
 const VIEWS = [
-  { around: 0.6, up: 0.1, away: 7.9, aim: 1.86, apart: 0, lit: -1, paper: GREEN, line: "#bfe6d0" },
-  { around: 1.0, up: 0.78, away: 12.5, aim: 0.7, apart: 0, lit: -1, paper: LEAF, line: PINE },
-  { around: 1.5, up: 0.12, away: 8.2, aim: 2.05, apart: 0.24, lit: 2, paper: MIST, line: PINE },
-  { around: 2.15, up: 0.2, away: 9.6, aim: 2.3, apart: 0.24, lit: 1, paper: LEAF, line: PINE },
-  { around: 3.5, up: 0.3, away: 13.5, aim: 1.4, apart: 0, lit: -1, paper: GREEN, line: "#bfe6d0" },
-].map((v) => ({ ...v, paper: rgb(v.paper), line: rgb(v.line) }));
-const INK = rgb(PINE), WAY = rgb(MARIGOLD);
+  { around: 0.6, up: 0.1, away: 7.9, aim: 1.86, apart: 0, lit: -1, on: "--ground" },
+  { around: 1.0, up: 0.78, away: 12.5, aim: 0.7, apart: 0, lit: -1, on: "--tint" },
+  { around: 1.5, up: 0.12, away: 8.2, aim: 2.05, apart: 0.24, lit: 2, on: "--mist" },
+  { around: 2.15, up: 0.2, away: 9.6, aim: 2.3, apart: 0.24, lit: 1, on: "--tint" },
+  { around: 3.5, up: 0.3, away: 13.5, aim: 1.4, apart: 0, lit: -1, on: "--ground" },
+];
+let INK, WAY;
+function colours() {
+  const style = getComputedStyle(document.documentElement), read = (name) => rgb(style.getPropertyValue(name).trim());
+  INK = read("--deep");
+  WAY = read("--way");
+  for (const v of VIEWS) Object.assign(v, { paper: read(v.on), line: v.on === "--ground" ? read("--on-ground") : INK });
+}
+colours();
 const parts = [...$$(".step"), $(".last")];
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
@@ -42,7 +48,7 @@ function frame(now) {
   const v = (key) => mix(a[key], b[key], t);
   const narrow = innerWidth <= 800, time = still ? 0 : now;
   const blend = (key) => a[key].map((n, k) => mix(n, b[key][k], t)), paper = blend("paper");
-  bar.classList.toggle("deep", paper[0] < 0.3);
+  bar.classList.toggle("deep", (a.on === "--ground" ? 1 - t : 0) + (b.on === "--ground" ? t : 0) > 0.5);
   paint({
     paper,
     line: blend("line"),
@@ -50,9 +56,9 @@ function frame(now) {
     accent: WAY,
     around: v("around") + time * 0.00003 + pointer.x * 0.12,
     up: Math.max(0.05, v("up") + pointer.y * 0.05),
-    away: v("away") * (narrow ? 1.95 : Math.max(1, 1.5 / (innerWidth / innerHeight))),
+    away: v("away") * (narrow ? 1.95 * Math.max(1, 850 / innerHeight) : Math.max(1, 1.5 / (innerWidth / innerHeight))),
     aim: v("aim"),
-    shift: narrow ? [0.06, -0.47] : [0.42, -0.04],
+    shift: narrow ? [0.06, -0.52] : [0.42, -0.04],
     sun: v("around") - 1.5 + Math.sin(time * 0.00025) * 0.45 + pointer.x * 0.6,
     apart: v("apart"),
     // On arrival the stones come down one after another and the way is drawn past them.

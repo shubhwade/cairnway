@@ -76,7 +76,7 @@ void main(){
   float s=dot(local,cut.xyz)*dense+cut.w;
   float a=stroke(s,mix(.7,2.5,tone))*clamp(.34+tone,0.,1.);
   a=max(a,smoothstep(.86,.985,edge)*.7);
-  vec3 body=mix(vec3(.88,.92,.89),vec3(1),.2+.8*lit);
+  vec3 body=mix(vec3(.91),vec3(1),.2+.8*lit);
   colour=vec4(mix(paper,mix(body,ink,a),glow),1.);
 }`;
 

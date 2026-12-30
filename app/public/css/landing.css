@@ -1,15 +1,15 @@
 /* The homepage: one figure that turns as you read, then a few numbers. */
-.wrap{width:min(1312px,100% - clamp(40px,9vw,128px));margin-inline:auto}
+.wrap{width:min(1640px,100% - clamp(40px,6.8vw,132px));margin-inline:auto}
 [hidden]{display:none!important}
 #cairn{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100lvh}
 main,footer{position:relative;z-index:1}
 .top{position:fixed;inset:0 0 auto;z-index:20;transition:color .3s}
 .top.deep{color:var(--on-ground)}.top.deep .btn{background:var(--on-ground);color:var(--ground)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}.nav>.btn{justify-self:end}
 .brand svg{width:32px;height:32px}
-.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
-.links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
-.links a:first-child{padding:10px 0;text-decoration:none}.links a:first-child:hover{text-decoration:underline;text-underline-offset:6px}
+.brand{justify-self:start;display:flex;align-items:center;gap:11px;font-size:20px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
+.links{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
+.links a{padding:10px 0;text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:6px}
 
 .step{position:relative;display:grid;align-items:center;height:130svh}
 .step.hero{height:100svh;align-items:start;padding:clamp(104px,15svh,150px) 0 clamp(36px,7svh,68px)}
@@ -18,7 +18,7 @@ h1,.step h2,.last h2{font-weight:500;letter-spacing:-.06em}
 .step h2,.last h2{margin-left:-.045em;font-size:clamp(44px,min(6.6vw,13svh),100px);line-height:.95}
 .step h2{max-width:7.4ch}
 .step p{max-width:34ch;margin-top:26px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;}
-.hero,.last{color:var(--on-ground)}.hero .btn{background:var(--on-ground);color:var(--ground)}.hero .btn:hover{opacity:.9}
+.hero,.last{color:var(--on-ground)}#how{scroll-margin-top:calc(-15svh - 84px)}.hero .btn:not(.line){background:var(--on-ground);color:var(--ground)}.hero .btn:hover{opacity:.9}
 .row{margin-top:30px}
 .hero h1,.hero p,.hero .row{animation:up 1s cubic-bezier(.2,.8,.2,1) backwards}.hero p{animation-delay:.12s}.hero .row{animation-delay:.22s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
@@ -27,8 +27,9 @@ h1,.step h2,.last h2{font-weight:500;letter-spacing:-.06em}
   .step .wrap{animation:pass linear both;animation-timeline:--step;animation-range:cover}
   .step.hero .wrap{animation-name:leave}
 }}
-@keyframes pass{0%,30%{opacity:0;transform:translateY(36px)}42%,60%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-28px)}}
-@keyframes leave{0%,58%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-28px)}}
+.hero .line{color:inherit;background:var(--ground);border-color:color-mix(in srgb,currentColor 45%,transparent)}
+@keyframes pass{0%,30%{opacity:0;transform:translateY(36px)}42%,58%{opacity:1;transform:none}69%,100%{opacity:0;transform:translateY(-28px)}}
+@keyframes leave{0%,52%{opacity:1;transform:none}65%,100%{opacity:0;transform:translateY(-28px)}}
 
 .numbers{display:grid;align-items:center;min-height:112svh;padding-block:120px;background:var(--deep);color:color-mix(in oklab,var(--tint) 66%,var(--deep))}
 .tally{max-width:17em;margin-left:-.03em;font-size:clamp(38px,6.2vw,96px);font-weight:500;line-height:1.04;letter-spacing:-.05em}
@@ -47,7 +48,7 @@ footer span{margin-right:auto;font-weight:500;color:var(--on-ground)}footer a{pa
 @keyframes brief{0%,28%{opacity:0;transform:translateY(30px)}38%,56%{opacity:1;transform:none}64%,100%{opacity:0;transform:none}}
 @media(max-width:800px){
   .step:not(.hero) .wrap{animation-name:brief!important}
-  .nav{height:64px}.links{gap:16px}
+  .nav{height:64px}.nav{grid-template-columns:1fr auto}.links{display:none}
   .step,.step.hero{align-items:start;padding:104px 0 0}.step:not(.hero){padding-top:calc(15svh + 100px)}
   .step h1{font-size:clamp(50px,16.4vw,80px)}.step h2,.last h2{font-size:clamp(44px,13.4vw,68px)}
   .step p{margin-top:18px}.row{margin-top:22px}

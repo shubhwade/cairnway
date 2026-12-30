@@ -1,0 +1,30 @@
+# Changelog
+
+Versions follow [semantic versioning](https://semver.org).
+
+## 1.0.0 - 2026-12-30
+
+The first release as Cairnway. The project began as AbroadReady, inside a repository called Uni Atlas.
+
+### New
+
+- A new design for every page, with a dashboard that builds a cairn as your plan comes together.
+- 13,720 US master's programmes with graduate pay, and 4,596 universities in 13 countries.
+- Admit estimates that show every step, and a limit for very selective universities.
+- Side-by-side country comparison, with a source or an estimate label on every figure.
+- A loan balance chart, loan and payment tracking, and monthly budgets with notes.
+- Replies, votes, editing and deleting in the community, and outcome reports on courses.
+- A sources page, a password reset page and account deletion.
+- Accounts that survive restarts on Vercel, with a connected Upstash Redis store.
+
+### Fixed
+
+- The shortlist now saves to your account.
+- Course search looks at every course, not only the first page.
+- Resumes are private. They used to be reachable by anyone with the address.
+- Links for resetting a password, confirming an email and signing in can no longer stand in for each other.
+- Text typed by one person can no longer run as code in another person's browser.
+
+### Removed
+
+- Rankings, placement rates, lender ratings, scholarship amounts and deadlines that had no source.

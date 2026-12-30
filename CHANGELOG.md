@@ -21,6 +21,7 @@ Versions follow [semantic versioning](https://semver.org).
 ### Fixed
 
 - Accounts now work on Vercel without a database. Before, each request could reach a server that had never seen the account, so pages said "Please sign in first".
+- Japan's visa fee, which we could not find, says "Not published" instead of ₹0.
 - `/api/status` tests the database with a real write, and names the setting to change when it fails.
 - Quotes, spaces and a missing `https://` in pasted settings no longer break the site.
 - Signing up says when the database cannot be reached, instead of "Something went wrong".

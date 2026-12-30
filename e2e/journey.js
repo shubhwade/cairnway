@@ -181,6 +181,8 @@ async function main() {
     await page.locator("#weights [name=living]").fill("10");
     for (const name of ["stay", "hours", "visa"]) await page.locator(`#weights [name=${name}]`).fill("0");
     await page.locator("#ranking li:first-child", { hasText: "Japan" }).waitFor();
+    await open("/country-detail?code=japan");
+    await page.locator("dd", { hasText: "Not published" }).waitFor();
     await open("/country-detail?code=uk");
     await page.getByText("Official visa page").waitFor();
     await open("/earning?code=uk");

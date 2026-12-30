@@ -26,7 +26,7 @@ async function load() {
   draw($("#body"), html`
     <div class="choose"><dl class="facts">
       ${fact("Living money for a year", lakh(inr(c.living_cost_year_local)), c.rules.living_year)}
-      ${fact("Student visa fee", rupees(inr(c.student_visa_fee_local)), c.rules.visa_fee_local)}
+      ${fact("Student visa fee", c.student_visa_fee_local === null ? "Not published" : rupees(inr(c.student_visa_fee_local)), c.rules.visa_fee_local)}
       ${fact("Work during term", c.work_hrs_week_during_study === null ? "Permit needed" : `${number(c.work_hrs_week_during_study, 1)} hours a week`, c.rules.work_hours)}
       ${fact("Stay after a master's", c.post_study_work_months === null ? "No fixed route" : `${c.post_study_work_months} months`, c.rules.post_study_months)}
     </dl><div id="globe"></div></div>

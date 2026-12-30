@@ -6,7 +6,7 @@ const months = (n) => (n === null ? "No fixed route" : `${n} months`);
 const line = (name, pick) => (list) => html`<tr><th scope="row">${name}</th>${list.map((c) => html`<td>${pick(c)}</td>`)}</tr>`;
 const ROWS = [
   line("Money to show or spend for a year", (c) => html`<b>${lakh(c.living_cost_year_local * c.exchange_rate_to_inr)}</b><br />${money(c.living_cost_year_local, c.currency)}<br />${origin(c.rules.living_year)}`),
-  line("Student visa fee", (c) => html`<b>${rupees(c.student_visa_fee_local * c.exchange_rate_to_inr)}</b><br />${money(c.student_visa_fee_local, c.currency)}<br />${origin(c.rules.visa_fee_local)}`),
+  line("Student visa fee", (c) => html`${c.student_visa_fee_local === null ? html`<b>Not published</b>` : html`<b>${rupees(c.student_visa_fee_local * c.exchange_rate_to_inr)}</b><br />${money(c.student_visa_fee_local, c.currency)}`}<br />${origin(c.rules.visa_fee_local)}`),
   line("Work during term", (c) => html`<b>${c.work_hrs_week_during_study === null ? "Permit needed" : `${number(c.work_hrs_week_during_study, 1)} hours a week`}</b><br />${origin(c.rules.work_hours)}`),
   line("Stay after a master's", (c) => html`<b>${months(c.post_study_work_months)}</b><br />${c.post_study_work_name || ""}<br />${origin(c.rules.post_study_months)}`),
   line("One unit of currency", (c) => `${c.currency} 1 = ₹${number(c.exchange_rate_to_inr, 2)}`),

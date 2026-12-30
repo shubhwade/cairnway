@@ -1,6 +1,6 @@
 /* Shared by every page: type, colour, buttons and motion preferences. */
 @font-face{font-family:Geist;src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0a0c0e;--raise:#111417;--raise2:#1a1e22;--ink:#f1f3f4;--soft:#9ba4ac;--line:#22272c;--line2:#3a4147;--accent:#7cb8f5;--bad:#f0806a;--text:Geist,system-ui,sans-serif;
+:root{color-scheme:light;--bg:#fff;--raise:#f3f7f4;--raise2:#e2efe7;--ink:#0f2a20;--soft:#55695f;--line:#dbe4de;--line2:#a9bbb1;--accent:#0b8058;--sign:#ffb21a;--bad:#a8321f;--text:Geist,system-ui,sans-serif;
   /* older names, still used by some pages */--sun:var(--raise2);--pale:var(--raise);--paper:var(--bg);--red:var(--accent)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;min-width:0}
@@ -13,8 +13,8 @@ h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--raise2);padding:12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
-.btn.ink,.btn.sun{background:var(--ink);color:var(--bg)}.btn.ink:hover,.btn.sun:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:99px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.btn.ink,.btn.sun{background:#0c3a2a;color:var(--bg)}.btn.ink:hover,.btn.sun:hover{background:#0b6e4c}
 .btn.paper,.btn.line{background:transparent;border-color:var(--line2);color:var(--ink)}.btn.paper:hover,.btn.line:hover{border-color:var(--ink)}
 .btn.small{min-height:40px;padding:0 15px;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

@@ -45,10 +45,10 @@ void main(){local=at;world=ground>.5?at:turn(at)+spot;normal=ground>.5?vec3(0,1,
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec3 local; in vec3 world; in vec3 normal;
-uniform vec3 eye, light, ink, paper, accent; uniform vec4 cut; uniform vec2 size; uniform float ground, glow, dense, way;
+uniform vec3 eye, light, ink, paper, accent, line; uniform vec4 cut; uniform vec2 size; uniform float ground, glow, dense, way;
 out vec4 colour;
 // A line of a given width in pixels, wherever s passes a whole number.
-float line(float s, float width){float d=abs(fract(s-.5)-.5),w=fwidth(s);float a=1.-smoothstep(width*.5-.5,width*.5+.5,d/max(w,1e-5));return mix(a,min(.8,width*w),smoothstep(.28,.62,w));}
+float stroke(float s, float width){float d=abs(fract(s-.5)-.5),w=fwidth(s);float a=1.-smoothstep(width*.5-.5,width*.5+.5,d/max(w,1e-5));return mix(a,min(.8,width*w),smoothstep(.28,.62,w));}
 void main(){
   vec3 n=normalize(normal),v=normalize(eye-world);
   if(ground>.5){
@@ -60,23 +60,24 @@ void main(){
     // Keep the page's words clear of the ground.
     vec2 px=gl_FragCoord.xy/size;float quiet=size.x>size.y?mix(.22,1.,smoothstep(.3,.56,px.x)):mix(1.,.15,smoothstep(.5,.68,px.y));
     float major=1.-step(.5,mod(floor(s+.5),4.));
-    float a=line(s,mix(1.,1.35,major))*far*mix(.3,.62,major)*mix(.12,1.,shade);
+    float a=stroke(s,mix(1.,1.35,major))*far*mix(.3,.62,major)*mix(.12,1.,shade);
     a*=quiet;
     float mine=1.-step(.5,abs(floor(s+.5)-2.));
     float drawn=smoothstep(1.5,1.62,r)*(1.-smoothstep(way-.5,way,p.x));
-    float hot=line(s,2.6)*mine*drawn*mix(.45,1.,quiet)*(1.-smoothstep(9.,17.,length(p)));
-    colour=vec4(mix(paper,ink,a),1.);colour.rgb=mix(colour.rgb,accent,hot);
+    float hot=stroke(s,2.6)*mine*drawn*mix(.45,1.,quiet)*(1.-smoothstep(9.,17.,length(p)));
+    colour=vec4(mix(paper,line,a),1.);colour.rgb=mix(colour.rgb,accent,hot);
     return;
   }
   float lit=max(0.,dot(n,light)),edge=1.-max(0.,dot(n,v));
   float fill=.5+.5*dot(n,normalize(vec3(-light.x,.15,-light.z)));
   float under=smoothstep(-1.,-.1,n.y);
-  float tone=(.1+.95*pow(lit,.9)+.1*fill)*mix(.35,1.,under);
+  // The lines are ink, so they thicken in the shade.
+  float tone=clamp(1.08-.95*pow(lit,.8)-.12*fill+.3*(1.-under),0.,1.);
   float s=dot(local,cut.xyz)*dense+cut.w;
-  float a=line(s,mix(.75,1.75,tone))*clamp(.2+tone,0.,1.);
-  a=max(a,smoothstep(.86,.985,edge)*.55*under);
-  vec3 body=mix(paper,ink,.012+.05*lit);
-  colour=vec4(mix(body,ink,a*glow),1.);
+  float a=stroke(s,mix(.7,2.5,tone))*clamp(.34+tone,0.,1.);
+  a=max(a,smoothstep(.86,.985,edge)*.7);
+  vec3 body=mix(vec3(.88,.92,.89),vec3(1),.2+.8*lit);
+  colour=vec4(mix(paper,mix(body,ink,a),glow),1.);
 }`;
 
 const sub = (a, b) => a.map((n, i) => n - b[i]);
@@ -98,8 +99,10 @@ function camera(eye, to, fov, aspect, shift) {
   return out;
 }
 
+export const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
+
 /** Draws into a canvas. Returns null where the browser has no WebGL, and the page reads fine without it. */
-export function cairnIn(canvas, colours) {
+export function cairnIn(canvas) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "low-power" });
   if (!gl) return null;
   const program = gl.createProgram();
@@ -134,18 +137,20 @@ export function cairnIn(canvas, colours) {
   const stones = STONES.map((s, i) => load(mesh(s, i + 1)));
   const G = 18;
   const ground = load({ points: new Float32Array([-G, 0, -G, 0, 1, 0, G, 0, -G, 0, 1, 0, -G, 0, G, 0, 1, 0, G, 0, G, 0, 1, 0]), order: new Uint16Array([0, 1, 2, 2, 1, 3]) });
-  const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
-  for (const name of ["ink", "paper", "accent"]) gl.uniform3fv(spot[name], rgb(colours[name]));
-  gl.clearColor(...rgb(colours.paper), 1);
   gl.enable(gl.DEPTH_TEST);
 
   /** One frame. `drop` holds how far each stone still has to fall, `glow` how brightly each is drawn. */
-  return ({ around, up, away, aim, shift, sun, apart, drop, glow, way }) => {
+  return ({ around, up, away, aim, shift, sun, apart, drop, glow, way, ink, line, paper, accent }) => {
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (!w || !h) return;
     if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
     gl.viewport(0, 0, w, h);
     gl.uniform2f(spot.size, w, h);
+    gl.uniform3fv(spot.ink, ink);
+    gl.uniform3fv(spot.paper, paper);
+    gl.uniform3fv(spot.accent, accent);
+    gl.uniform3fv(spot.line, line);
+    gl.clearColor(...paper, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const eye = [Math.sin(around) * Math.cos(up) * away, aim + Math.sin(up) * away, Math.cos(around) * Math.cos(up) * away];
     gl.uniformMatrix4fv(spot.view, false, camera(eye, [0, aim, 0], 0.5, w / h, shift));

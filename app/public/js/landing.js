@@ -1,26 +1,28 @@
 /** The homepage: a drawn cairn that turns as you scroll, and counts read from the live catalogue. */
 import { $, $$, count, still } from "./core.js";
-import { cairnIn } from "./cairn.js";
+import { cairnIn, rgb } from "./cairn.js";
 
-const root = getComputedStyle(document.documentElement), colour = (name) => root.getPropertyValue(name).trim();
-const canvas = $("#cairn");
-const paint = cairnIn(canvas, { ink: colour("--ink"), paper: colour("--bg"), accent: colour("--accent") });
+const canvas = $("#cairn"), bar = $(".top");
+const paint = cairnIn(canvas);
 if (!paint) canvas.hidden = true;
 
-// Where the camera stands at each part of the page, and which stone is lit (-1 for all).
+// Where the camera stands at each part of the page, which stone is lit (-1 for all), and the light of that hour.
+const PINE = "#0c3a2a", GREEN = "#0b6e4c", MIST = "#edf4ee", LEAF = "#a8dcbd", MARIGOLD = "#ffb21a";
 const VIEWS = [
-  { around: 0.6, up: 0.11, away: 10.4, aim: 1.62, apart: 0, lit: -1 },
-  { around: 1.0, up: 0.78, away: 13.5, aim: 0.7, apart: 0, lit: -1 },
-  { around: 1.5, up: 0.12, away: 8.2, aim: 2.05, apart: 0.24, lit: 2 },
-  { around: 2.15, up: 0.2, away: 9.6, aim: 2.3, apart: 0.24, lit: 1 },
-  { around: 3.5, up: 0.3, away: 15, aim: 1.3, apart: 0, lit: -1 },
-];
+  { around: 0.6, up: 0.1, away: 7.9, aim: 1.86, apart: 0, lit: -1, paper: GREEN, line: "#bfe6d0" },
+  { around: 1.0, up: 0.78, away: 12.5, aim: 0.7, apart: 0, lit: -1, paper: LEAF, line: PINE },
+  { around: 1.5, up: 0.12, away: 8.2, aim: 2.05, apart: 0.24, lit: 2, paper: MIST, line: PINE },
+  { around: 2.15, up: 0.2, away: 9.6, aim: 2.3, apart: 0.24, lit: 1, paper: LEAF, line: PINE },
+  { around: 3.5, up: 0.3, away: 13.5, aim: 1.4, apart: 0, lit: -1, paper: GREEN, line: "#bfe6d0" },
+].map((v) => ({ ...v, paper: rgb(v.paper), line: rgb(v.line) }));
+const INK = rgb(PINE), WAY = rgb(MARIGOLD);
 const parts = [...$$(".step"), $(".last")];
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const glowOf = (lit, i) => (lit < 0 || lit === i ? 1 : 0.34);
 /** How far down the parts the page is: 0 at the hero, 1 when the second part is centred. */
 function place() {
+  if (parts.at(-1).getBoundingClientRect().top < innerHeight) return parts.length - 1; // the last view waits until the numbers cover the view
   const centres = parts.map((el) => el.offsetTop + el.offsetHeight / 2 - innerHeight / 2);
   const i = Math.max(0, centres.findLastIndex((y) => y <= scrollY));
   return i >= parts.length - 1 ? parts.length - 1 : i + Math.min(1, Math.max(0, (scrollY - centres[i]) / (centres[i + 1] - centres[i])));
@@ -31,13 +33,21 @@ let at = place(), last = began;
 function frame(now) {
   const dt = Math.min(60, now - last), age = still ? 1e6 : now - began;
   last = now;
-  at = still ? Math.round(place()) : mix(at, place(), 1 - Math.exp(-dt / 140));
+  const to = place();
+  if ((to === parts.length - 1) !== (at === parts.length - 1)) at = to;
+  at = still ? Math.round(to) : mix(at, to, 1 - Math.exp(-dt / 140));
   pointer.x = mix(pointer.x, pointer.atX, 0.05);
   pointer.y = mix(pointer.y, pointer.atY, 0.05);
   const i = Math.min(VIEWS.length - 2, Math.floor(at)), t = ease(at - i), a = VIEWS[i], b = VIEWS[i + 1];
   const v = (key) => mix(a[key], b[key], t);
   const narrow = innerWidth <= 800, time = still ? 0 : now;
+  const blend = (key) => a[key].map((n, k) => mix(n, b[key][k], t)), paper = blend("paper");
+  bar.classList.toggle("deep", paper[0] < 0.3);
   paint({
+    paper,
+    line: blend("line"),
+    ink: INK,
+    accent: WAY,
     around: v("around") + time * 0.00003 + pointer.x * 0.12,
     up: Math.max(0.05, v("up") + pointer.y * 0.05),
     away: v("away") * (narrow ? 1.95 : Math.max(1, 1.5 / (innerWidth / innerHeight))),

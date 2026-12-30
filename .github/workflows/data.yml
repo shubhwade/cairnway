@@ -1,0 +1,42 @@
+name: Refresh data
+
+# Run by hand from the Actions tab. It downloads the current public files,
+# rebuilds the catalogue, tests it, and pushes a branch for you to review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Rebuild the catalogue
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 scripts/build_scorecard.py
+      - run: python3 scripts/build_universities.py
+      - run: python3 scripts/build_rates.py
+      - name: List links that no longer answer
+        run: node scripts/check-links.js >> "$GITHUB_STEP_SUMMARY"
+      - name: Push a branch if anything changed
+        env:
+          BRANCH: data-${{ github.run_id }}
+        run: |
+          if git diff --quiet; then
+            echo "The public files have not changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "Refresh the catalogue from its public sources"
+          git push origin "$BRANCH"
+          echo "Review it: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BRANCH?expand=1" >> "$GITHUB_STEP_SUMMARY"

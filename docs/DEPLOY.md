@@ -1,6 +1,6 @@
 # Put it online
 
-Cairnway runs on any host with Node.js 22 or newer. Only two settings are required in production:
+Cairnway runs on any host with Node.js 22 or 24. Only two settings are required in production:
 
 | Name | Value |
 | --- | --- |

@@ -43,7 +43,7 @@ It works on a phone too.
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22 or newer. No keys and no database server are needed.
+You need [Node.js](https://nodejs.org) 22 or 24. No keys and no database server are needed.
 
 ```bash
 git clone https://github.com/shubhwade/cairnway.git

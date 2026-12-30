@@ -1,86 +1,69 @@
 const express = require("express");
 const { getDB } = require("../database/db");
-const { calculateTrueLoanCost, generateBudgetPlan, rankLenders } = require("../lib/financialAdvisor");
+const { requireAuth } = require("../lib/middleware");
+const { boundedNumber } = require("../lib/security");
+const { loanCost, rankLenders } = require("../lib/loans");
 
 const router = express.Router();
+const allLenders = () => getDB().prepare("SELECT * FROM lenders ORDER BY rate_min").all();
 
 router.get("/lenders", (req, res) => {
-  const db = getDB();
+  const amountLakhs = boundedNumber(req.query.loanAmountLakhs, 0, 0, 10000);
+  const hasCollateral = ["1", "true"].includes(req.query.hasCollateral);
   const country = String(req.query.country || "").toLowerCase();
-  const amount = Number(req.query.loanAmountLakhs || 0);
-  const hasCollateral = String(req.query.hasCollateral || "") === "1" || String(req.query.hasCollateral) === "true";
-
-  let rows = db.prepare("SELECT * FROM lenders").all();
-  if (country) rows = rows.filter((l) => String(l.countries_supported || "").toLowerCase().includes(country));
-  if (amount) rows = rows.filter((l) => Number(l.max_loan_lakhs_secured || 0) >= amount);
-  if (!hasCollateral) rows = rows.filter((l) => Number(l.max_loan_lakhs_unsecured || 0) >= amount);
-
-  return res.json({ ok: true, lenders: rows });
+  const lenders = amountLakhs || country || hasCollateral ? rankLenders(allLenders(), { amountLakhs, country, hasCollateral }) : allLenders();
+  return res.json({ ok: true, lenders });
 });
 
-router.get("/lenders/rank", (req, res) => {
-  const db = getDB();
-  const profile = db.prepare("SELECT * FROM student_profiles WHERE user_id = ?").get(req.session.userId);
-  if (!profile) return res.status(404).json({ error: "Profile not found" });
-  const loanAmountLakhs = Number(req.query.loanAmountLakhs || 0);
-  const countryCode = String(req.query.country || "").toLowerCase();
-  const ranked = rankLenders(profile, loanAmountLakhs, countryCode);
+router.get("/lenders/rank", requireAuth, (req, res) => {
+  const profile = getDB().prepare("SELECT property_value_lakhs, max_loan_lakhs FROM student_profiles WHERE user_id = ?").get(req.user.id);
+  const ranked = rankLenders(allLenders(), {
+    amountLakhs: boundedNumber(req.query.loanAmountLakhs, profile?.max_loan_lakhs || 0, 0, 10000),
+    country: String(req.query.country || "").toLowerCase(),
+    hasCollateral: Number(profile?.property_value_lakhs || 0) > 0,
+  });
   return res.json({ ok: true, ranked });
 });
 
 router.get("/lenders/:id", (req, res) => {
-  const db = getDB();
-  const id = Number(req.params.id);
-  const row = db.prepare("SELECT * FROM lenders WHERE id = ?").get(id);
-  if (!row) return res.status(404).json({ error: "Not found" });
-  return res.json({ ok: true, lender: row });
+  const lender = getDB().prepare("SELECT * FROM lenders WHERE id = ?").get(Number(req.params.id));
+  if (!lender) return res.status(404).json({ error: "Not found" });
+  return res.json({ ok: true, lender });
+});
+
+const loanInput = (source, principalKey) => ({
+  principal: boundedNumber(source[principalKey], 0, 0, 1e9),
+  rate: boundedNumber(source.rate, 0, 0, 50),
+  repaymentMonths: Math.round(boundedNumber(source.tenureMonths, 120, 1, 480)),
+  moratoriumMonths: Math.round(boundedNumber(source.moratoriumMonths, 30, 0, 120)),
 });
 
 router.post("/lenders/compare", (req, res) => {
-  const db = getDB();
-  const lenderIds = Array.isArray(req.body?.lenderIds) ? req.body.lenderIds.slice(0, 3) : [];
-  const loanAmount = Number(req.body?.loanAmount || 0);
-  const tenureMonths = Number(req.body?.tenure || 120);
-  if (!lenderIds.length) return res.status(400).json({ error: "lenderIds required" });
-
-  const lenders = db
-    .prepare(`SELECT * FROM lenders WHERE id IN (${lenderIds.map(() => "?").join(",")})`)
-    .all(...lenderIds.map((x) => Number(x)));
-
-  const comparisons = lenders.map((l) => {
-    const rate = Number(l.rate_min || 11);
-    const cost = calculateTrueLoanCost(loanAmount, rate, 2, 18);
-    return { lender: l, sampleCost: cost, tenureMonths };
-  });
-
-  return res.json({ ok: true, comparisons });
+  const ids = (Array.isArray(req.body?.lenderIds) ? req.body.lenderIds : []).map(Number).slice(0, 3);
+  const lenders = allLenders().filter((l) => ids.includes(l.id));
+  if (!lenders.length) return res.status(400).json({ error: "Choose at least one lender" });
+  const input = loanInput(req.body, "loanAmount");
+  return res.json({ ok: true, comparisons: lenders.map((lender) => ({ lender, cost: loanCost({ ...input, rate: lender.rate_min }) })) });
 });
 
-router.get("/calculator", (req, res) => {
-  const principal = Number(req.query.principal || 0);
-  const rate = Number(req.query.rate || 0);
-  const tenureMonths = Number(req.query.tenureMonths || 120);
-  const courseYears = Number(req.query.courseYears || 2);
-  const moratoriumMonths = Number(req.query.moratoriumMonths || 18);
-
-  const result = calculateTrueLoanCost(principal, rate, courseYears, moratoriumMonths, tenureMonths);
-  return res.json({ ok: true, result });
-});
+router.get("/calculator", (req, res) => res.json({ ok: true, result: loanCost(loanInput(req.query, "principal")) }));
 
 router.post("/budget-plan", (req, res) => {
-  const { countryCode, courseMonths, partTimeIncome } = req.body || {};
-  const plan = generateBudgetPlan(countryCode, Number(courseMonths || 12), Number(partTimeIncome || 0));
-  return res.json({ ok: true, plan });
-});
-
-router.get("/earning/:country", (req, res) => {
-  const db = getDB();
-  const code = String(req.params.country || "").toLowerCase();
-  const countryId = db.prepare("SELECT id FROM countries WHERE code=?").pluck().get(code);
-  if (!countryId) return res.status(404).json({ error: "Not found" });
-  const rows = db.prepare("SELECT * FROM earning_resources WHERE country_id=? ORDER BY category").all(countryId);
-  return res.json({ ok: true, earning: rows });
+  const country = getDB().prepare("SELECT * FROM countries WHERE code = ?").get(String(req.body?.countryCode || "").toLowerCase());
+  if (!country) return res.status(404).json({ error: "Choose a country" });
+  const months = Math.round(boundedNumber(req.body.courseMonths, 12, 1, 72));
+  const income = boundedNumber(req.body.partTimeIncome, 0, 0, 1e7);
+  const expense = country.living_cost_year_local / 12;
+  const totalLocal = (expense - income) * months;
+  return res.json({
+    ok: true,
+    plan: {
+      country: country.code, currency: country.currency, months, income,
+      expense, net: income - expense, total_local: totalLocal,
+      total_inr: Math.round(totalLocal * country.exchange_rate_to_inr),
+      basis: JSON.parse(country.rules).living_year,
+    },
+  });
 });
 
 module.exports = router;
-

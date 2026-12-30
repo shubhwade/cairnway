@@ -1,307 +1,243 @@
+const crypto = require("crypto");
 const express = require("express");
 const bcrypt = require("bcryptjs");
-const crypto = require("crypto");
-const { v4: uuidv4 } = require("uuid");
 
 const { getDB } = require("../database/db");
-const { sendMagicLink, sendVerificationEmail } = require("../lib/email");
-const { validateInput } = require("../lib/security");
+const email = require("../lib/email");
+const store = require("../lib/store");
+const { makeToken, readToken } = require("../lib/tokens");
+const { validateInput, rateLimitMiddleware } = require("../lib/security");
+const { asyncHandler } = require("../lib/errors");
+const { startSession, newSessionKey, requireAuth } = require("../lib/middleware");
 
 const router = express.Router();
+const strictLimit = rateLimitMiddleware(20, 15 * 60 * 1000);
+const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString("hex"), 10);
 
-function safeEmail(s) {
-  return String(s || "").trim().toLowerCase();
-}
+const publicUser = (u) => ({
+  id: u.id, email: u.email, name: u.name, avatar: u.avatar,
+  email_verified: u.email_verified, onboarding_done: u.onboarding_done, is_admin: u.is_admin,
+});
+const findByEmail = (address) => getDB().prepare("SELECT * FROM users WHERE email = ?").get(address);
+// A reset link stops working once the password it was issued for has changed.
+const passwordMark = (user) => crypto.createHash("sha256").update(user.password_hash || "none").digest("base64url").slice(0, 16);
 
-function hmacSign(secret, payload) {
-  return crypto.createHmac("sha256", secret).update(payload).digest("base64url");
-}
-
-function makeMagicToken(email, ttlMinutes = 15) {
-  const secret = process.env.SESSION_SECRET || "dev_secret_change_me";
-  const exp = Date.now() + ttlMinutes * 60 * 1000;
-  const nonce = uuidv4();
-  const payload = Buffer.from(JSON.stringify({ email, exp, nonce })).toString("base64url");
-  const sig = hmacSign(secret, payload);
-  return `${payload}.${sig}`;
-}
-
-function verifyMagicToken(token) {
-  try {
-    const secret = process.env.SESSION_SECRET || "dev_secret_change_me";
-    const parts = String(token || "").split(".");
-    if (parts.length !== 2) return null;
-    const [payload, sig] = parts;
-    const expected = hmacSign(secret, payload);
-    if (sig.length !== expected.length) return null;
-    if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
-    const obj = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (!obj?.email || !obj?.exp) return null;
-    if (Date.now() > obj.exp) return null;
-    return obj;
-  } catch {
-    return null;
+/** ADMIN_EMAIL gets admin rights only once that inbox has been proven. */
+function grantAdmin(user) {
+  const admin = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  if (admin && user.email === admin && user.email_verified) {
+    getDB().prepare("UPDATE users SET is_admin = 1 WHERE id = ?").run(user.id);
   }
 }
 
-router.post("/register", (req, res) => {
-  try {
-    const db = getDB();
-    
-    // Input validation
-    const emailCheck = validateInput(req.body.email, "email", { required: true });
-    if (!emailCheck.valid) return res.status(400).json({ error: emailCheck.error });
-    const email = emailCheck.value;
-
-    const passwordCheck = validateInput(req.body.password, "string", { required: true, min: 8, max: 128 });
-    if (!passwordCheck.valid) return res.status(400).json({ error: passwordCheck.error });
-    const password = passwordCheck.value;
-
-    const nameCheck = validateInput(req.body.name, "string", { required: false, max: 256 });
-    if (!nameCheck.valid) return res.status(400).json({ error: nameCheck.error });
-    const name = nameCheck.value || "";
-
-    // Check if email already exists
-    const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(email);
-    if (existing) return res.status(409).json({ error: "Email already registered" });
-
-    // Hash password
-    const hash = bcrypt.hashSync(password, 10);
-    const now = new Date().toISOString();
-    const isAdmin = (process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.toLowerCase()) ? 1 : 0;
-    
+function createUser({ address, name = "", hash = null, googleId = null, avatar = "", verified = 0 }) {
+  const db = getDB();
+  const create = db.transaction(() => {
     const info = db
-      .prepare("INSERT INTO users (email, name, password_hash, is_admin, created_at, updated_at) VALUES (?,?,?,?,?,?)")
-      .run(email, name, hash, isAdmin, now, now);
-    const userId = Number(info.lastInsertRowid);
+      .prepare(
+        "INSERT INTO users (email, name, password_hash, google_id, avatar, email_verified, session_key) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      )
+      .run(address, name, hash, googleId, avatar, verified, newSessionKey());
+    db.prepare("INSERT INTO student_profiles (user_id) VALUES (?)").run(info.lastInsertRowid);
+    return db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid);
+  });
+  return create();
+}
 
-    db.prepare("INSERT OR IGNORE INTO student_profiles (user_id) VALUES (?)").run(userId);
+function badInput(res, checks) {
+  const failed = checks.find(([, check]) => !check.valid);
+  if (!failed) return false;
+  res.status(400).json({ error: `${failed[0]}: ${failed[1].error}` });
+  return true;
+}
 
-    // Generate verification token
-    const verificationToken = makeMagicToken(email, 24 * 60); // 24 hours
-    
-    // Send verification email
-    (async () => {
-      try {
-        await sendVerificationEmail(email, verificationToken);
-      } catch (err) {
-        console.error("Failed to send verification email:", err);
-        // Don't fail registration if email send fails
-      }
-    })();
+const readEmail = (value) => validateInput(value, "email", { required: true });
 
-    req.session.userId = userId;
-    req.session.isAdmin = 0;
+/** Passwords are never trimmed or altered. */
+function readPassword(value) {
+  const text = typeof value === "string" ? value : "";
+  if (text.length < 8) return { valid: false, error: "Must be at least 8 characters" };
+  // bcrypt ignores everything after 72 bytes, so do not pretend otherwise.
+  if (Buffer.byteLength(text) > 72) return { valid: false, error: "Must be 72 bytes or shorter" };
+  return { valid: true, value: text };
+}
 
-    return res.json({ 
-      ok: true, 
-      userId,
-      message: "Registration successful. Please check your email to verify your account."
-    });
-  } catch (err) {
-    console.error("Registration error:", err);
-    return res.status(500).json({ error: "Registration failed. Please try again." });
+router.post("/register", strictLimit, asyncHandler(async (req, res) => {
+  const address = readEmail(req.body.email);
+  const password = readPassword(req.body.password);
+  const name = validateInput(req.body.name, "string", { max: 120 });
+  if (badInput(res, [["Email", address], ["Password", password], ["Name", name]])) return;
+
+  await store.pullByEmail(address.value);
+  if (findByEmail(address.value)) return res.status(409).json({ error: "This email already has an account. Sign in instead." });
+
+  const user = createUser({
+    address: address.value,
+    name: name.value || "",
+    hash: await bcrypt.hash(password.value, 10),
+  });
+  if (!(await store.claimEmail(user.email, user.id))) {
+    getDB().transaction(() => store.deleteOwned(getDB(), user.id))();
+    return res.status(409).json({ error: "This email already has an account. Sign in instead." });
   }
-});
+  startSession(req, res, user);
 
-router.post("/login", (req, res) => {
-  try {
-    const db = getDB();
-    
-    // Input validation
-    const emailCheck = validateInput(req.body.email, "email", { required: true });
-    if (!emailCheck.valid) return res.status(400).json({ error: emailCheck.error });
-    const email = emailCheck.value;
-
-    const passwordCheck = validateInput(req.body.password, "string", { required: true, max: 128 });
-    if (!passwordCheck.valid) return res.status(400).json({ error: passwordCheck.error });
-    const password = passwordCheck.value;
-
-    const user = db.prepare("SELECT id, password_hash, name, email, is_admin FROM users WHERE email = ?").get(email);
-    if (!user || !user.password_hash) return res.status(401).json({ error: "Invalid email or password" });
-
-    const ok = bcrypt.compareSync(password, user.password_hash);
-    if (!ok) return res.status(401).json({ error: "Invalid email or password" });
-
-    req.session.userId = user.id;
-    req.session.isAdmin = user.is_admin || 0;
-    return res.json({ ok: true, user: { id: user.id, email: user.email, name: user.name, is_admin: user.is_admin } });
-  } catch (err) {
-    console.error("Login error:", err);
-    return res.status(500).json({ error: "Login failed. Please try again." });
+  let verificationSent = false;
+  if (email.emailConfigured()) {
+    verificationSent = await email
+      .sendVerification(user.email, makeToken("verify", user.email, 24 * 60))
+      .then(() => true, (err) => (console.error("Verification email failed:", err.message), false));
   }
-});
+  return res.json({ ok: true, userId: user.id, verificationSent });
+}));
+
+router.post("/login", strictLimit, asyncHandler(async (req, res) => {
+  const address = readEmail(req.body.email);
+  if (badInput(res, [["Email", address]])) return;
+  await store.pullByEmail(address.value);
+  const user = findByEmail(address.value);
+  // Compare against a dummy hash so timing does not reveal which emails exist.
+  const matches = await bcrypt.compare(String(req.body.password || ""), user?.password_hash || DUMMY_HASH);
+  if (!user?.password_hash || !matches) return res.status(401).json({ error: "Wrong email or password" });
+  startSession(req, res, user);
+  return res.json({ ok: true, user: publicUser(user) });
+}));
 
 router.post("/logout", (req, res) => {
   req.session = null;
   res.json({ ok: true });
 });
 
-router.get("/me", (req, res) => {
-  if (!req.session?.userId) return res.status(401).json({ error: "Unauthorized" });
-  const db = getDB();
-  const user = db
-    .prepare("SELECT id, email, name, avatar, onboarding_done, subscription_tier, is_admin FROM users WHERE id = ?")
-    .get(req.session.userId);
-  return res.json({ ok: true, user });
-});
+router.get("/me", requireAuth, (req, res) => res.json({ ok: true, user: publicUser(req.user) }));
 
-router.post("/magic-link", async (req, res) => {
-  const db = getDB();
-  const email = safeEmail(req.body.email);
-  if (!email) return res.status(400).json({ error: "Email required" });
-
-  const user = db.prepare("SELECT id, email FROM users WHERE email = ?").get(email);
-  if (!user) return res.status(404).json({ error: "No account for this email" });
-
-  try {
-    const token = makeMagicToken(email, 15);
-    const baseUrl = (process.env.NODE_ENV === "production" && (process.env.BASE_URL || "").includes("localhost"))
-      ? `${req.protocol}://${req.get("host")}`
-      : (process.env.BASE_URL || `${req.protocol}://${req.get("host")}`);
-    const link = `${baseUrl}/auth/magic-link/verify?token=${encodeURIComponent(token)}`;
-    await sendMagicLink(email, link);
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error("Failed to send magic link:", err);
-    return res.status(500).json({ error: "Failed to send email. Please try again later." });
+router.post("/magic-link", strictLimit, asyncHandler(async (req, res) => {
+  const address = readEmail(req.body.email);
+  if (badInput(res, [["Email", address]])) return;
+  if (!email.emailConfigured()) {
+    return res.status(503).json({ error: "Email sign-in is not set up on this site. Use your password instead." });
   }
-});
+  await store.pullByEmail(address.value);
+  if (findByEmail(address.value)) {
+    await email
+      .sendSignInLink(address.value, makeToken("signin", address.value, 15))
+      .catch((err) => console.error("Sign-in email failed:", err.message));
+  }
+  // Same answer either way: it must not reveal who has an account.
+  return res.json({ ok: true, message: "If that email has an account, a sign-in link is on its way." });
+}));
 
-router.get("/magic-link/verify", (req, res) => {
-  const db = getDB();
-  const token = String(req.query.token || "");
-  const payload = verifyMagicToken(token);
-  if (!payload) return res.status(400).send("Invalid or expired token");
+/** Shared by the two emailed links that prove control of an inbox. */
+function openLink(purpose, destination) {
+  return asyncHandler(async (req, res) => {
+    const token = readToken(purpose, req.query.token);
+    if (!token) return res.redirect("/login?error=link_expired");
+    await store.pullByEmail(token.email);
+    const user = findByEmail(token.email);
+    if (!user) return res.redirect("/login?error=link_expired");
+    getDB().prepare("UPDATE users SET email_verified = 1, updated_at = datetime('now') WHERE id = ?").run(user.id);
+    grantAdmin({ ...user, email_verified: 1 });
+    startSession(req, res, user);
+    return res.redirect(destination);
+  });
+}
 
-  const user = db.prepare("SELECT id, is_admin FROM users WHERE email = ?").get(payload.email);
-  if (!user) return res.status(404).send("Account not found");
+router.get("/magic-link/verify", openLink("signin", "/dashboard"));
+router.get("/verify-email", openLink("verify", "/dashboard?verified=1"));
 
-  req.session.userId = user.id;
-  req.session.isAdmin = user.is_admin || 0;
-  return res.redirect("/dashboard");
-});
-
-router.post("/onboarding-complete", (req, res) => {
-  if (!req.session?.userId) return res.status(401).json({ error: "Unauthorized" });
-  const db = getDB();
-  db.prepare("UPDATE users SET onboarding_done=1, updated_at=datetime('now') WHERE id=?").run(req.session.userId);
+router.post("/onboarding-complete", requireAuth, (req, res) => {
+  getDB().prepare("UPDATE users SET onboarding_done = 1, updated_at = datetime('now') WHERE id = ?").run(req.user.id);
   return res.json({ ok: true });
 });
 
-// Email verification endpoints
-router.get("/verify-email", (req, res) => {
-  try {
-    const db = getDB();
-    const token = String(req.query.token || "");
-    const payload = verifyMagicToken(token);
-    if (!payload) return res.status(400).send("Invalid or expired verification link");
+router.post("/resend-verification", strictLimit, requireAuth, asyncHandler(async (req, res) => {
+  if (req.user.email_verified) return res.status(400).json({ error: "Your email is already confirmed" });
+  if (!email.emailConfigured()) return res.status(503).json({ error: "Email is not set up on this site" });
+  await email.sendVerification(req.user.email, makeToken("verify", req.user.email, 24 * 60));
+  return res.json({ ok: true, message: "Check your inbox for the confirmation link." });
+}));
 
-    const user = db.prepare("SELECT id, email_verified, is_admin FROM users WHERE email = ?").get(payload.email);
-    if (!user) return res.status(404).send("Account not found");
-
-    // Mark email as verified
-    db.prepare("UPDATE users SET email_verified=1, updated_at=datetime('now') WHERE id=?").run(user.id);
-
-    // Log user in and redirect to dashboard
-    req.session.userId = user.id;
-    req.session.isAdmin = user.is_admin || 0;
-    return res.redirect("/dashboard?verified=1");
-  } catch (err) {
-    console.error("Email verification error:", err);
-    return res.status(500).send("Verification failed. Please try again.");
+router.post("/password-reset-request", strictLimit, asyncHandler(async (req, res) => {
+  const address = readEmail(req.body.email);
+  if (badInput(res, [["Email", address]])) return;
+  if (!email.emailConfigured()) return res.status(503).json({ error: "Email is not set up on this site, so it cannot send reset links." });
+  await store.pullByEmail(address.value);
+  const user = findByEmail(address.value);
+  if (user) {
+    await email
+      .sendPasswordReset(user.email, makeToken("reset", user.email, 60, passwordMark(user)))
+      .catch((err) => console.error("Reset email failed:", err.message));
   }
-});
+  return res.json({ ok: true, message: "If that email has an account, a reset link is on its way." });
+}));
 
-router.post("/resend-verification", (req, res) => {
-  try {
-    const db = getDB();
-    
-    if (!req.session?.userId) {
-      return res.status(401).json({ error: "Please log in first" });
+router.post("/password-reset", strictLimit, asyncHandler(async (req, res) => {
+  const password = readPassword(req.body.newPassword);
+  if (badInput(res, [["Password", password]])) return;
+  const token = readToken("reset", req.body.token);
+  if (token) await store.pullByEmail(token.email);
+  const user = token && findByEmail(token.email);
+  if (!user || token.bind !== passwordMark(user)) {
+    return res.status(400).json({ error: "This reset link has expired. Ask for a new one." });
+  }
+  getDB()
+    .prepare("UPDATE users SET password_hash = ?, session_key = ?, email_verified = 1, updated_at = datetime('now') WHERE id = ?")
+    .run(await bcrypt.hash(password.value, 10), newSessionKey(), user.id);
+  res.locals.saveUser = user.id;
+  return res.json({ ok: true, message: "Password changed. Sign in with the new one." });
+}));
+
+router.post("/delete-account", requireAuth, asyncHandler(async (req, res) => {
+  if (String(req.body.confirm || "").trim().toLowerCase() !== req.user.email) {
+    return res.status(400).json({ error: "Type your account email to confirm" });
+  }
+  const { deleteResumeFile } = require("../lib/files");
+  const db = getDB();
+  const { id } = req.user;
+  for (const resume of db.prepare("SELECT * FROM resumes WHERE user_id = ?").all(id)) await deleteResumeFile(resume);
+  await store.pullPosts();
+  const posts = db.prepare("SELECT id FROM community_posts WHERE user_id = ?").pluck().all(id);
+  db.transaction(() => {
+    for (const post of posts) {
+      db.prepare("DELETE FROM community_comments WHERE post_id = ?").run(post);
+      db.prepare("DELETE FROM community_votes WHERE post_id = ?").run(post);
+      db.prepare("DELETE FROM community_posts WHERE id = ?").run(post);
     }
+    store.deleteOwned(db, id);
+  })();
+  for (const post of posts) await store.pushPost(post);
+  await store.removeUser(id, req.user.email);
+  req.session = null;
+  return res.json({ ok: true });
+}));
 
-    const user = db.prepare("SELECT id, email, email_verified FROM users WHERE id = ?").get(req.session.userId);
-    if (!user) return res.status(404).json({ error: "User not found" });
-
-    if (user.email_verified) {
-      return res.status(400).json({ error: "Email already verified" });
-    }
-
-    // Generate and send verification token
-    const token = makeMagicToken(user.email, 24 * 60); // 24 hours
-    
-    (async () => {
-      try {
-        await sendVerificationEmail(user.email, token);
-      } catch (err) {
-        console.error("Failed to send verification email:", err);
-      }
-    })();
-
-    return res.json({ ok: true, message: "Verification email sent. Please check your inbox." });
-  } catch (err) {
-    console.error("Resend verification error:", err);
-    return res.status(500).json({ error: "Failed to send verification email" });
+/** Finds or creates the account for a Google profile whose email Google has verified. */
+async function googleUser(profile) {
+  const entry = profile.emails?.[0];
+  const address = String(entry?.value || "").trim().toLowerCase();
+  const verified = entry?.verified ?? profile._json?.email_verified;
+  if (!address || verified === false || verified === "false") throw new Error("Google did not return a verified email");
+  await store.pullByEmail(address);
+  const existing = findByEmail(address);
+  const avatar = profile.photos?.[0]?.value || "";
+  if (existing) {
+    // An unverified password account could have been planted by someone else
+    // before the owner arrived, so its password must not keep working.
+    getDB()
+      .prepare(
+        `UPDATE users SET google_id = ?, avatar = ?,
+           password_hash = CASE WHEN email_verified = 1 THEN password_hash ELSE NULL END,
+           session_key = CASE WHEN email_verified = 1 THEN session_key ELSE ? END,
+           email_verified = 1, updated_at = datetime('now') WHERE id = ?`,
+      )
+      .run(profile.id, avatar, newSessionKey(), existing.id);
   }
-});
-
-router.post("/password-reset-request", async (req, res) => {
-  try {
-    const emailCheck = validateInput(req.body.email, "email", { required: true });
-    if (!emailCheck.valid) return res.status(400).json({ error: emailCheck.error });
-    const email = emailCheck.value;
-
-    const db = getDB();
-    const user = db.prepare("SELECT id, email FROM users WHERE email = ?").get(email);
-    
-    // For security, don't reveal if email exists or not
-    if (user) {
-      try {
-        const token = makeMagicToken(email, 60); // 1 hour for password reset
-        const baseUrl = (process.env.VERCEL && (process.env.BASE_URL || "").includes("localhost"))
-      ? `${req.protocol}://${req.get("host")}`
-      : (process.env.BASE_URL || `${req.protocol}://${req.get("host")}`);
-        const link = `${baseUrl}/auth/password-reset?token=${encodeURIComponent(token)}`;
-        await sendMagicLink(email, link);
-      } catch (err) {
-        console.error("Failed to send password reset email:", err);
-      }
-    }
-
-    return res.json({ ok: true, message: "If an account exists, a password reset link has been sent." });
-  } catch (err) {
-    console.error("Password reset request error:", err);
-    return res.status(500).json({ error: "Failed to process password reset request" });
-  }
-});
-
-router.post("/password-reset", (req, res) => {
-  try {
-    const token = String(req.body.token || "");
-    const newPasswordCheck = validateInput(req.body.newPassword, "string", { 
-      required: true, min: 8, max: 128 
-    });
-    if (!newPasswordCheck.valid) return res.status(400).json({ error: newPasswordCheck.error });
-    const newPassword = newPasswordCheck.value;
-
-    const payload = verifyMagicToken(token);
-    if (!payload) return res.status(400).json({ error: "Invalid or expired reset link" });
-
-    const db = getDB();
-    const user = db.prepare("SELECT id FROM users WHERE email = ?").get(payload.email);
-    if (!user) return res.status(404).json({ error: "User not found" });
-
-    // Hash new password
-    const hash = bcrypt.hashSync(newPassword, 10);
-    db.prepare("UPDATE users SET password_hash=?, updated_at=datetime('now') WHERE id=?").run(hash, user.id);
-
-    return res.json({ ok: true, message: "Password reset successful" });
-  } catch (err) {
-    console.error("Password reset error:", err);
-    return res.status(500).json({ error: "Password reset failed" });
-  }
-});
+  const user = existing
+    ? findByEmail(address)
+    : createUser({ address, name: profile.displayName || "", googleId: profile.id, avatar, verified: 1 });
+  if (!existing && !(await store.claimEmail(address, user.id))) throw new Error("This email already has an account");
+  grantAdmin(user);
+  return user;
+}
 
 module.exports = router;
-
+module.exports.googleUser = googleUser;

@@ -1,80 +1,52 @@
 const express = require("express");
 const { getDB } = require("../database/db");
-const { runPrediction } = require("../lib/admitPredictor");
+const { runPrediction } = require("../lib/predictions");
+const { asyncHandler } = require("../lib/errors");
+const { notify } = require("../lib/notify");
 
 const router = express.Router();
+const CATEGORIES = ["Safety", "Moderate", "Reach", "Dream"];
 
-router.post("/", async (req, res) => {
-  try {
-    const { courseId, resumeId, portfolioId } = req.body || {};
-    if (!courseId) return res.status(400).json({ error: "courseId required" });
-    const result = await runPrediction(req.session.userId, Number(courseId), {
-      resumeId: resumeId ? Number(resumeId) : null,
-      portfolioId: portfolioId ? Number(portfolioId) : null,
-    });
-    return res.json({ ok: true, prediction: result });
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "Prediction failed" });
-  }
-});
+router.post("/", asyncHandler(async (req, res) => {
+  const courseId = Number(req.body?.courseId);
+  if (!Number.isInteger(courseId)) return res.status(400).json({ error: "Choose a course first" });
+  const prediction = await runPrediction(req.user.id, courseId, { resumeId: Number(req.body.resumeId) || null });
+  return res.json({ ok: true, prediction });
+}));
 
 router.get("/", (req, res) => {
-  const db = getDB();
-  const rows = db
+  const predictions = getDB()
     .prepare(
-      `SELECT p.id, p.admit_probability, p.admit_category, p.created_at,
+      `SELECT p.id, p.course_id, p.admit_probability, p.admit_category, p.created_at,
               c.name AS course_name, u.name AS university_name
        FROM admit_predictions p
        JOIN courses c ON c.id = p.course_id
        JOIN universities u ON u.id = p.university_id
        WHERE p.user_id = ?
-       ORDER BY p.created_at DESC
-       LIMIT 200`,
+       ORDER BY p.created_at DESC, p.id DESC LIMIT 200`,
     )
-    .all(req.session.userId);
-  return res.json({ ok: true, predictions: rows });
+    .all(req.user.id);
+  return res.json({ ok: true, predictions });
 });
 
 router.get("/:id", (req, res) => {
-  const db = getDB();
-  const id = Number(req.params.id);
-  const row = db.prepare("SELECT * FROM admit_predictions WHERE id = ? AND user_id = ?").get(id, req.session.userId);
+  const row = getDB().prepare("SELECT * FROM admit_predictions WHERE id = ? AND user_id = ?").get(Number(req.params.id), req.user.id);
   if (!row) return res.status(404).json({ error: "Not found" });
   return res.json({ ok: true, prediction: row });
 });
 
-router.post("/shortlist", async (req, res) => {
-  try {
-    const courseIds = Array.isArray(req.body?.courseIds) ? req.body.courseIds.slice(0, 10) : [];
-    if (!courseIds.length) return res.status(400).json({ error: "courseIds required" });
-
-    const out = [];
-    for (const cid of courseIds) {
-      const r = await runPrediction(req.session.userId, Number(cid), {});
-      out.push({ courseId: Number(cid), ...r });
-    }
-
-    const categorize = (p) => {
-      const v = Number(p.finalProbability || 0) * 100;
-      if (v > 70) return "Safety";
-      if (v >= 40) return "Moderate";
-      if (v >= 20) return "Reach";
-      return "Dream";
-    };
-
-    return res.json({
-      ok: true,
-      results: {
-        Safety: out.filter((x) => categorize(x) === "Safety"),
-        Moderate: out.filter((x) => categorize(x) === "Moderate"),
-        Reach: out.filter((x) => categorize(x) === "Reach"),
-        Dream: out.filter((x) => categorize(x) === "Dream"),
-      },
-    });
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "Prediction failed" });
+router.post("/shortlist", asyncHandler(async (req, res) => {
+  const ids = [...new Set((Array.isArray(req.body?.courseIds) ? req.body.courseIds : []).map(Number))].filter(Number.isInteger).slice(0, 10);
+  if (!ids.length) return res.status(400).json({ error: "Choose at least one course" });
+  const results = Object.fromEntries(CATEGORIES.map((c) => [c, []]));
+  for (const id of ids) {
+    // Ten AI calls in a row would time out; the written advice is on each course page.
+    const prediction = await runPrediction(req.user.id, id, { withAi: false });
+    results[prediction.category].push(prediction);
   }
-});
+  const summary = CATEGORIES.filter((c) => results[c].length).map((c) => `${results[c].length} ${c.toLowerCase()}`).join(", ");
+  notify(req.user.id, { type: "prediction", title: "Your list has been estimated", body: `${ids.length} courses: ${summary}.`, url: "/predict" });
+  return res.json({ ok: true, results });
+}));
 
 module.exports = router;
-

@@ -1,45 +1,41 @@
 {
-  "name": "uni-atlas",
+  "name": "cairnway",
   "version": "1.0.0",
   "private": true,
+  "description": "Study-abroad planner for Indian students: admit estimates, scholarships, living costs and loan planning",
+  "license": "MIT",
+  "author": "Shubh Wade",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhwade/cairnway.git"
+  },
+  "homepage": "https://github.com/shubhwade/cairnway#readme",
   "engines": {
-    "node": ">=18 <25"
+    "node": ">=22"
   },
   "scripts": {
-    "start": "node abroadready/server.js",
-    "dev": "cd abroadready && nodemon server.js",
-    "lint": "eslint . --ext .js",
-    "type-check": "echo \"No TypeScript files found\""
+    "start": "node app/server.js",
+    "dev": "node --watch app/server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
-    "@libsql/client": "^0.17.3",
     "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^12.9.0",
+    "better-sqlite3": "^13.2.0",
     "cloudinary": "^2.0.1",
     "cookie-session": "^2.0.0",
-    "cors": "^2.8.6",
     "dotenv": "^16.4.5",
     "express": "^4.18.2",
-    "express-async-handler": "^1.2.0",
-    "express-rate-limit": "^8.5.2",
-    "isomorphic-dompurify": "^1.11.0",
-    "multer": "^1.4.5-lts.1",
-    "node-cron": "^4.2.1",
-    "node-fetch": "^2.7.0",
-    "nodemailer": "^8.0.10",
-    "openai": "^4.28.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^11.4.1",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
-    "pdf-parse": "^1.1.1",
-    "uuid": "^11.1.1",
-    "zod": "^3.25.76"
+    "unpdf": "^3.1.1"
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^6.1.1",
-    "nodemon": "^3.1.0"
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.4.0"
   }
 }

@@ -1,191 +1,123 @@
+const crypto = require("crypto");
 const express = require("express");
 const { getDB } = require("../database/db");
 const { requireAuth } = require("../lib/middleware");
+const { paging, likePattern } = require("../lib/security");
+const { asyncHandler } = require("../lib/errors");
 
 const router = express.Router();
 
-function buildWhere(params, bindings) {
+const PROGRAMMES = "(SELECT COUNT(*) FROM courses c WHERE c.university_id = u.id)";
+const COST = "(u.undergrad_tuition_local + u.living_cost_local)";
+const SORTS = {
+  graduates: "u.grad_students DESC NULLS LAST, u.name",
+  programmes: `${PROGRAMMES} DESC, u.name`,
+  cost: `${COST} ASC NULLS LAST, u.name`,
+  admission: "u.undergrad_admission_rate ASC NULLS LAST, u.name",
+  name: "u.name",
+};
+
+function filters(query) {
   const where = [];
-
-  if (params.country) {
-    const codes = String(params.country)
-      .split(",")
-      .map((c) => c.trim().toLowerCase())
-      .filter(Boolean);
-    if (codes.length) {
-      where.push(`co.code IN (${codes.map(() => "?").join(",")})`);
-      bindings.push(...codes);
-    }
+  const values = [];
+  const codes = String(query.country || "").toLowerCase().split(",").map((c) => c.trim()).filter(Boolean).slice(0, 13);
+  if (codes.length) {
+    where.push(`co.code IN (${codes.map(() => "?").join(",")})`);
+    values.push(...codes);
   }
-
-  if (params.minRank) {
-    where.push("u.qs_ranking_world >= ?");
-    bindings.push(Number(params.minRank));
+  const search = String(query.search || "").trim().slice(0, 100);
+  if (search) {
+    where.push("(u.name LIKE ? ESCAPE '\\' OR u.city LIKE ? ESCAPE '\\')");
+    values.push(likePattern(search), likePattern(search));
   }
-  if (params.maxRank) {
-    where.push("u.qs_ranking_world <= ?");
-    bindings.push(Number(params.maxRank));
-  }
-
-  if (params.search) {
-    where.push("(u.name LIKE ? OR u.city LIKE ?)");
-    const q = `%${params.search}%`;
-    bindings.push(q, q);
-  }
-
-  if (params.type) {
-    where.push("u.university_type LIKE ?");
-    bindings.push(`%${params.type}%`);
-  }
-
-  if (params.placementMin) {
-    where.push("u.overall_placement_rate >= ?");
-    bindings.push(Number(params.placementMin));
-  }
-
-  return where.length ? `WHERE ${where.join(" AND ")}` : "";
+  if (query.withData === "1") where.push("u.data_source = 'college_scorecard'");
+  return { where: where.length ? `WHERE ${where.join(" AND ")}` : "", values };
 }
 
 router.get("/", (req, res) => {
   const db = getDB();
-  const page = Math.max(1, Number(req.query.page || 1));
-  const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
-  const offset = (page - 1) * limit;
-
-  const bindings = [];
-  const where = buildWhere(req.query, bindings);
-
-  let sortSql = "ORDER BY u.qs_ranking_world ASC NULLS LAST";
-  const sortBy = String(req.query.sortBy || "");
-  if (sortBy === "qsRanking") sortSql = "ORDER BY u.qs_ranking_world ASC NULLS LAST";
-  if (sortBy === "tuition") sortSql = "ORDER BY (SELECT MIN(coa_total_inr) FROM courses c WHERE c.university_id=u.id) ASC";
-  if (sortBy === "placement") sortSql = "ORDER BY u.overall_placement_rate DESC";
-
-  const baseSql = `
-    FROM universities u
-    JOIN countries co ON co.id = u.country_id
-    ${where}
-  `;
-
-  const total = db.prepare(`SELECT COUNT(*) AS c ${baseSql}`).get(...bindings).c;
-  const rows = db
+  const { page, limit, offset } = paging(req.query);
+  const { where, values } = filters(req.query);
+  const from = `FROM universities u JOIN countries co ON co.id = u.country_id ${where}`;
+  const order = Object.hasOwn(SORTS, req.query.sortBy) ? SORTS[req.query.sortBy] : SORTS.graduates;
+  const total = db.prepare(`SELECT COUNT(*) ${from}`).pluck().get(...values);
+  const universities = db
     .prepare(
-      `SELECT
-        u.id, u.name, u.short_name, u.slug, u.city, u.state_province,
-        u.website, u.logo_url,
-        u.qs_ranking_world, u.university_type, u.campus_type,
-        u.overall_placement_rate, u.avg_student_rating_out_of_5,
-        co.code AS country_code, co.name AS country_name, co.flag_emoji,
-        (SELECT MIN(coa_total_inr) FROM courses c WHERE c.university_id = u.id) AS min_coa_inr
-      ${baseSql}
-      ${sortSql}
-      LIMIT ? OFFSET ?`,
+      `SELECT u.id, u.name, u.slug, u.city, u.state_province, u.website, u.university_type, u.data_source,
+              u.grad_students, u.undergrad_admission_rate,
+              co.code AS country_code, co.name AS country_name, co.flag_emoji, co.currency,
+              ${PROGRAMMES} AS programme_count, ${COST} AS cost_year_local,
+              ROUND(${COST} * co.exchange_rate_to_inr) AS cost_year_inr
+       ${from} ORDER BY ${order} LIMIT ? OFFSET ?`,
     )
-    .all(...bindings, limit, offset);
-
-  const pages = Math.ceil(total / limit) || 1;
-  return res.json({ ok: true, universities: rows, total, page, pages });
+    .all(...values, limit, offset);
+  return res.json({ ok: true, universities, total, page, pages: Math.ceil(total / limit) || 1 });
 });
 
-router.get("/global-search", async (req, res) => {
-  const q = String(req.query.q || "").trim();
-  if (!q || q.length < 2) return res.json({ ok: true, universities: [] });
-
+router.get("/global-search", asyncHandler(async (req, res) => {
+  const q = String(req.query.q || "").trim().slice(0, 100);
+  if (q.length < 2) return res.json({ ok: true, universities: [] });
+  let data;
   try {
-    const url = `http://universities.hipolabs.com/search?name=${encodeURIComponent(q)}`;
-    const resp = await fetch(url);
-    const data = await resp.json();
-
-    // Map to a consistent format
-    const crypto = require("crypto");
-    const unis = data.slice(0, 30).map((u) => {
-      // Create a stable ID based on name and country
-      const hash = crypto.createHash("md5").update(`${u.name}_${u.country}`).digest("hex").slice(0, 10);
-      return {
-        id: `global_${hash}`,
-        name: u.name,
-        country_name: u.country,
-        country_code: u.alpha_two_code,
-        website: u.web_pages && u.web_pages[0],
-        is_global: true
-      };
-    });
-
-    return res.json({ ok: true, universities: unis });
-  } catch (e) {
-    console.error("Global search failed:", e);
-    return res.status(500).json({ error: "External API failed" });
+    const response = await fetch(`http://universities.hipolabs.com/search?name=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    data = await response.json();
+  } catch (err) {
+    console.warn("Worldwide search failed:", err.message);
+    return res.status(502).json({ error: "The worldwide directory did not answer. Search the Cairnway catalogue instead, or try again shortly." });
   }
-});
+  const universities = data.slice(0, 30).map((u) => ({
+    id: `global_${crypto.createHash("sha256").update(`${u.name}_${u.country}`).digest("hex").slice(0, 10)}`,
+    name: String(u.name || ""),
+    country_name: String(u.country || ""),
+    country_code: String(u.alpha_two_code || ""),
+    website: /^https?:\/\//.test(u.web_pages?.[0]) ? u.web_pages[0] : "",
+    is_global: true,
+  }));
+  return res.json({ ok: true, universities });
+}));
 
 router.get("/compare", (req, res) => {
-  const db = getDB();
-  const ids = String(req.query.ids || "")
-    .split(",")
-    .map((x) => Number(x))
-    .filter((n) => Number.isFinite(n))
-    .slice(0, 5);
+  const ids = String(req.query.ids || "").split(",").map(Number).filter(Number.isInteger).slice(0, 5);
   if (!ids.length) return res.status(400).json({ error: "ids required" });
-  const rows = db
+  const universities = getDB()
     .prepare(
-      `SELECT u.*, co.code AS country_code, co.flag_emoji
-       FROM universities u
-       JOIN countries co ON co.id=u.country_id
-       WHERE u.id IN (${ids.map(() => "?").join(",")})`,
+      `SELECT u.*, co.code AS country_code, co.flag_emoji FROM universities u
+       JOIN countries co ON co.id = u.country_id WHERE u.id IN (${ids.map(() => "?").join(",")})`,
     )
     .all(...ids);
-  return res.json({ ok: true, universities: rows });
+  return res.json({ ok: true, universities });
 });
 
 router.get("/:slug", (req, res) => {
   const db = getDB();
-  const slug = String(req.params.slug || "");
-  const uni = db
+  const university = db
     .prepare(
-      `SELECT u.*, co.code AS country_code, co.name AS country_name, co.flag_emoji, co.currency, co.exchange_rate_to_inr
-       FROM universities u
-       JOIN countries co ON co.id = u.country_id
-       WHERE u.slug = ?`,
+      `SELECT u.*, ${COST} AS cost_year_local, ROUND(${COST} * co.exchange_rate_to_inr) AS cost_year_inr,
+              co.code AS country_code, co.name AS country_name, co.flag_emoji, co.currency, co.exchange_rate_to_inr
+       FROM universities u JOIN countries co ON co.id = u.country_id WHERE u.slug = ?`,
     )
-    .get(slug);
-  if (!uni) return res.status(404).json({ error: "Not found" });
-
+    .get(req.params.slug);
+  if (!university) return res.status(404).json({ error: "We could not find that university" });
   const courses = db
     .prepare(
-      `SELECT id, name, degree, duration_months, coa_total_inr, gre_required, stem_designated, placement_rate_percent, median_starting_salary_local
-       FROM courses WHERE university_id = ? ORDER BY degree, name LIMIT 200`,
+      `SELECT id, name, degree, cip_code, graduates_count, stem_designated, median_starting_salary_local, median_salary_4yr_local
+       FROM courses WHERE university_id = ? ORDER BY graduates_count DESC, name`,
     )
-    .all(uni.id);
-
-  return res.json({ ok: true, university: uni, courses });
-});
-
-router.get("/:slug/courses", (req, res) => {
-  const db = getDB();
-  const slug = String(req.params.slug || "");
-  const uniId = db.prepare("SELECT id FROM universities WHERE slug = ?").pluck().get(slug);
-  if (!uniId) return res.status(404).json({ error: "Not found" });
-  const rows = db.prepare("SELECT * FROM courses WHERE university_id = ? ORDER BY name").all(uniId);
-  return res.json({ ok: true, courses: rows });
+    .all(university.id);
+  const saved = Boolean(
+    req.user && db.prepare("SELECT 1 FROM saved_universities WHERE user_id = ? AND university_id = ?").get(req.user.id, university.id),
+  );
+  return res.json({ ok: true, university, courses, saved });
 });
 
 router.post("/:slug/save", requireAuth, (req, res) => {
   const db = getDB();
-  const slug = String(req.params.slug || "");
-  const uniId = db.prepare("SELECT id FROM universities WHERE slug = ?").pluck().get(slug);
-  if (!uniId) return res.status(404).json({ error: "Not found" });
-
-  const existing = db
-    .prepare("SELECT id FROM saved_universities WHERE user_id = ? AND university_id = ?")
-    .get(req.session.userId, uniId);
-
-  if (existing) {
-    db.prepare("DELETE FROM saved_universities WHERE user_id=? AND university_id=?").run(req.session.userId, uniId);
-    return res.json({ ok: true, saved: false });
-  }
-  db.prepare("INSERT INTO saved_universities (user_id, university_id) VALUES (?, ?)").run(req.session.userId, uniId);
-  return res.json({ ok: true, saved: true });
+  const id = db.prepare("SELECT id FROM universities WHERE slug = ?").pluck().get(req.params.slug);
+  if (!id) return res.status(404).json({ error: "Not found" });
+  const removed = db.prepare("DELETE FROM saved_universities WHERE user_id = ? AND university_id = ?").run(req.user.id, id).changes;
+  if (!removed) db.prepare("INSERT INTO saved_universities (user_id, university_id) VALUES (?, ?)").run(req.user.id, id);
+  return res.json({ ok: true, saved: !removed });
 });
 
 module.exports = router;
-

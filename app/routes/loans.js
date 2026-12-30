@@ -1,131 +1,69 @@
 const express = require("express");
 const { getDB } = require("../database/db");
+const { boundedNumber } = require("../lib/security");
+const { monthlyPayment, schedule } = require("../lib/loans");
 
 const router = express.Router();
-
-function amortize(principal, annualRatePct, months) {
-  const P = Number(principal || 0);
-  const r = Number(annualRatePct || 0) / 100 / 12;
-  const n = Number(months || 0);
-  if (n <= 0) return [];
-  const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-  let balance = P;
-  const out = [];
-  for (let i = 1; i <= n; i += 1) {
-    const interest = balance * r;
-    const principalPart = emi - interest;
-    balance = Math.max(0, balance - principalPart);
-    out.push({
-      month: i,
-      emi,
-      principalPart,
-      interestPart: interest,
-      remaining: balance,
-    });
-  }
-  return out;
-}
+const find = (req) => getDB().prepare("SELECT * FROM loan_trackers WHERE id = ? AND user_id = ?").get(Number(req.params.id), req.user.id);
 
 router.get("/", (req, res) => {
-  const db = getDB();
-  const rows = db.prepare("SELECT * FROM loan_trackers WHERE user_id=? ORDER BY created_at DESC").all(req.session.userId);
-  return res.json({ ok: true, loans: rows });
+  const loans = getDB().prepare("SELECT * FROM loan_trackers WHERE user_id = ? ORDER BY created_at DESC, id DESC").all(req.user.id);
+  return res.json({ ok: true, loans });
 });
 
 router.post("/", (req, res) => {
-  const db = getDB();
-  const payload = req.body || {};
-  const info = db
+  const body = req.body || {};
+  const principal = boundedNumber(body.principal_inr, 0, 0, 1e9);
+  const rate = boundedNumber(body.interest_rate, 0, 0, 50);
+  const months = Math.round(boundedNumber(body.tenure_months, 120, 1, 480));
+  const lender = String(body.lender_name || "").trim().slice(0, 120);
+  if (!lender || !principal) return res.status(400).json({ error: "Enter the lender and the amount" });
+  const { lastInsertRowid } = getDB()
     .prepare(
-      `INSERT INTO loan_trackers (
-        user_id, lender_name, product_name, principal_inr, interest_rate, rate_type,
-        disbursed_date, first_emi_date, tenure_months, collateral_type, collateral_value_inr,
-        emi_amount_monthly, remaining_principal, status, notes
-      ) VALUES (
-        @user_id, @lender_name, @product_name, @principal_inr, @interest_rate, @rate_type,
-        @disbursed_date, @first_emi_date, @tenure_months, @collateral_type, @collateral_value_inr,
-        @emi_amount_monthly, @remaining_principal, @status, @notes
-      )`,
+      `INSERT INTO loan_trackers (user_id, lender_name, principal_inr, interest_rate, tenure_months, emi_amount_monthly, remaining_principal, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'repaying')`,
     )
-    .run({
-      user_id: req.session.userId,
-      lender_name: payload.lender_name || "",
-      product_name: payload.product_name || "",
-      principal_inr: payload.principal_inr || 0,
-      interest_rate: payload.interest_rate || 0,
-      rate_type: payload.rate_type || "floating",
-      disbursed_date: payload.disbursed_date || "",
-      first_emi_date: payload.first_emi_date || "",
-      tenure_months: payload.tenure_months || 120,
-      collateral_type: payload.collateral_type || "",
-      collateral_value_inr: payload.collateral_value_inr || 0,
-      emi_amount_monthly: payload.emi_amount_monthly || 0,
-      remaining_principal: payload.remaining_principal || payload.principal_inr || 0,
-      status: payload.status || "sanctioned",
-      notes: payload.notes || "",
-    });
-  return res.json({ ok: true, id: Number(info.lastInsertRowid) });
+    .run(req.user.id, lender, principal, rate, months, monthlyPayment(principal, rate, months), principal);
+  return res.json({ ok: true, id: Number(lastInsertRowid) });
 });
 
-router.put("/:id", (req, res) => {
-  const db = getDB();
-  const id = Number(req.params.id);
-  const existing = db.prepare("SELECT * FROM loan_trackers WHERE id=? AND user_id=?").get(id, req.session.userId);
-  if (!existing) return res.status(404).json({ error: "Not found" });
-
-  const editableFields = [
-    "lender_name", "product_name", "principal_inr", "interest_rate", "rate_type",
-    "disbursed_date", "first_emi_date", "tenure_months", "collateral_type",
-    "collateral_value_inr", "emi_amount_monthly", "status", "notes"
-  ];
-  const updates = Object.keys(req.body || {}).filter((k) => editableFields.includes(k));
-  if (!updates.length) return res.json({ ok: true });
-
-  const setSql = updates.map((k) => `${k}=@${k}`).join(", ");
-  const cleanBody = {};
-  for (const k of updates) cleanBody[k] = req.body[k];
-
-  db.prepare(`UPDATE loan_trackers SET ${setSql}, updated_at=datetime('now') WHERE id=@id AND user_id=@user_id`).run({
-    ...cleanBody,
-    id,
-    user_id: req.session.userId,
-  });
-  return res.json({ ok: true });
-});
-
+/** Splits a payment into interest and principal, so the balance is always worked out here. */
 router.post("/:id/payment", (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const loan = db.prepare("SELECT * FROM loan_trackers WHERE id=? AND user_id=?").get(id, req.session.userId);
+  const loan = find(req);
   if (!loan) return res.status(404).json({ error: "Not found" });
-
-  const p = req.body || {};
-  db.prepare(
-    `INSERT INTO emi_payments (loan_tracker_id, due_date, paid_date, amount, principal_part, interest_part, late_fee, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(id, p.due_date || "", p.paid_date || "", p.amount || 0, p.principal_part || 0, p.interest_part || 0, p.late_fee || 0, p.status || "paid");
-
-  db.prepare(
-    `UPDATE loan_trackers
-     SET total_paid_so_far = total_paid_so_far + ?,
-         principal_repaid = principal_repaid + ?,
-         interest_paid_so_far = interest_paid_so_far + ?,
-         last_payment_date = ?,
-         updated_at=datetime('now')
-     WHERE id=? AND user_id=?`,
-  ).run(p.amount || 0, p.principal_part || 0, p.interest_part || 0, p.paid_date || "", id, req.session.userId);
-
-  return res.json({ ok: true });
+  const paid = boundedNumber(req.body?.amount, 0, 0, 1e9);
+  if (!paid) return res.status(400).json({ error: "Enter the amount you paid" });
+  const interest = Math.min(paid, (loan.remaining_principal * loan.interest_rate) / 1200);
+  const principal = Math.min(loan.remaining_principal, paid - interest);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(req.body.paid_date) ? req.body.paid_date : new Date().toISOString().slice(0, 10);
+  db.transaction(() => {
+    db.prepare("INSERT INTO emi_payments (loan_tracker_id, paid_date, amount, principal_part, interest_part, status) VALUES (?, ?, ?, ?, ?, 'paid')").run(loan.id, date, paid, principal, interest);
+    db.prepare(
+      `UPDATE loan_trackers SET total_paid_so_far = total_paid_so_far + ?, principal_repaid = principal_repaid + ?,
+         interest_paid_so_far = interest_paid_so_far + ?, remaining_principal = remaining_principal - ?,
+         status = CASE WHEN remaining_principal - ? < 1 THEN 'closed' ELSE status END,
+         last_payment_date = ?, updated_at = datetime('now') WHERE id = ?`,
+    ).run(paid, principal, interest, principal, principal, date, loan.id);
+  })();
+  return res.json({ ok: true, loan: find(req) });
 });
 
 router.get("/:id/schedule", (req, res) => {
-  const db = getDB();
-  const id = Number(req.params.id);
-  const loan = db.prepare("SELECT * FROM loan_trackers WHERE id=? AND user_id=?").get(id, req.session.userId);
+  const loan = find(req);
   if (!loan) return res.status(404).json({ error: "Not found" });
-  const schedule = amortize(loan.principal_inr, loan.interest_rate, loan.tenure_months);
-  return res.json({ ok: true, schedule });
+  return res.json({ ok: true, schedule: schedule(loan.principal_inr, loan.interest_rate, loan.tenure_months) });
+});
+
+router.delete("/:id", (req, res) => {
+  const db = getDB();
+  const loan = find(req);
+  if (!loan) return res.status(404).json({ error: "Not found" });
+  db.transaction(() => {
+    db.prepare("DELETE FROM emi_payments WHERE loan_tracker_id = ?").run(loan.id);
+    db.prepare("DELETE FROM loan_trackers WHERE id = ?").run(loan.id);
+  })();
+  return res.json({ ok: true });
 });
 
 module.exports = router;
-

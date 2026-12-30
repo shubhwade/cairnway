@@ -1,52 +1,24 @@
-const path = require("path");
-const cloudinaryLib = require("cloudinary").v2;
+const { v2 } = require("cloudinary");
 
-function init() {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary env vars missing (CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET)");
-  }
-  cloudinaryLib.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret });
-  return cloudinaryLib;
-}
+const configured = () =>
+  Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
 
-async function uploadFile(localPath, folder) {
-  const cloudinary = init();
-  const res = await cloudinary.uploader.upload(localPath, {
-    folder: folder || "abroadready",
-    resource_type: "auto",
-    use_filename: true,
-    filename_override: path.basename(localPath),
+function client() {
+  v2.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true,
   });
-  return { secure_url: res.secure_url, public_id: res.public_id };
+  return v2;
 }
 
-async function uploadFromBuffer(buffer, filename, folder) {
-  const cloudinary = init();
-
-  const base64 = Buffer.isBuffer(buffer) ? buffer.toString("base64") : Buffer.from(buffer).toString("base64");
-  const dataUri = `data:application/octet-stream;base64,${base64}`;
-
-  const res = await cloudinary.uploader.upload(dataUri, {
-    folder: folder || "abroadready",
-    resource_type: "auto",
-    use_filename: true,
-    filename_override: filename || "upload",
-  });
-  return { secure_url: res.secure_url, public_id: res.public_id };
-}
-
-async function deleteFile(publicId) {
-  const cloudinary = init();
-  const res = await cloudinary.uploader.destroy(publicId, { resource_type: "auto" });
-  return res;
-}
+// Resumes are "authenticated" raw files: their address alone does not open them.
+const OPTIONS = { resource_type: "raw", type: "authenticated" };
 
 module.exports = {
-  uploadFile,
-  uploadFromBuffer,
-  deleteFile,
+  configured,
+  uploadPrivate: (file, folder) => client().uploader.upload(file, { ...OPTIONS, folder }),
+  privateUrl: (id) => client().utils.private_download_url(id, "", { ...OPTIONS, expires_at: Math.floor(Date.now() / 1000) + 300 }),
+  deletePrivate: (id) => client().uploader.destroy(id, OPTIONS),
 };
-

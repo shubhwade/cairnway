@@ -1,68 +1,30 @@
 const nodemailer = require("nodemailer");
+const { baseUrl } = require("./config");
 
-function getTransport() {
-  const host = process.env.SMTP_HOST;
+const emailConfigured = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+
+async function sendMail(to, subject, text) {
+  if (!emailConfigured()) throw new Error("Email is not configured (SMTP_HOST, SMTP_USER, SMTP_PASS)");
   const port = Number(process.env.SMTP_PORT || 587);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!host || !user || !pass) {
-    throw new Error("SMTP env vars missing (SMTP_HOST/SMTP_USER/SMTP_PASS)");
-  }
-  return nodemailer.createTransport({
-    host,
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
     port,
     secure: port === 465,
-    auth: { user, pass },
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
+  return transport.sendMail({ from: process.env.FROM_EMAIL || process.env.SMTP_USER, to, subject, text });
 }
 
-function fromEmail() {
-  return process.env.FROM_EMAIL || process.env.SMTP_USER;
-}
-
-async function sendMail(to, subject, html) {
-  const transporter = getTransport();
-  const info = await transporter.sendMail({
-    from: fromEmail(),
-    to,
-    subject,
-    html,
-  });
-  return info;
-}
-
-async function sendVerificationEmail(to, token) {
-  const baseUrl = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
-  const link = `${baseUrl}/auth/verify-email?token=${encodeURIComponent(token)}`;
-  return sendMail(
-    to,
-    "Verify your email — AbroadReady",
-    `<p>Verify your email:</p><p><a href="${link}">${link}</a></p>`,
-  );
-}
-
-async function sendMagicLink(to, link) {
-  return sendMail(to, "Your magic link — AbroadReady", `<p>Sign in:</p><p><a href="${link}">${link}</a></p>`);
-}
-
-async function sendResumeReadyNotification(to, resumeId) {
-  const baseUrl = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
-  const link = `${baseUrl}/resume?resumeId=${encodeURIComponent(resumeId)}`;
-  return sendMail(to, "Your resume analysis is ready — AbroadReady", `<p>Your analysis is ready:</p><p><a href="${link}">${link}</a></p>`);
-}
-
-async function sendDeadlineAlert(to, courseName, deadline) {
-  return sendMail(
-    to,
-    "Deadline approaching — AbroadReady",
-    `<p><strong>${courseName}</strong> deadline is approaching: ${deadline || ""}</p>`,
-  );
-}
+const link = (path, token) => `${baseUrl()}${path}?token=${encodeURIComponent(token)}`;
 
 module.exports = {
-  sendVerificationEmail,
-  sendMagicLink,
-  sendResumeReadyNotification,
-  sendDeadlineAlert,
+  emailConfigured,
+  sendVerification: (to, token) =>
+    sendMail(to, "Confirm your email for Cairnway", `Confirm your email address:\n\n${link("/auth/verify-email", token)}\n\nThe link works for 24 hours.`),
+  sendSignInLink: (to, token) =>
+    sendMail(to, "Your Cairnway sign-in link", `Sign in to Cairnway:\n\n${link("/auth/magic-link/verify", token)}\n\nThe link works for 15 minutes. If you did not ask for it, ignore this email.`),
+  sendPasswordReset: (to, token) =>
+    sendMail(to, "Reset your Cairnway password", `Choose a new password:\n\n${link("/reset-password", token)}\n\nThe link works for one hour. If you did not ask for it, ignore this email.`),
+  sendResumeReady: (to) =>
+    sendMail(to, "Your resume review is ready", `Your resume review is ready:\n\n${baseUrl()}/resume`),
 };
-

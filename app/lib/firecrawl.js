@@ -1,52 +1,16 @@
-const fetch = require("node-fetch");
+/** Reads a public web page through Firecrawl, so this server never opens an address a visitor typed. */
+const configured = () => Boolean(process.env.FIRECRAWL_API_KEY);
 
-const BASE = "https://api.firecrawl.dev";
-
-function requireKey() {
-  const key = process.env.FIRECRAWL_API_KEY;
-  if (!key) throw new Error("FIRECRAWL_API_KEY is missing");
-  return key;
-}
-
-async function scrape(url, formats) {
-  const key = requireKey();
-  const resp = await fetch(`${BASE}/v1/scrape`, {
+async function readPage(url) {
+  const response = await fetch("https://api.firecrawl.dev/v1/scrape", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ url, formats: formats || ["markdown"] }),
+    headers: { Authorization: `Bearer ${process.env.FIRECRAWL_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ url, formats: ["markdown"] }),
+    signal: AbortSignal.timeout(25000),
   });
-  if (!resp.ok) {
-    const t = await resp.text();
-    throw new Error(`Firecrawl scrape failed: ${resp.status} ${t}`);
-  }
-  return resp.json();
+  if (!response.ok) throw new Error(`Page reader: HTTP ${response.status}`);
+  const { data = {} } = await response.json();
+  return { markdown: String(data.markdown || ""), title: String(data.metadata?.title || "") };
 }
 
-async function crawlPortfolio(url) {
-  const data = await scrape(url, ["markdown", "screenshot"]);
-  return {
-    markdown: data?.data?.markdown || data?.markdown || "",
-    screenshotUrl: data?.data?.screenshot || data?.screenshotUrl || data?.screenshot || "",
-    metadata: data?.data?.metadata || data?.metadata || {},
-  };
-}
-
-async function crawlProgramPage(url) {
-  const data = await scrape(url, ["markdown"]);
-  return { markdown: data?.data?.markdown || data?.markdown || "", metadata: data?.data?.metadata || {} };
-}
-
-async function crawlScholarshipPage(url) {
-  const data = await scrape(url, ["markdown"]);
-  return { markdown: data?.data?.markdown || data?.markdown || "", metadata: data?.data?.metadata || {} };
-}
-
-module.exports = {
-  crawlPortfolio,
-  crawlProgramPage,
-  crawlScholarshipPage,
-};
-
+module.exports = { configured, readPage };

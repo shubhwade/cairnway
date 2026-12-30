@@ -1,159 +1,135 @@
 const express = require("express");
 const { getDB } = require("../database/db");
 const { requireAuth } = require("../lib/middleware");
+const { paging, validateInput, rateLimitMiddleware } = require("../lib/security");
+const { asyncHandler } = require("../lib/errors");
+const store = require("../lib/store");
 
 const router = express.Router();
+const CATEGORIES = ["Admit Stories", "Expense Reports", "Loan Reviews", "Visa Tips", "Housing", "General"];
+const postLimit = rateLimitMiddleware(30, 15 * 60 * 1000);
+
+const PUBLIC = `id, category, country_code, university_slug, title, content, upvotes, downvotes, comments_count,
+                is_verified, is_pinned, is_anonymous, created_at`;
+const findPost = (id) => getDB().prepare("SELECT * FROM community_posts WHERE id = ?").get(Number(id));
+
+// Bring in posts written on other instances first.
+router.use(asyncHandler(async (req, res, next) => {
+  await store.pullPosts();
+  next();
+}));
+
+function readPost(body) {
+  const title = validateInput(body?.title, "string", { required: true, max: 160 });
+  const content = validateInput(body?.content, "string", { required: true, max: 8000 });
+  if (!title.valid) return { error: `Title: ${title.error}` };
+  if (!content.valid) return { error: `Post: ${content.error}` };
+  return { title: title.value, content: content.value };
+}
 
 router.get("/", (req, res) => {
-  const db = getDB();
-  const page = Math.max(1, Number(req.query.page || 1));
-  const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
-  const offset = (page - 1) * limit;
-
+  const { page, limit, offset } = paging(req.query);
   const where = [];
-  const bindings = [];
-  if (req.query.category) {
-    where.push("category = ?");
-    bindings.push(String(req.query.category));
+  const values = [];
+  for (const [param, column] of [["category", "category"], ["countryCode", "country_code"], ["universitySlug", "university_slug"]]) {
+    if (!req.query[param]) continue;
+    where.push(`${column} = ?`);
+    values.push(param === "countryCode" ? String(req.query[param]).toLowerCase() : String(req.query[param]));
   }
-  if (req.query.countryCode) {
-    where.push("country_code = ?");
-    bindings.push(String(req.query.countryCode).toLowerCase());
-  }
-  if (req.query.universitySlug) {
-    where.push("university_slug = ?");
-    bindings.push(String(req.query.universitySlug));
-  }
-  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
-
-  let order = "ORDER BY created_at DESC";
-  if (req.query.sortBy === "top") order = "ORDER BY upvotes DESC, created_at DESC";
-
-  const rows = db
-    .prepare(
-      `SELECT id, category, country_code, university_slug, title, content,
-              upvotes, downvotes, comments_count, views_count, is_verified, is_pinned, is_anonymous,
-              created_at
-       FROM community_posts
-       ${whereSql}
-       ${order}
-       LIMIT ? OFFSET ?`,
-    )
-    .all(...bindings, limit, offset);
-
-  return res.json({ ok: true, posts: rows, page });
+  const order = req.query.sortBy === "top" ? "upvotes DESC, created_at DESC" : "created_at DESC, id DESC";
+  const posts = getDB()
+    .prepare(`SELECT ${PUBLIC} FROM community_posts ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY ${order} LIMIT ? OFFSET ?`)
+    .all(...values, limit, offset);
+  return res.json({ ok: true, posts, page });
 });
 
-router.post("/", requireAuth, (req, res) => {
-  const db = getDB();
-  const p = req.body || {};
-  if (!p.category || !p.title || !p.content) return res.status(400).json({ error: "category, title, content required" });
-
-  const info = db
+router.post("/", requireAuth, postLimit, asyncHandler(async (req, res) => {
+  const post = readPost(req.body);
+  if (post.error) return res.status(400).json(post);
+  if (!CATEGORIES.includes(req.body.category)) return res.status(400).json({ error: "Choose a category" });
+  const { lastInsertRowid } = getDB()
     .prepare(
-      `INSERT INTO community_posts (user_id, category, country_code, university_slug, course_id, city, title, content, structured_data, is_anonymous)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      "INSERT INTO community_posts (user_id, category, country_code, university_slug, title, content, is_anonymous) VALUES (?, ?, ?, ?, ?, ?, ?)",
     )
     .run(
-      req.session.userId,
-      p.category,
-      (p.country_code || "").toLowerCase(),
-      p.university_slug || "",
-      p.course_id || null,
-      p.city || "",
-      p.title,
-      p.content,
-      p.structured_data ? JSON.stringify(p.structured_data) : "",
-      p.is_anonymous ? 1 : 0,
+      req.user.id, req.body.category, String(req.body.country_code || "").toLowerCase().slice(0, 20),
+      String(req.body.university_slug || "").slice(0, 200), post.title, post.content, req.body.is_anonymous ? 1 : 0,
     );
-  return res.json({ ok: true, id: Number(info.lastInsertRowid) });
-});
+  await store.pushPost(Number(lastInsertRowid));
+  return res.json({ ok: true, id: Number(lastInsertRowid) });
+}));
 
 router.get("/:id", (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const post = db.prepare("SELECT * FROM community_posts WHERE id=?").get(id);
-  if (!post) return res.status(404).json({ error: "Not found" });
-  const comments = db
-    .prepare("SELECT id, content, upvotes, is_anonymous, created_at FROM community_comments WHERE post_id=? ORDER BY created_at ASC")
-    .all(id);
-  return res.json({ ok: true, post, comments });
+  const post = db.prepare(`SELECT ${PUBLIC}, user_id FROM community_posts WHERE id = ?`).get(Number(req.params.id));
+  if (!post) return res.status(404).json({ error: "That post is gone" });
+  // Say whether it is the reader's own post; never say whose it is.
+  const { user_id: author, ...shown } = post;
+  const comments = db.prepare("SELECT id, content, created_at FROM community_comments WHERE post_id = ? ORDER BY created_at, id").all(post.id);
+  return res.json({ ok: true, post: { ...shown, mine: Boolean(req.user && author === req.user.id) }, comments });
 });
 
-router.put("/:id", requireAuth, (req, res) => {
-  const db = getDB();
-  const id = Number(req.params.id);
-  const post = db.prepare("SELECT * FROM community_posts WHERE id=?").get(id);
-  if (!post) return res.status(404).json({ error: "Not found" });
-  if (post.user_id !== req.session.userId) return res.status(403).json({ error: "Forbidden" });
+/** Loads the post and refuses unless the signed-in person wrote it. */
+function ownPost(req, res, next) {
+  const post = findPost(req.params.id);
+  if (!post) return res.status(404).json({ error: "That post is gone" });
+  if (post.user_id !== req.user.id) return res.status(403).json({ error: "You can only change your own posts" });
+  req.post = post;
+  return next();
+}
 
-  db.prepare("UPDATE community_posts SET title=?, content=?, updated_at=datetime('now') WHERE id=?").run(
-    req.body.title || post.title,
-    req.body.content || post.content,
-    id,
-  );
+router.put("/:id", requireAuth, ownPost, asyncHandler(async (req, res) => {
+  const post = readPost({ title: req.body?.title ?? req.post.title, content: req.body?.content ?? req.post.content });
+  if (post.error) return res.status(400).json(post);
+  getDB().prepare("UPDATE community_posts SET title = ?, content = ?, updated_at = datetime('now') WHERE id = ?").run(post.title, post.content, req.post.id);
+  await store.pushPost(req.post.id);
   return res.json({ ok: true });
-});
+}));
 
-router.delete("/:id", requireAuth, (req, res) => {
+router.delete("/:id", requireAuth, ownPost, asyncHandler(async (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const post = db.prepare("SELECT * FROM community_posts WHERE id=?").get(id);
-  if (!post) return res.status(404).json({ error: "Not found" });
-  if (post.user_id !== req.session.userId) return res.status(403).json({ error: "Forbidden" });
-
-  const tx = db.transaction(() => {
-    db.prepare("DELETE FROM community_comments WHERE post_id=?").run(id);
-    db.prepare("DELETE FROM community_votes WHERE post_id=?").run(id);
-    db.prepare("DELETE FROM community_posts WHERE id=?").run(id);
-  });
-  tx();
+  db.transaction(() => {
+    db.prepare("DELETE FROM community_comments WHERE post_id = ?").run(req.post.id);
+    db.prepare("DELETE FROM community_votes WHERE post_id = ?").run(req.post.id);
+    db.prepare("DELETE FROM community_posts WHERE id = ?").run(req.post.id);
+  })();
+  await store.pushPost(req.post.id);
   return res.json({ ok: true });
-});
+}));
 
-router.post("/:id/vote", requireAuth, (req, res) => {
+router.post("/:id/vote", requireAuth, asyncHandler(async (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
+  const post = findPost(req.params.id);
+  if (!post) return res.status(404).json({ error: "That post is gone" });
   const type = req.body?.type === "down" ? "down" : "up";
-  const post = db.prepare("SELECT id FROM community_posts WHERE id=?").get(id);
-  if (!post) return res.status(404).json({ error: "Not found" });
+  db.transaction(() => {
+    const before = db.prepare("SELECT type FROM community_votes WHERE post_id = ? AND user_id = ?").pluck().get(post.id, req.user.id);
+    db.prepare("DELETE FROM community_votes WHERE post_id = ? AND user_id = ?").run(post.id, req.user.id);
+    // Voting the same way twice takes the vote back.
+    if (before !== type) db.prepare("INSERT INTO community_votes (post_id, user_id, type) VALUES (?, ?, ?)").run(post.id, req.user.id, type);
+    db.prepare(
+      `UPDATE community_posts SET
+         upvotes = (SELECT COUNT(*) FROM community_votes WHERE post_id = @id AND type = 'up'),
+         downvotes = (SELECT COUNT(*) FROM community_votes WHERE post_id = @id AND type = 'down') WHERE id = @id`,
+    ).run({ id: post.id });
+  })();
+  await store.pushPost(post.id);
+  const { upvotes, downvotes } = findPost(post.id);
+  return res.json({ ok: true, upvotes, downvotes });
+}));
 
-  const tx = db.transaction(() => {
-    db.prepare("INSERT INTO community_votes (post_id, user_id, type) VALUES (?, ?, ?) ON CONFLICT(post_id, user_id) DO UPDATE SET type=excluded.type").run(
-      id,
-      req.session.userId,
-      type,
-    );
-    const up = db.prepare("SELECT COUNT(*) AS c FROM community_votes WHERE post_id=? AND type='up'").get(id).c;
-    const down = db.prepare("SELECT COUNT(*) AS c FROM community_votes WHERE post_id=? AND type='down'").get(id).c;
-    db.prepare("UPDATE community_posts SET upvotes=?, downvotes=?, updated_at=datetime('now') WHERE id=?").run(up, down, id);
-  });
-  tx();
-
-  const updated = db.prepare("SELECT upvotes, downvotes FROM community_posts WHERE id=?").get(id);
-  return res.json({ ok: true, ...updated });
-});
-
-router.post("/:id/comment", requireAuth, (req, res) => {
+router.post("/:id/comment", requireAuth, postLimit, asyncHandler(async (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const content = String(req.body?.content || "").trim();
-  if (!content) return res.status(400).json({ error: "content required" });
-  const post = db.prepare("SELECT id FROM community_posts WHERE id=?").get(id);
-  if (!post) return res.status(404).json({ error: "Not found" });
-
-  const tx = db.transaction(() => {
-    db.prepare("INSERT INTO community_comments (post_id, user_id, content, is_anonymous) VALUES (?, ?, ?, ?)").run(
-      id,
-      req.session.userId,
-      content,
-      req.body?.is_anonymous ? 1 : 0,
-    );
-    db.prepare("UPDATE community_posts SET comments_count = comments_count + 1, updated_at=datetime('now') WHERE id=?").run(id);
-  });
-  tx();
+  const post = findPost(req.params.id);
+  if (!post) return res.status(404).json({ error: "That post is gone" });
+  const content = validateInput(req.body?.content, "string", { required: true, max: 2000 });
+  if (!content.valid) return res.status(400).json({ error: `Reply: ${content.error}` });
+  db.transaction(() => {
+    db.prepare("INSERT INTO community_comments (post_id, user_id, content, is_anonymous) VALUES (?, ?, ?, ?)").run(post.id, req.user.id, content.value, req.body.is_anonymous ? 1 : 0);
+    db.prepare("UPDATE community_posts SET comments_count = (SELECT COUNT(*) FROM community_comments WHERE post_id = @id) WHERE id = @id").run({ id: post.id });
+  })();
+  await store.pushPost(post.id);
   return res.json({ ok: true });
-});
+}));
 
 module.exports = router;
-

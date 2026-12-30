@@ -1,190 +1,121 @@
 const express = require("express");
 const { getDB } = require("../database/db");
 const { requireAuth } = require("../lib/middleware");
+const { paging, likePattern, boundedNumber } = require("../lib/security");
+const { asyncHandler } = require("../lib/errors");
+const store = require("../lib/store");
 
 const router = express.Router();
 
+const SORTS = {
+  graduates: "c.graduates_count DESC, c.id",
+  cost: "c.coa_total_local ASC NULLS LAST, c.id",
+  salary: "c.median_starting_salary_local DESC NULLS LAST, c.id",
+};
+const FROM = `FROM courses c JOIN universities u ON u.id = c.university_id JOIN countries co ON co.id = u.country_id`;
+
+function filters(query) {
+  const where = [];
+  const values = [];
+  const push = (sql, ...bound) => {
+    where.push(sql);
+    values.push(...bound);
+  };
+  // Every word must match the course or the university, so "computer carnegie" works.
+  for (const word of String(query.search || "").trim().slice(0, 100).split(/\s+/).filter(Boolean).slice(0, 6)) {
+    push("(c.name LIKE ? ESCAPE '\\' OR u.name LIKE ? ESCAPE '\\')", likePattern(word), likePattern(word));
+  }
+  if (query.country) push("co.code = ?", String(query.country).toLowerCase());
+  if (query.degree) push("c.degree = ?", String(query.degree));
+  if (["1", "true"].includes(query.stemOnly)) push("c.stem_designated = 1");
+  if (query.tuitionMaxINR) push("c.coa_total_inr <= ?", boundedNumber(query.tuitionMaxINR, 1e9, 0, 1e9));
+  return { where: where.length ? `WHERE ${where.join(" AND ")}` : "", values };
+}
+
 router.get("/", (req, res) => {
   const db = getDB();
-  const page = Math.max(1, Number(req.query.page || 1));
-  const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
-  const offset = (page - 1) * limit;
-
-  const where = [];
-  const bindings = [];
-
-  if (req.query.degree) {
-    where.push("c.degree = ?");
-    bindings.push(String(req.query.degree));
-  }
-  if (req.query.country) {
-    where.push("co.code = ?");
-    bindings.push(String(req.query.country).toLowerCase());
-  }
-  if (req.query.stemOnly === "1" || req.query.stemOnly === "true") {
-    where.push("c.stem_designated = 1");
-  }
-  if (req.query.taAvailable === "1" || req.query.taAvailable === "true") {
-    where.push("c.ta_positions_available > 0");
-  }
-  if (req.query.tuitionMaxINR) {
-    where.push("c.coa_total_inr <= ?");
-    bindings.push(Number(req.query.tuitionMaxINR));
-  }
-  if (req.query.placementMin) {
-    where.push("c.placement_rate_percent >= ?");
-    bindings.push(Number(req.query.placementMin));
-  }
-
-  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
-
-  const baseSql = `
-    FROM courses c
-    JOIN universities u ON u.id = c.university_id
-    JOIN countries co ON co.id = u.country_id
-    ${whereSql}
-  `;
-
-  const total = db.prepare(`SELECT COUNT(*) AS c ${baseSql}`).get(...bindings).c;
-
-  let sortSql = "ORDER BY c.coa_total_inr ASC";
-  const sortBy = String(req.query.sortBy || "");
-  if (sortBy === "placement") sortSql = "ORDER BY c.placement_rate_percent DESC";
-  if (sortBy === "salary") sortSql = "ORDER BY c.median_starting_salary_local DESC";
-
-  const rows = db
+  const { page, limit, offset } = paging(req.query);
+  const { where, values } = filters(req.query);
+  const order = Object.hasOwn(SORTS, req.query.sortBy) ? SORTS[req.query.sortBy] : SORTS.graduates;
+  const total = db.prepare(`SELECT COUNT(*) ${FROM} ${where}`).pluck().get(...values);
+  const courses = db
     .prepare(
-      `SELECT c.*, u.name AS university_name, u.slug AS university_slug, co.code AS country_code, co.flag_emoji
-       ${baseSql}
-       ${sortSql}
-       LIMIT ? OFFSET ?`,
+      `SELECT c.id, c.name, c.degree, c.cip_code, c.graduates_count, c.stem_designated, c.coa_total_local, c.coa_total_inr,
+              c.median_starting_salary_local, c.median_salary_4yr_local,
+              u.name AS university_name, u.slug AS university_slug, u.city, u.state_province,
+              co.code AS country_code, co.flag_emoji, co.currency
+       ${FROM} ${where} ORDER BY ${order} LIMIT ? OFFSET ?`,
     )
-    .all(...bindings, limit, offset);
-
-  const pages = Math.ceil(total / limit) || 1;
-  return res.json({ ok: true, courses: rows, total, page, pages });
+    .all(...values, limit, offset);
+  return res.json({ ok: true, courses, total, page, pages: Math.ceil(total / limit) || 1 });
 });
+
+const findCourse = (id) => getDB().prepare("SELECT id FROM courses WHERE id = ?").get(Number(id));
 
 router.get("/:id", (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const row = db
+  const course = db
     .prepare(
-      `SELECT c.*, u.name AS university_name, u.slug AS university_slug, u.city, u.state_province,
-              co.code AS country_code, co.name AS country_name, co.currency, co.exchange_rate_to_inr
-       FROM courses c
-       JOIN universities u ON u.id = c.university_id
-       JOIN countries co ON co.id = u.country_id
-       WHERE c.id = ?`,
+      `SELECT c.*, u.name AS university_name, u.slug AS university_slug, u.city, u.state_province, u.website,
+              u.undergrad_admission_rate, co.code AS country_code, co.name AS country_name, co.currency, co.exchange_rate_to_inr
+       ${FROM} WHERE c.id = ?`,
     )
-    .get(id);
-  if (!row) return res.status(404).json({ error: "Not found" });
-  return res.json({ ok: true, course: row });
+    .get(Number(req.params.id));
+  if (!course) return res.status(404).json({ error: "We could not find that course" });
+  const saved = Boolean(req.user && db.prepare("SELECT 1 FROM saved_courses WHERE user_id = ? AND course_id = ?").get(req.user.id, course.id));
+  return res.json({ ok: true, course, saved });
 });
 
-router.get("/:id/crowdsourced", (req, res) => {
-  const db = getDB();
+router.get("/:id/crowdsourced", asyncHandler(async (req, res) => {
   const id = Number(req.params.id);
-  const rows = db
+  if (!findCourse(id)) return res.status(404).json({ error: "Not found" });
+  await store.pullOutcomes(id);
+  const dataPoints = getDB()
     .prepare(
-      `SELECT gpa_forty, gpa_percent, gre_total, gre_verbal, gre_quant, gmat_total, ielts_score, toefl_score,
-              work_exp_years, bachelors_institution_tier, bachelors_field,
-              has_research, research_papers_count, internships_count, projects_count,
-              result, result_date, admit_with_scholarship, scholarship_amount_local, scholarship_type,
-              took_loan, loan_amount_lakhs, loan_bank_name, loan_interest_rate,
-              got_internship, internship_company, got_job_offer, first_job_title, first_job_company, first_job_salary_local,
-              verified, submitted_at
-       FROM crowdsourced_data_points WHERE course_id = ?
-       ORDER BY submitted_at DESC LIMIT 200`,
+      `SELECT gpa_forty, gre_total, ielts_score, work_exp_years, result, semester_applied, verified, submitted_at
+       FROM crowdsourced_data_points WHERE course_id = ? ORDER BY submitted_at DESC LIMIT 200`,
     )
     .all(id);
-  return res.json({ ok: true, dataPoints: rows });
-});
+  return res.json({ ok: true, dataPoints });
+}));
 
-router.post("/:id/crowdsource", requireAuth, (req, res) => {
+router.post("/:id/crowdsource", requireAuth, asyncHandler(async (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const exists = db.prepare("SELECT id FROM courses WHERE id=?").get(id);
-  if (!exists) return res.status(404).json({ error: "Not found" });
-
-  const payload = req.body || {};
-  const cols = [
-    "course_id",
-    "submitted_by_user_id",
-    "gpa_forty",
-    "gpa_percent",
-    "gre_total",
-    "gre_verbal",
-    "gre_quant",
-    "gmat_total",
-    "ielts_score",
-    "toefl_score",
-    "work_exp_years",
-    "bachelors_institution_tier",
-    "bachelors_field",
-    "has_research",
-    "research_papers_count",
-    "has_publications",
-    "internships_count",
-    "projects_count",
-    "india_city",
-    "application_round",
-    "semester_applied",
-    "result",
-    "result_date",
-    "admit_with_scholarship",
-    "scholarship_amount_local",
-    "scholarship_type",
-    "took_loan",
-    "loan_amount_lakhs",
-    "loan_bank_name",
-    "loan_interest_rate",
-    "collateral_used",
-    "collateral_type",
-    "got_internship",
-    "internship_company",
-    "internship_compensation_local",
-    "got_job_offer",
-    "employed_within_3_months",
-    "first_job_title",
-    "first_job_company",
-    "first_job_salary_local",
-    "current_country_of_work",
-    "verified",
-  ];
-
-  const insert = db.prepare(
-    `INSERT INTO crowdsourced_data_points (${cols.join(",")})
-     VALUES (${cols.map((c) => `@${c}`).join(",")})`,
-  );
-
-  insert.run({
-    course_id: id,
-    submitted_by_user_id: req.session.userId,
-    ...cols.reduce((acc, c) => {
-      if (c === "course_id" || c === "submitted_by_user_id") return acc;
-      acc[c] = payload[c] ?? null;
-      return acc;
-    }, {}),
-  });
-
+  const course = findCourse(req.params.id);
+  if (!course) return res.status(404).json({ error: "Not found" });
+  const body = req.body || {};
+  const result = String(body.result || "").toLowerCase();
+  if (!["admit", "reject", "waitlist"].includes(result)) return res.status(400).json({ error: "Choose admit, reject or waitlist" });
+  await store.pullOutcomes(course.id);
+  // One report per person and course, and it always starts unverified.
+  const row = db.transaction(() => {
+    const old = db.prepare("SELECT id FROM crowdsourced_data_points WHERE course_id = ? AND submitted_by_user_id = ?").pluck().get(course.id, req.user.id);
+    if (old) db.prepare("DELETE FROM crowdsourced_data_points WHERE id = ?").run(old);
+    const info = db
+      .prepare(
+        `INSERT INTO crowdsourced_data_points
+           (id, course_id, submitted_by_user_id, gpa_forty, gre_total, ielts_score, work_exp_years, result, semester_applied, verified)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
+      )
+      .run(
+        old ?? null, course.id, req.user.id,
+        boundedNumber(body.gpa_forty, null, 0, 4), boundedNumber(body.gre_total, null, 260, 340),
+        boundedNumber(body.ielts_score, null, 0, 9), boundedNumber(body.work_exp_years, null, 0, 50),
+        result, String(body.semester_applied || "").slice(0, 40),
+      );
+    return db.prepare("SELECT * FROM crowdsourced_data_points WHERE id = ?").get(info.lastInsertRowid);
+  })();
+  await store.pushOutcome(row);
   return res.json({ ok: true });
-});
+}));
 
 router.post("/:id/save", requireAuth, (req, res) => {
   const db = getDB();
-  const id = Number(req.params.id);
-  const exists = db.prepare("SELECT id FROM courses WHERE id=?").get(id);
-  if (!exists) return res.status(404).json({ error: "Not found" });
-
-  const existing = db.prepare("SELECT id FROM saved_courses WHERE user_id=? AND course_id=?").get(req.session.userId, id);
-  if (existing) {
-    db.prepare("DELETE FROM saved_courses WHERE user_id=? AND course_id=?").run(req.session.userId, id);
-    return res.json({ ok: true, saved: false });
-  }
-  db.prepare("INSERT INTO saved_courses (user_id, course_id) VALUES (?, ?)").run(req.session.userId, id);
-  return res.json({ ok: true, saved: true });
+  const course = findCourse(req.params.id);
+  if (!course) return res.status(404).json({ error: "Not found" });
+  const removed = db.prepare("DELETE FROM saved_courses WHERE user_id = ? AND course_id = ?").run(req.user.id, course.id).changes;
+  if (!removed) db.prepare("INSERT INTO saved_courses (user_id, course_id) VALUES (?, ?)").run(req.user.id, course.id);
+  return res.json({ ok: true, saved: !removed });
 });
 
 module.exports = router;
-

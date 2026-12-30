@@ -1,76 +1,57 @@
 const express = require("express");
 const { getDB } = require("../database/db");
-const { updateCountryLivingCosts } = require("../lib/numbeo");
+const { refreshRates } = require("../lib/forex");
+const { asyncHandler } = require("../lib/errors");
 
 const router = express.Router();
 
+const withRules = (row) => ({
+  ...row,
+  rules: JSON.parse(row.rules),
+  living_month_inr: Math.round((row.living_cost_year_local * row.exchange_rate_to_inr) / 12),
+});
+const find = (code) => getDB().prepare("SELECT * FROM countries WHERE code = ?").get(String(code).toLowerCase());
+
 router.get("/", (req, res) => {
-  const db = getDB();
-  const rows = db
-    .prepare(
-      `SELECT code, name, continent, currency, currency_symbol, flag_emoji,
-              exchange_rate_to_inr, exchange_rate_updated_at,
-              post_study_work_months, safety_rating_out_of_10,
-              avg_rent_shared_1bhk, avg_groceries_monthly, avg_transport_monthly,
-              living_cost_updated_at
-       FROM countries ORDER BY name`,
-    )
-    .all();
-  return res.json({ ok: true, countries: rows });
+  const countries = getDB().prepare("SELECT * FROM countries ORDER BY name").all().map(withRules);
+  return res.json({ ok: true, countries });
 });
 
 router.get("/compare", (req, res) => {
-  const db = getDB();
-  const codes = String(req.query.codes || "")
-    .split(",")
-    .map((c) => c.trim().toLowerCase())
-    .filter(Boolean)
-    .slice(0, 3);
-  if (!codes.length) return res.status(400).json({ error: "codes required" });
-
-  const q = `SELECT * FROM countries WHERE code IN (${codes.map(() => "?").join(",")})`;
-  const rows = db.prepare(q).all(...codes);
-  return res.json({ ok: true, countries: rows });
+  const codes = String(req.query.codes || "").toLowerCase().split(",").map((c) => c.trim()).filter(Boolean).slice(0, 3);
+  const countries = codes.map(find).filter(Boolean).map(withRules);
+  if (!countries.length) return res.status(400).json({ error: "Choose up to three countries" });
+  return res.json({ ok: true, countries });
 });
+
+router.post("/refresh-rates", asyncHandler(async (req, res) => {
+  const date = await refreshRates().catch((err) => {
+    console.warn("Using saved exchange rates:", err.message);
+    return null;
+  });
+  return res.json({ ok: true, updated: Boolean(date) });
+}));
 
 router.get("/:code", (req, res) => {
-  const db = getDB();
-  const code = String(req.params.code || "").toLowerCase();
-  const row = db.prepare("SELECT * FROM countries WHERE code = ?").get(code);
-  if (!row) return res.status(404).json({ error: "Not found" });
-  return res.json({ ok: true, country: row });
-});
-
-router.get("/:code/living-costs", async (req, res) => {
-  const code = String(req.params.code || "").toLowerCase();
-  const updated = await updateCountryLivingCosts(code);
-  return res.json({ ok: true, ...updated });
-});
-
-router.get("/:code/jobs", (req, res) => {
-  const db = getDB();
-  const code = String(req.params.code || "").toLowerCase();
-  const row = db.prepare("SELECT tech_job_market_rating, top_cities_for_jobs, top_companies_hiring FROM countries WHERE code=?").get(code);
-  if (!row) return res.status(404).json({ error: "Not found" });
-  return res.json({ ok: true, jobs: row });
-});
-
-router.get("/:code/banks", (req, res) => {
-  const db = getDB();
-  const code = String(req.params.code || "").toLowerCase();
-  const row = db.prepare("SELECT recommended_banks, banking_setup_docs, remittance_services FROM countries WHERE code=?").get(code);
-  if (!row) return res.status(404).json({ error: "Not found" });
-  return res.json({ ok: true, banks: row });
+  const row = find(req.params.code);
+  if (!row) return res.status(404).json({ error: "We do not cover that country yet" });
+  return res.json({ ok: true, country: withRules(row) });
 });
 
 router.get("/:code/earning", (req, res) => {
-  const db = getDB();
-  const code = String(req.params.code || "").toLowerCase();
-  const countryId = db.prepare("SELECT id FROM countries WHERE code=?").pluck().get(code);
-  if (!countryId) return res.status(404).json({ error: "Not found" });
-  const rows = db.prepare("SELECT * FROM earning_resources WHERE country_id=? ORDER BY category").all(countryId);
-  return res.json({ ok: true, earning: rows });
+  const row = find(req.params.code);
+  if (!row) return res.status(404).json({ error: "We do not cover that country yet" });
+  const { rules } = withRules(row);
+  return res.json({ ok: true, country: { code: row.code, name: row.name, flag_emoji: row.flag_emoji, currency: row.currency }, work: rules.work_hours, afterStudy: rules.post_study_months, options: EARNING });
 });
 
-module.exports = router;
+// General routes, the same in every country. The country's own legal limit is shown beside them.
+const EARNING = [
+  { title: "Campus jobs", kind: "Part-time", detail: "Library, labs, dining and offices. They usually suit class hours best.", first: "Search your university's student jobs portal in your first week." },
+  { title: "Teaching or research assistant", kind: "Academic", detail: "Paid work for a professor or department, sometimes with a fee waiver.", first: "Email professors whose work matches yours, with a short resume, before term starts." },
+  { title: "Internships", kind: "Career", detail: "Often part of the course. Some countries need extra permission first.", first: "Ask the international office what your visa needs before you accept." },
+  { title: "Off-campus part-time work", kind: "Part-time", detail: "Retail, hospitality and delivery. Rules differ sharply by country and visa.", first: "Check that your visa allows off-campus work, and the weekly limit." },
+  { title: "Tutoring", kind: "Skills", detail: "Your own subject or a language. Self-employment is not allowed on many student visas.", first: "Start with your university's paid tutoring centre, which counts as employment." },
+];
 
+module.exports = router;

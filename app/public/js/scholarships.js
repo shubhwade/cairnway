@@ -1,60 +1,54 @@
-(() => {
-  const { fetchAPI, skeleton, formatINR, showToast } = window.AbroadReady;
-  const grid = document.getElementById("grid");
+import { $, $$, api, countries, countryName, draw, empty, failed, html, loading, me, on, post, query, run, toast, webLink } from "./core.js";
 
-  function card(s) {
-    const val = s.total_value_inr || s.amount_inr || 0;
-    return `
-      <div class="card pad">
-        <div class="row" style="justify-content:space-between;align-items:flex-start">
-          <div>
-            <div class="h3">${s.name}</div>
-            <div class="caption muted">${s.provider || ""}</div>
-          </div>
-          <span class="badge success">${formatINR(val)}</span>
-        </div>
-        <div class="spacer"></div>
-        <div class="caption muted">Deadline: ${s.deadline || (s.deadline_month ? `${s.deadline_month}/${s.deadline_day}` : "varies")}</div>
-        <div class="spacer"></div>
-        <div class="row wrap">
-          <a class="btn sm" href="${s.application_url || "#"}" target="_blank" rel="noreferrer">Apply</a>
-          <button class="btn sm" data-save="${s.id}" type="button">Save</button>
-        </div>
-      </div>
-    `;
+let view = ["matched", "saved"].includes(query("view")) ? query("view") : "all";
+let list = [];
+const form = $("#filters");
+
+const row = (s) => html`<li><div><h3><a href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">${s.name}</a></h3>
+  <p>${s.provider}${s.target_countries ? `, for ${s.target_countries.split(",").map((c) => countryName(list, c)).join(", ")}` : ""}${s.target_degrees ? `, ${s.target_degrees.split(",").join(", ")}` : ""}</p>${s.open_to && !s.reasons ? html`<p class="tags"><span class="tag Moderate">${s.open_to}</span></p>` : ""}${s.reasons ? html`<p class="tags">${s.reasons.map((r) => html`<span class="tag ${r === s.open_to ? "Moderate" : ""}">${r}</span>`)}</p>` : ""}</div>
+  <div class="acts"><button class="btn line small" type="button" data-save="${s.id}" aria-pressed="${s.saved}">${s.saved ? "Saved" : "Save"}</button><a class="btn ink small" href="${webLink(s.application_url)}" target="_blank" rel="noreferrer">Provider's page</a></div></li>`;
+
+async function show() {
+  for (const tab of $$("[data-view]")) tab.setAttribute("aria-selected", tab.dataset.view === view);
+  form.hidden = view === "matched";
+  if (view !== "all" && !(await me())) {
+    $("#count").textContent = "";
+    return draw($("#list"), empty("Sign in first", "Matches and saved awards belong to your account.", ["Sign in", `/login?next=${encodeURIComponent(`/scholarships?view=${view}`)}`]));
   }
-
-  async function load() {
-    const c = document.getElementById("qCountry").value.trim();
-    const d = document.getElementById("qDegree").value.trim();
-    const f = document.getElementById("qField").value.trim();
-    grid.innerHTML = skeleton(6).join("");
-    const data = await fetchAPI(`/api/scholarships?country=${encodeURIComponent(c)}&degree=${encodeURIComponent(d)}&field=${encodeURIComponent(f)}&limit=30`);
-    grid.innerHTML = (data.scholarships || []).map(card).join("") || `<div class="caption muted">No results.</div>`;
+  loading($("#list"), 4);
+  if (view === "matched") {
+    const { matched } = await api("/api/scholarships/matched");
+    $("#count").textContent = `${matched.length} fit the countries and degree in your profile`;
+    return draw($("#list"), matched.length ? html`${matched.map(row)}` : empty("No matches", "Check your target countries and degree.", ["Edit profile", "/profile#targets"]));
   }
-
-  document.getElementById("apply").addEventListener("click", () => load().catch((e) => showToast(e.message, "error")));
-  document.getElementById("matchBtn").addEventListener("click", async () => {
-    grid.innerHTML = skeleton(6).join("");
-    try {
-      const data = await fetchAPI("/api/scholarships/matched");
-      grid.innerHTML = (data.matched || []).map(card).join("") || `<div class="caption muted">No matches.</div>`;
-    } catch (e) {
-      showToast(e.message || "Match failed", "error");
-    }
-  });
-
-  grid.addEventListener("click", async (e) => {
-    const btn = e.target.closest("button[data-save]");
-    if (!btn) return;
-    try {
-      const r = await fetchAPI(`/api/scholarships/${btn.dataset.save}/save`, { method: "POST" });
-      showToast(r.saved ? "Saved" : "Unsaved", "success");
-    } catch (err) {
-      showToast(err.message || "Save failed", "error");
-    }
-  });
-
-  document.addEventListener("DOMContentLoaded", () => load().catch((e) => showToast(e.message, "error")));
-})();
-
+  const params = new URLSearchParams([...new FormData(form)].filter(([, v]) => v));
+  params.set("limit", "50");
+  if (view === "saved") params.set("saved", "1");
+  const { scholarships, total } = await api(`/api/scholarships?${params}`);
+  $("#count").textContent = `${total} award${total === 1 ? "" : "s"}`;
+  return draw($("#list"), scholarships.length ? html`${scholarships.map(row)}` : empty(view === "saved" ? "Nothing saved" : "Nothing matches", view === "saved" ? "Save an award to keep it here." : "Try fewer filters."));
+}
+const refresh = () => show().catch((err) => failed($("#list"), err));
+on("click", "[data-view]", (el) => {
+  view = el.dataset.view;
+  history.replaceState(null, "", `?view=${view}`);
+  refresh();
+});
+on("click", "[data-save]", (el) => run(el, async () => {
+  const { saved } = await post(`/api/scholarships/${el.dataset.save}/save`);
+  el.setAttribute("aria-pressed", saved);
+  el.textContent = saved ? "Saved" : "Save";
+  toast(saved ? "Saved" : "Removed from saved");
+}));
+let timer;
+form.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(refresh, 250);
+});
+form.addEventListener("submit", (e) => e.preventDefault());
+countries().catch(() => []).then((found) => {
+  list = found;
+  $("[name=country]").insertAdjacentHTML("beforeend", String(html`${list.map((c) => html`<option value="${c.code}">${c.name}</option>`)}`));
+  $("[name=search]").value = query("search");
+  refresh();
+});

@@ -18,9 +18,12 @@ const COURSE_SQL = `
   JOIN countries co ON co.id = u.country_id
   WHERE c.id = ?`;
 
+// Sentence case, but GRE and GMAT stay in capitals.
+const inSentence = (factor) => (/^[A-Z]{2}/.test(factor) ? factor : factor[0].toLowerCase() + factor.slice(1));
+
 function plainNarrative(course, result) {
-  const helps = result.strengths.slice(0, 2).map((s) => s.factor.toLowerCase()).join(" and ");
-  const gaps = result.gaps.slice(0, 2).map((s) => s.factor.toLowerCase()).join(" and ");
+  const helps = result.strengths.slice(0, 2).map((s) => inSentence(s.factor)).join(" and ");
+  const gaps = result.gaps.slice(0, 2).map((s) => inSentence(s.factor)).join(" and ");
   return [
     `${course.name} at ${course.university_name} comes out as ${result.category.toLowerCase()} at about ${Math.round(result.probability * 100)}%.`,
     helps ? `What helps most: ${helps}.` : "",
@@ -110,7 +113,7 @@ async function runPrediction(userId, courseId, { resumeId = null, withAi = true 
     courseId,
     course_name: course.name,
     university_name: course.university_name,
-    finalProbability: result.probability,
+    university_slug: course.university_slug,
     ...result,
     funding,
     narrative,

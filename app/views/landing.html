@@ -3,305 +3,158 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AbroadReady - Admissions and finance planning</title>
-    <meta
-      name="description"
-      content="Admissions, scholarship, budget, and loan planning for Indian students applying abroad."
-    />
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'GA_MEASUREMENT_ID');
-    </script>
+    <title>Cairnway: plan your study abroad</title>
+    <meta name="description" content="Cairnway helps Indian students score their profile, estimate admits, match scholarships and work out the real cost of a loan before applying abroad." />
+    <meta property="og:title" content="Cairnway" />
+    <meta property="og:description" content="Admissions, scholarship, budget and loan planning for Indian students applying abroad." />
+    <meta name="theme-color" content="#ffd23f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/landing.css" />
   </head>
   <body>
-    <header class="site-header">
-      <nav class="nav shell" aria-label="Primary">
-        <a class="brand" href="/" aria-label="AbroadReady home">
-          <span class="brand__icon" aria-hidden="true">
-            <span></span>
-          </span>
-          <span>AbroadReady</span>
-        </a>
+    <a class="skip" href="#main">Skip to content</a>
 
-        <button class="nav__toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <div class="nav__links" data-nav-links>
+    <header class="top">
+      <nav class="wrap nav" aria-label="Primary">
+        <a class="brand" href="/" aria-label="Cairnway home"><img src="/favicon.svg" alt="" width="36" height="36" />Cairnway</a>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+        <div class="links" id="links">
           <a href="#features">Features</a>
           <a href="#workflow">Workflow</a>
           <a href="#why">Why us?</a>
           <a href="#faq">FAQ</a>
+          <a class="login" href="/login">Login</a>
         </div>
-
-        <div class="nav__actions">
-          <a class="link-btn" href="/login">Login</a>
-          <a class="btn btn--dark" href="/register">Get Started</a>
-        </div>
+        <a class="btn ink small" href="/register">Get started</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="shell hero__grid">
-          <div class="hero__copy">
-            <div class="rating-pill">
-              <span>Admissions planning with data, not guesswork</span>
-            </div>
-            <h1>Plan your study-abroad decision without getting stuck.</h1>
-            <p class="hero__lead">
-              AbroadReady helps Indian students score profiles, compare universities, predict admits, match
-              scholarships, and understand the true cost of loans before applying.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--dark btn--lg" href="/register">Start free</a>
-              <a class="btn btn--light btn--lg" href="/login">Sign in</a>
-              <a class="btn btn--google btn--lg" href="/auth/google">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
-                  <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
-                  <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
-                  <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
-                </svg>
-                Continue with Google
-              </a>
-            </div>
-            <div class="hero__proof">
-              <span>No credit card</span>
-              <span>Fast onboarding</span>
-              <span>Private workspace</span>
-            </div>
+    <main id="main">
+      <section class="hero" aria-labelledby="h1">
+        <svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMax slice" id="scene" role="img" aria-label="A stack of balanced stones on a mountain trail. Each stone is one part of your plan: profile, resume, admits, scholarships, loan and shortlist.">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" /><stop offset=".75" stop-color="#ffe795" /></linearGradient>
+            <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b93b" /><stop offset="1" stop-color="#f9cd63" /></linearGradient>
+            <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9803a" /><stop offset="1" stop-color="#e0a04b" /></linearGradient>
+            <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d4a4c" /><stop offset="1" stop-color="#8a6048" /></linearGradient>
+          </defs>
+          <rect width="1440" height="820" fill="url(#sky)" />
+          <circle class="sun" cx="1085" cy="250" r="190" fill="#fff3c4" />
+          <g transform="translate(1130 0)"><g class="cloud c1" fill="#fff8dd"><path d="M90 150c8-26 44-32 60-12 14-20 52-16 58 10 24-4 40 8 42 22H60c0-12 12-22 30-20z" /></g></g>
+          <g class="cloud c2" fill="#fff8dd"><path d="M640 96c6-18 32-22 44-8 12-14 38-10 42 8 18-2 28 6 30 16H618c0-10 8-18 22-16z" /></g>
+          <g data-depth="8"><path fill="url(#r1)" d="M-60 820V520c90-30 130-90 210-104 70-12 100 50 170 40 90-14 120-130 210-138 80-6 110 92 190 96 90 4 130-70 210-74 90-4 130 84 210 82 90-2 150-94 230-90 70 4 100 60 130 70v418z" /></g>
+          <g data-depth="16"><path fill="url(#r2)" d="M-60 820V610c80 0 120-60 210-64 90-2 130 58 220 52 100-8 140-100 240-98 90 2 120 76 210 82 100 6 150-58 250-60 110 0 160 62 240 60 80 0 130-30 190-34v272z" /></g>
+          <g data-depth="26">
+            <path fill="url(#r3)" d="M-80 820V690c120-8 190-66 310-62 130 4 180 66 310 62 120-4 170-60 280-56 140 6 190 40 330 36 140-2 240-46 370-40v190z" />
+            <path class="trail" fill="none" stroke="#ffe795" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" d="M-40 790C120 742 190 700 330 712s190 62 330 40 170-62 330-34" />
+          </g>
+          <g data-depth="36">
+            <path fill="#1b2430" d="M-80 820v-44c200-20 420 14 640-6 180-16 270-62 440-62 200 0 330 40 520 28v84z" />
+            <g class="cairn" id="cairn"></g>
+          </g>
+        </svg>
+        <div class="wrap copy">
+          <h1 id="h1">Plan your study abroad, one solid step at a time.</h1>
+          <p>Cairnway helps Indian students score a profile, compare universities, estimate admits, match scholarships and see the true cost of a loan before applying.</p>
+          <div class="row">
+            <a class="btn ink" href="/register">Start free</a>
+            <a class="btn paper" href="/login">Sign in</a>
+            <a class="btn paper" href="/auth/google" id="google" hidden>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4" /><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853" /><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05" /><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335" /></svg>
+              Continue with Google
+            </a>
           </div>
-
-          <div class="hero__visual" aria-label="Admissions dashboard preview">
-            <div class="bee-card">
-              <div class="bee-card__top">
-                <div class="bee-face" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                </div>
-                <div>
-                  <strong>Readiness API</strong>
-                  <small>Live profile analysis</small>
-                </div>
-              </div>
-              <pre><code>POST /predict-admit
-{
-  "country": "US",
-  "program": "MS CS",
-  "gre_quant": 165,
-  "budget_lakhs": 58
-}</code></pre>
-              <div class="score-row">
-                <span>Profile score</span>
-                <strong>82%</strong>
-              </div>
-              <div class="meter"><span style="width:82%"></span></div>
-              <div class="mini-grid">
-                <div>
-                  <strong>14</strong>
-                  <span>Scholarships</span>
-                </div>
-                <div>
-                  <strong>6</strong>
-                  <span>Safe picks</span>
-                </div>
-                <div>
-                  <strong>₹42L</strong>
-                  <span>Loan gap</span>
-                </div>
-              </div>
-            </div>
-            <div class="floating-tag floating-tag--one">Admit odds ready</div>
-            <div class="floating-tag floating-tag--two">Budget risk low</div>
-          </div>
+          <p class="proof">No credit card. Fast onboarding. Private workspace.</p>
         </div>
       </section>
 
-      <div class="ticker">
-        <div class="ticker__inner">
-          <span>Harvard University</span>
-          <span>Stanford University</span>
-          <span>MIT</span>
-          <span>Oxford University</span>
-          <span>Cambridge University</span>
-          <span>Yale University</span>
-          <span>Princeton University</span>
-          <span>Caltech</span>
-          <span>UCLA</span>
-          <span>Georgia Tech</span>
-          <!-- Duplicate for seamless loop -->
-          <span>Harvard University</span>
-          <span>Stanford University</span>
-          <span>MIT</span>
-          <span>Oxford University</span>
-          <span>Cambridge University</span>
-          <span>Yale University</span>
-          <span>Princeton University</span>
-          <span>Caltech</span>
-          <span>UCLA</span>
-          <span>Georgia Tech</span>
-        </div>
-      </div>
+      <section class="ticker" aria-label="Some of the universities in the catalogue"><div id="ticker"></div></section>
 
-      <section id="features" class="section section--cream">
-        <div class="shell">
-          <div class="section__head">
-            <span class="eyebrow">Everything in one place</span>
-            <h2>Built like a developer tool, shaped for applicants.</h2>
-            <p>
-              Every page is designed to move a student from uncertainty to a defensible shortlist, budget, and
-              application plan.
-            </p>
-          </div>
-
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="icon">AI</div>
-              <h3>Resume intelligence</h3>
-              <p>Upload a resume and get profile gaps, ATS signals, and specific next actions.</p>
-            </article>
-            <article class="feature-card">
-              <div class="icon">%</div>
-              <h3>Admit prediction</h3>
-              <p>Estimate chances for courses using academics, tests, projects, work, and budget fit.</p>
-            </article>
-            <article class="feature-card">
-              <div class="icon">₹</div>
-              <h3>Loan planning</h3>
-              <p>Understand repayment, break-even salary, and monthly risk before committing.</p>
-            </article>
-            <article class="feature-card">
-              <div class="icon">↗</div>
-              <h3>Shortlist workflow</h3>
-              <p>Compare universities, deadlines, scholarships, living costs, and decision notes.</p>
-            </article>
-            <article class="feature-card">
-              <div class="icon">★</div>
-              <h3>Scholarship matching</h3>
-              <p>Rank awards by eligibility, deadline pressure, and practical application fit.</p>
-            </article>
-            <article class="feature-card">
-              <div class="icon">{ }</div>
-              <h3>Clean data layer</h3>
-              <p>Fast API-backed pages with predictable filters, tables, and saved student data.</p>
-            </article>
-          </div>
+      <section id="features" class="band">
+        <div class="wrap">
+          <h2>Six stones, one plan that holds.</h2>
+          <p class="lead">Hikers stack a cairn so the next person can find the way. Each part of Cairnway adds one stone to yours.</p>
+          <div class="six" id="six"></div>
         </div>
       </section>
 
-      <section id="workflow" class="section">
-        <div class="shell split">
+      <section class="band loan" aria-labelledby="loan-h">
+        <div class="wrap two">
           <div>
-            <span class="eyebrow">How it works</span>
-            <h2>From profile to decision plan in minutes.</h2>
-            <p class="section-copy">
-              The flow is intentionally simple: answer the important questions once, then use them everywhere:
-              predictions, scholarships, budgets, and country comparisons.
-            </p>
-            <a class="btn btn--dark" href="/register">Build my profile</a>
+            <h2 id="loan-h">See the loan before you sign it.</h2>
+            <p class="lead">Interest keeps building while you study. Move the sliders to see what that does to your monthly payment.</p>
+            <form id="calc" autocomplete="off">
+              <label for="amt">Loan amount <output id="amt-o"></output></label>
+              <input id="amt" type="range" min="5" max="100" step="1" value="40" />
+              <label for="rate">Interest rate <output id="rate-o"></output></label>
+              <input id="rate" type="range" min="7" max="16" step="0.25" value="10.5" />
+              <label for="years">Repay over <output id="years-o"></output></label>
+              <input id="years" type="range" min="3" max="15" step="1" value="10" />
+              <label for="grace">Months before repayment starts <output id="grace-o"></output></label>
+              <input id="grace" type="range" min="0" max="36" step="1" value="30" />
+            </form>
           </div>
-          <div class="steps-card">
-            <div class="step">
-              <span>1</span>
-              <div>
-                <h3>Create your profile</h3>
-                <p>Academics, tests, work, target country, and budget.</p>
-              </div>
-            </div>
-            <div class="step">
-              <span>2</span>
-              <div>
-                <h3>Run predictions</h3>
-                <p>See reach, target, and safe options with clear reasons.</p>
-              </div>
-            </div>
-            <div class="step">
-              <span>3</span>
-              <div>
-                <h3>Lock the plan</h3>
-                <p>Shortlist universities, scholarships, loan scenarios, and deadlines.</p>
-              </div>
-            </div>
+          <div class="result">
+            <p>Monthly payment</p>
+            <strong id="emi" aria-live="polite">₹0</strong>
+            <div class="bars" id="bars"></div>
+            <p class="note">Example values. Assumes simple interest until repayment starts, then added to the loan. Your lender's terms decide the real figure.</p>
           </div>
         </div>
       </section>
 
-      <section id="why" class="section section--yellow">
-        <div class="shell">
-          <div class="section__head">
-            <span class="eyebrow">The Data Advantage</span>
-            <h2>Built on intelligence, not random guesses.</h2>
-            <p>
-              We processed thousands of historical admits and financial aid data to give you a realistic roadmap.
-            </p>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value">12k+</div>
-              <div class="stat-label">Global Courses</div>
-              <p>Across US, UK, Canada, and Germany.</p>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">₹240Cr</div>
-              <div class="stat-label">Scholarships Tracked</div>
-              <p>Matching your specific profile gaps.</p>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">92%</div>
-              <div class="stat-label">Prediction Accuracy</div>
-              <p>Based on crowdsourced admit data.</p>
-            </div>
+      <section id="workflow" class="band">
+        <div class="wrap">
+          <h2>From profile to decision plan.</h2>
+          <p class="lead">Answer the important questions once. Every prediction, scholarship match, budget and country comparison uses them.</p>
+          <ol class="walk" id="walk">
+            <li><svg viewBox="0 0 160 130" aria-hidden="true" data-stones="1"></svg><h3>Create your profile</h3><p>Academics, tests, work, target country and budget.</p></li>
+            <li><svg viewBox="0 0 160 130" aria-hidden="true" data-stones="2"></svg><h3>Run predictions</h3><p>See reach, target and safe options with clear reasons.</p></li>
+            <li><svg viewBox="0 0 160 130" aria-hidden="true" data-stones="3"></svg><h3>Lock the plan</h3><p>Shortlist universities, scholarships, loan scenarios and deadlines.</p></li>
+          </ol>
+          <a class="btn ink" href="/register">Build my profile</a>
+        </div>
+      </section>
+
+      <section id="why" class="band why">
+        <div class="wrap">
+          <h2>Numbers you can check.</h2>
+          <p class="lead">Every count below is read from Cairnway's own catalogue, and every figure shows its source or says it is an estimate.</p>
+          <dl class="counts">
+            <div><dt>universities listed</dt><dd data-count="universities">4,596</dd></div>
+            <div><dt>US master's programmes with graduate pay</dt><dd data-count="courses">13,720</dd></div>
+            <div><dt>country guides</dt><dd data-count="countries">13</dd></div>
+            <div><dt>scholarships with links to apply</dt><dd data-count="scholarships">48</dd></div>
+          </dl>
+          <p class="stamp" id="stamp">Counted on 30 December 2026.</p>
+          <div class="sourced">
+            <h3>Rules come from the people who set them</h3>
+            <p>For a UK student visa you must show <b>£1,570 a month in London</b> or <b>£1,203 a month elsewhere</b>, for up to nine months, and hold the money for 28 days in a row. <a href="https://www.gov.uk/student-visa/money">Source: GOV.UK</a>, read on 30 December 2026. Check again before you apply.</p>
           </div>
         </div>
       </section>
 
-      <section id="faq" class="section">
-        <div class="shell faq">
+      <section id="faq" class="band">
+        <div class="wrap two">
+          <h2>Made for real application decisions.</h2>
           <div>
-            <span class="eyebrow">Questions</span>
-            <h2>Made for real application decisions.</h2>
-          </div>
-          <div class="faq-list">
-            <details open>
-              <summary>Does AbroadReady guarantee admission?</summary>
-              <p>No. It gives structured predictions and planning signals so you can make better choices.</p>
-            </details>
-            <details>
-              <summary>Can I use it before test scores are final?</summary>
-              <p>Yes. You can model multiple score and budget scenarios before choosing where to apply.</p>
-            </details>
-            <details>
-              <summary>Is my information private?</summary>
-              <p>Your workspace is private by default and used only to power your planning workflow.</p>
-            </details>
+            <details open><summary>Does Cairnway guarantee admission?</summary><p>No. It gives structured estimates and planning signals so you can make better choices.</p></details>
+            <details><summary>Can I use it before my test scores are final?</summary><p>Yes. Leave a score blank and the estimate says what is missing, or enter the score you expect and change it later.</p></details>
+            <details><summary>Is my information private?</summary><p>Yes. Only you can open your profile, resume and plan, and you can delete the account and everything in it at any time.</p></details>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="shell footer__inner">
-        <a class="brand" href="/">
-          <span class="brand__icon" aria-hidden="true"><span></span></span>
-          <span>AbroadReady</span>
-        </a>
-        <div class="footer__links">
-          <a href="/login">Login</a>
-          <a href="/register">Get Started</a>
-          <a href="#why">Why us?</a>
-          <a href="#features">Features</a>
-        </div>
+    <footer>
+      <div class="wrap foot">
+        <div><p class="big">Start with the first stone.</p><a class="btn paper" href="/register">Get started</a></div>
+        <nav aria-label="Footer"><a href="/login">Login</a><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#why">Why us?</a><a href="#faq">FAQ</a><a href="/sources">Sources and methods</a></nav>
       </div>
     </footer>
 
-    <script src="/js/landing.js"></script>
+    <script type="module" src="/js/landing.js"></script>
   </body>
 </html>

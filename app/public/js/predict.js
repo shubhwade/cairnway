@@ -1,131 +1,58 @@
-(() => {
-  const { fetchAPI, showToast, debounce, skeleton } = window.AbroadReady;
+import { $, addToShortlist, ago, api, dialog, draw, empty, failed, html, on, percent, post, run, still, toast } from "./core.js";
+import { estimateView } from "./estimate.js";
 
-  const selected = new Map(); // courseId -> course
-  const resultsEl = document.getElementById("results");
-  const courseResultsEl = document.getElementById("courseResults");
-  const selectedEl = document.getElementById("selected");
+const picked = new Map();
+const found = new Map();
+let results = {};
+const ADVICE = { Safety: "Likely, if the course suits you.", Moderate: "A fair chance. Build most of your list here.", Reach: "Possible, but plan for a no.", Dream: "Apply to one or two at most." };
 
-  function renderSelected() {
-    selectedEl.innerHTML = Array.from(selected.values())
-      .map(
-        (c) => `
-        <div class="card pad chipBtn">
-          <div>
-            <div class="h3">${c.name}</div>
-            <div class="caption muted">${c.university_name || ""}</div>
-          </div>
-          <button class="btn sm" data-remove="${c.id}" type="button">Remove</button>
-        </div>`,
-      )
-      .join("");
-  }
+function drawPicked() {
+  $("#tally").textContent = `${picked.size} of 10`;
+  $("#run").disabled = !picked.size;
+  draw($("#picked"), picked.size ? html`${[...picked.values()].map((c) => html`<li><div><h3>${c.name}</h3><p>${c.university_name}</p></div><button class="btn line small" type="button" data-drop="${c.id}">Remove</button></li>`)}` : empty("Nothing picked", "Search on the left, then add a few courses."));
+}
+let timer;
+let turn = 0;
+async function search(text) {
+  const mine = (turn += 1);
+  const { courses } = await api(`/api/courses?limit=8&search=${encodeURIComponent(text)}`);
+  if (mine !== turn) return;
+  courses.forEach((c) => found.set(c.id, c));
+  draw($("#found"), courses.length ? html`${courses.map((c) => html`<li><div><h3><a href="/course-detail?id=${c.id}">${c.name}</a></h3><p>${c.university_name}</p></div><button class="btn line small" type="button" data-pick="${c.id}">Add</button></li>`)}` : empty("Nothing matches", "Try a broader subject."));
+}
+$("#search").addEventListener("input", (e) => {
+  clearTimeout(timer);
+  timer = setTimeout(() => search(e.target.value.trim()).catch((err) => toast(err.message, "bad")), 250);
+});
+on("click", "[data-pick]", (el) => {
+  if (picked.size >= 10 && !picked.has(Number(el.dataset.pick))) return toast("Ten is the limit for one run. Remove one first.", "bad");
+  picked.set(Number(el.dataset.pick), found.get(Number(el.dataset.pick)));
+  return drawPicked();
+});
+on("click", "[data-drop]", (el) => {
+  picked.delete(Number(el.dataset.drop));
+  drawPicked();
+});
 
-  function renderCourseResults(rows) {
-    courseResultsEl.innerHTML = rows
-      .map(
-        (c) => `
-        <div class="card pad chipBtn">
-          <div>
-            <div class="h3">${c.name}</div>
-            <div class="caption muted">${c.university_name || ""}</div>
-          </div>
-          <button class="btn sm" data-add="${c.id}" type="button">Add</button>
-        </div>`,
-      )
-      .join("");
-  }
+async function loadHistory() {
+  const { predictions } = await api("/api/predictions");
+  draw($("#history"), predictions.length
+    ? html`${predictions.slice(0, 20).map((p) => html`<li><div><h3><a href="/course-detail?id=${p.course_id}">${p.course_name}</a></h3><p>${p.university_name}, ${ago(p.created_at)}</p></div><div class="side-note">${percent(p.admit_probability)}<span class="tag ${p.admit_category}">${p.admit_category}</span></div></li>`)}`
+    : empty("None yet", "Your estimates are kept here."));
+}
+$("#run").addEventListener("click", (e) => run(e.target, async () => {
+  ({ results } = await post("/api/predictions/shortlist", { courseIds: [...picked.keys()] }));
+  draw($("#results"), html`<h2 style="margin-bottom:8px">Your list, from safe to dream</h2>${Object.entries(results).filter(([, list]) => list.length).map(([name, list]) => html`<h3 style="margin:28px 0 10px"><span class="tag ${name}">${name}</span> <span class="quiet">${ADVICE[name]}</span></h3><ul class="list">${list.map((p) => html`<li><div><h3>${p.course_name}</h3><p>${p.university_name}</p></div><div class="side-note">About ${percent(p.probability)}<span class="acts"><button class="btn line small" type="button" data-why="${p.id}">See why</button><button class="btn line small" type="button" data-keep="${p.id}">Add to shortlist</button></span></div></li>`)}</ul>`)}`);
+  $("#results").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  await loadHistory();
+}));
+const one = (id) => Object.values(results).flat().find((p) => p.id === Number(id));
+on("click", "[data-why]", (el) => dialog(one(el.dataset.why).course_name, estimateView(one(el.dataset.why))));
+on("click", "[data-keep]", (el) => {
+  const p = one(el.dataset.keep);
+  addToShortlist(el, { id: `course-${p.courseId}`, title: `${p.course_name}, ${p.university_name}`, note: `${p.category}, about ${percent(p.probability)}`, slug: p.university_slug });
+});
 
-  async function search(q) {
-    if (!q) {
-      courseResultsEl.innerHTML = "";
-      return;
-    }
-    courseResultsEl.innerHTML = skeleton(3).join("");
-    const data = await fetchAPI(`/api/courses?limit=10&sortBy=tuition`);
-    const rows = (data.courses || []).filter((c) => (c.name || "").toLowerCase().includes(q.toLowerCase())).slice(0, 10);
-    renderCourseResults(rows);
-  }
-
-  async function runAll() {
-    const ids = Array.from(selected.keys());
-    if (!ids.length) return showToast("Select at least 1 course", "info");
-    resultsEl.innerHTML = skeleton(4).join("");
-    const data = await fetchAPI("/api/predictions/shortlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ courseIds: ids }),
-    });
-
-    const categoryColors = { Safety: "success", Moderate: "info", Reach: "warning", Dream: "danger" };
-    const sections = [];
-    for (const k of ["Safety", "Moderate", "Reach", "Dream"]) {
-      const arr = data.results[k] || [];
-      if (!arr.length) continue;
-      sections.push(`
-        <div class="card pad">
-          <div class="row" style="justify-content:space-between;align-items:center">
-            <div class="h2">${k}</div>
-            <span class="badge ${categoryColors[k]}">${arr.length} course${arr.length !== 1 ? "s" : ""}</span>
-          </div>
-          <div class="spacer"></div>
-          <div class="grid" style="gap:10px">
-            ${arr.map((r) => {
-              const pct = Math.round((r.finalProbability || 0) * 100);
-              const course = selected.get(r.courseId);
-              const name = course?.name || `Course #${r.courseId}`;
-              const uni = course?.university_name || "";
-              const strengths = (r.ai?.strengths || []).slice(0, 2).join(" · ");
-              const gaps = (r.ai?.gaps || []).slice(0, 1).join("");
-              return `
-                <div class="card pad" style="background:var(--bg)">
-                  <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
-                    <div>
-                      <div class="h3">${name}</div>
-                      <div class="caption muted">${uni}</div>
-                    </div>
-                    <span class="badge ${categoryColors[k]}" style="flex-shrink:0">${pct}%</span>
-                  </div>
-                  ${strengths ? `<div class="caption muted" style="margin-top:8px">✓ ${strengths}</div>` : ""}
-                  ${gaps ? `<div class="caption muted" style="margin-top:4px">↑ ${gaps}</div>` : ""}
-                  <div class="caption muted" style="margin-top:6px">${r.ai?.confidenceLevel || ""} confidence</div>
-                </div>`;
-            }).join("")}
-          </div>
-        </div>
-      `);
-    }
-    if (!sections.length) {
-      resultsEl.innerHTML = `<div class="card pad" style="grid-column:1/-1"><div class="caption muted">No results returned. Make sure your profile is complete.</div></div>`;
-    } else {
-      resultsEl.innerHTML = sections.join("");
-    }
-  }
-
-  document.getElementById("courseSearch").addEventListener(
-    "input",
-    debounce((e) => search(e.target.value.trim()).catch((err) => showToast(err.message, "error")), 220),
-  );
-
-  courseResultsEl.addEventListener("click", async (e) => {
-    const btn = e.target.closest("button[data-add]");
-    if (!btn) return;
-    if (selected.size >= 10) return showToast("Max 10 courses", "info");
-    const id = Number(btn.dataset.add);
-    const data = await fetchAPI(`/api/courses/${id}`);
-    selected.set(id, { id, name: data.course.name, university_name: data.course.university_name });
-    renderSelected();
-  });
-
-  selectedEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-remove]");
-    if (!btn) return;
-    selected.delete(Number(btn.dataset.remove));
-    renderSelected();
-  });
-
-  document.getElementById("runAll").addEventListener("click", () => runAll().catch((e) => showToast(e.message, "error")));
-
-  document.addEventListener("DOMContentLoaded", () => renderSelected());
-})();
-
+drawPicked();
+search("").catch((err) => failed($("#found"), err));
+loadHistory().catch((err) => failed($("#history"), err));

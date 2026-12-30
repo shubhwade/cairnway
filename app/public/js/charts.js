@@ -1,0 +1,59 @@
+import { $, draw, html, drawing } from "./core.js";
+
+/** One line over time, with a crosshair that follows the pointer or the arrow keys. */
+export function lineChart(el, { points, label, format, xLabel, band }) {
+  const W = Math.round(Math.max(320, Math.min(760, el.clientWidth || 640))), H = W < 480 ? 240 : 300, left = 4, right = 4, top = 26, bottom = 34;
+  const lastX = points.at(-1).x || 1;
+  const highest = Math.max(...points.map((p) => p.y), 1);
+  const X = (x) => left + (x / lastX) * (W - left - right);
+  const Y = (y) => top + (1 - y / highest) * (H - top - bottom);
+  const path = points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join("");
+  const peak = points.reduce((a, b) => (b.y > a.y ? b : a));
+  const gap = 12 * Math.max(1, Math.ceil(lastX / 12 / (W / 90)));
+  const ticks = Array.from({ length: Math.floor(lastX / gap) + 1 }, (_, i) => i * gap);
+  const near = (x) => (x < W * 0.2 ? "start" : x > W * 0.8 ? "end" : "middle");
+  draw(el, html`<div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${label}">
+    ${band ? drawing(`<rect x="${X(0)}" y="${top}" width="${X(band.to) - X(0)}" height="${H - top - bottom}" fill="#fdeae5"/><text x="${X(0) + 8}" y="${H - bottom - 10}">${band.name}</text>`) : ""}
+    ${drawing(`<path d="M${left} ${H - bottom}H${W - right}" stroke="#1b243055"/><path d="${path}L${X(lastX)} ${H - bottom}L${left} ${H - bottom}z" fill="#ffd23f55"/><path class="line" pathLength="1" d="${path}" fill="none" stroke="#1b2430" stroke-width="3" stroke-linejoin="round"/>`)}
+    ${drawing(`<circle cx="${X(peak.x)}" cy="${Y(peak.y)}" r="5" fill="#e8482b" stroke="#fff" stroke-width="2"/>`)}
+    <text x="${X(peak.x)}" y="${Y(peak.y) - 11}" text-anchor="${near(X(peak.x))}">Most you owe: ${format(peak.y)}</text>
+    ${ticks.map((m) => html`<text x="${X(m)}" y="${H - 10}" text-anchor="${near(X(m))}">${m ? xLabel(m) : "Start"}</text>`)}
+    <g class="cross" visibility="hidden"><line y1="${top}" y2="${H - bottom}" stroke="#1b2430"/><circle r="6" fill="#1b2430" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" hidden></div></div>`);
+  const svg = $("svg", el), cross = $(".cross", el), tip = $(".tip", el);
+  let at = 0;
+  const show = (i) => {
+    at = Math.max(0, Math.min(points.length - 1, i));
+    const p = points[at];
+    cross.setAttribute("visibility", "visible");
+    $("line", cross).setAttribute("x1", X(p.x));
+    $("line", cross).setAttribute("x2", X(p.x));
+    $("circle", cross).setAttribute("cx", X(p.x));
+    $("circle", cross).setAttribute("cy", Y(p.y));
+    tip.hidden = false;
+    tip.textContent = `${xLabel(p.x)}: ${format(p.y)}`;
+    const share = X(p.x) / W;
+    tip.style.left = `${share * 100}%`;
+    tip.style.translate = `${-share * 100}% 0`;
+  };
+  const hide = () => {
+    cross.setAttribute("visibility", "hidden");
+    tip.hidden = true;
+  };
+  svg.addEventListener("pointermove", (e) => {
+    const box = svg.getBoundingClientRect();
+    const month = (((e.clientX - box.left) / box.width) * W - left) / (W - left - right) * lastX;
+    show(Math.round((month / lastX) * (points.length - 1)));
+  });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) {
+      e.preventDefault();
+      show(at + step);
+    }
+  });
+}
+
+/** Labelled bars from 0 to 100. */
+export const bars = (rows) => html`<div class="bars">${rows.map((r) => html`<div class="${r.hot ? "hot" : ""}"><span>${r.name}</span><span>${r.text ?? r.value}</span><i style="--n:${Math.max(0, Math.min(100, r.value))}"></i></div>`)}</div>`;

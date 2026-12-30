@@ -28,6 +28,10 @@ function matchOne(profile, scholarship) {
     score += 5;
     reasons.push("Government funded");
   }
+  if (scholarship.open_to) {
+    score -= 20;
+    reasons.unshift(scholarship.open_to);
+  }
   if (!countries.length) reasons.push("Check which countries it covers");
   if (!degrees.length) reasons.push("Check which degrees it covers");
   return { ...scholarship, score, reasons };

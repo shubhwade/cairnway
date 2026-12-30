@@ -1,46 +1,7 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Predict • AbroadReady</title>
-    <link rel="stylesheet" href="/css/global.css" />
-    <link rel="stylesheet" href="/css/predict.css" />
-  </head>
-  <body data-requires-auth="1">
-    <div id="appNav"></div>
-    <main class="page">
-      <div class="container">
-        <h1 class="h1">AI admit predictor</h1>
-        <p class="muted">Pick up to 10 courses. We run a calibrated model and return categories.</p>
-        <div class="spacer"></div>
-        <section class="card pad">
-          <div class="grid cols-2">
-            <div>
-              <label class="caption">Search courses</label>
-              <input class="input" id="courseSearch" placeholder="Type to search…" />
-              <div class="spacer"></div>
-              <div id="courseResults" class="grid"></div>
-            </div>
-            <div>
-              <label class="caption">Selected (max 10)</label>
-              <div class="spacer"></div>
-              <div id="selected" class="grid"></div>
-              <div class="spacer"></div>
-              <button class="btn primary" id="runAll" type="button">Run all predictions</button>
-            </div>
-          </div>
-        </section>
-        <div class="spacer"></div>
-        <section class="card pad">
-          <div class="h2">Results</div>
-          <div class="spacer"></div>
-          <div id="results" class="grid cols-2"></div>
-        </section>
+      <div class="head"><div><h1>Admit estimate</h1><p>Choose up to ten courses. You get a balanced view of your list, and every step behind each number.</p></div></div>
+      <div class="split even">
+        <section><label class="field"><span>Find a course</span><input id="search" type="search" placeholder="Subject, university or both" autocomplete="off" /></label><ul class="list" id="found" style="margin-top:14px" aria-live="polite"></ul></section>
+        <section class="panel"><div class="title"><h2>Your picks</h2><span id="tally" class="quiet"></span></div><ul class="list" id="picked"></ul><div class="row"><button class="btn ink" id="run" type="button" disabled>Estimate these</button></div></section>
       </div>
-    </main>
-    <script src="/js/global.js"></script>
-    <script src="/js/predict.js"></script>
-  </body>
-</html>
-
+      <section id="results" aria-live="polite"></section>
+      <section><h2 style="margin-bottom:16px">Earlier estimates</h2><ul class="list" id="history" aria-busy="true"><li class="ghost"></li></ul></section>

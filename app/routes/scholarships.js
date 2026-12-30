@@ -36,7 +36,7 @@ router.get("/", (req, res) => {
   const sql = `FROM scholarships WHERE ${where.join(" AND ")}`;
   const total = db.prepare(`SELECT COUNT(*) ${sql}`).pluck().get(...values);
   const rows = db
-    .prepare(`SELECT id, name, provider, provider_type, provider_country, target_countries, target_degrees, application_url ${sql} ORDER BY name LIMIT ? OFFSET ?`)
+    .prepare(`SELECT id, name, provider, provider_type, provider_country, target_countries, target_degrees, open_to, application_url ${sql} ORDER BY name LIMIT ? OFFSET ?`)
     .all(...values, limit, offset);
   return res.json({ ok: true, scholarships: withSaved(rows, req.user), total, page, pages: Math.ceil(total / limit) || 1 });
 });
@@ -45,7 +45,7 @@ router.get("/matched", requireAuth, (req, res) => {
   const db = getDB();
   const profile = db.prepare("SELECT * FROM student_profiles WHERE user_id = ?").get(req.user.id);
   const rows = db
-    .prepare("SELECT id, name, provider, provider_type, provider_country, target_countries, target_degrees, application_url FROM scholarships WHERE is_active = 1")
+    .prepare("SELECT id, name, provider, provider_type, provider_country, target_countries, target_degrees, open_to, application_url FROM scholarships WHERE is_active = 1")
     .all();
   return res.json({ ok: true, matched: withSaved(matchScholarships(profile, rows), req.user) });
 });

@@ -1,82 +1,43 @@
-(() => {
-  const { fetchAPI, showToast, formatINR } = window.AbroadReady;
+import { $, api, day, draw, empty, failed, html, lakh, money, number, origin, post, query, run, rupees, toast, webLink } from "./core.js";
+import { bars } from "./charts.js";
 
-  function qp(name) {
-    return new URLSearchParams(window.location.search).get(name);
-  }
+const code = query("code");
+const fact = (name, value, rule) => html`<div><dt>${name}</dt><dd>${value}<small>${rule.note || ""} ${origin(rule)}</small></dd></div>`;
+const row = (name, value) => value && html`<tr><th scope="row">${name}</th><td>${value}</td></tr>`;
 
-  async function render(code) {
-    const [c, banks, jobs] = await Promise.all([
-      fetchAPI(`/api/countries/${encodeURIComponent(code)}`),
-      fetchAPI(`/api/countries/${encodeURIComponent(code)}/banks`).catch(() => ({ banks: {} })),
-      fetchAPI(`/api/countries/${encodeURIComponent(code)}/jobs`).catch(() => ({ jobs: {} })),
-    ]);
-
-    const country = c.country;
-    document.getElementById("title").textContent = `${country.flag_emoji || ""} ${country.name}`;
-    document.getElementById("sub").textContent = `${country.currency_symbol || ""}${country.currency} - 1 ${country.currency} = INR ${Number(country.exchange_rate_to_inr || 0).toFixed(2)}`;
-    document.getElementById("earningLink").href = `/earning?code=${encodeURIComponent(code)}`;
-
-    document.getElementById("visa").innerHTML = `
-      <div class="h2">Visa</div>
-      <div class="spacer"></div>
-      <div class="kv">
-        <div><span class="caption muted">Visa</span><div>${country.student_visa_name || "Unavailable"}</div></div>
-        <div><span class="caption muted">Fee</span><div>${country.student_visa_fee_local || 0} ${country.currency} (${formatINR(country.student_visa_fee_inr || 0)})</div></div>
-        <div><span class="caption muted">Work during study</span><div>${country.work_hrs_week_during_study || 0} hrs/week</div></div>
-        <div><a class="btn sm" href="${country.visa_application_url || "#"}" target="_blank" rel="noreferrer">Official portal</a></div>
-      </div>
-    `;
-
-    document.getElementById("costs").innerHTML = `
-      <div class="row" style="justify-content:space-between">
-        <div class="h2">Cost of living (monthly)</div>
-        <span class="badge info">Updated ${country.living_cost_updated_at || "Unavailable"}</span>
-      </div>
-      <div class="spacer"></div>
-      <div class="kv">
-        <div><span class="caption muted">Rent (shared)</span><div>${country.avg_rent_shared_1bhk || 0} ${country.currency}</div></div>
-        <div><span class="caption muted">Groceries</span><div>${country.avg_groceries_monthly || 0} ${country.currency}</div></div>
-        <div><span class="caption muted">Transport</span><div>${country.avg_transport_monthly || 0} ${country.currency}</div></div>
-      </div>
-    `;
-
-    document.getElementById("banks").innerHTML = `
-      <div class="h2">Banking</div>
-      <div class="spacer"></div>
-      <div class="caption muted">Banks: ${banks.banks?.recommended_banks || "Unavailable"}</div>
-      <div class="caption muted">Docs: ${banks.banks?.banking_setup_docs || "Unavailable"}</div>
-      <div class="caption muted">Remittance: ${banks.banks?.remittance_services || "Unavailable"}</div>
-    `;
-
-    document.getElementById("jobs").innerHTML = `
-      <div class="h2">Jobs</div>
-      <div class="spacer"></div>
-      <div class="caption muted">Market: ${jobs.jobs?.tech_job_market_rating || "Unavailable"}</div>
-      <div class="caption muted">Cities: ${jobs.jobs?.top_cities_for_jobs || "Unavailable"}</div>
-      <div class="caption muted">Companies: ${jobs.jobs?.top_companies_hiring || "Unavailable"}</div>
-    `;
-  }
-
-  document.getElementById("refreshCosts")?.addEventListener("click", async () => {
-    const code = qp("code");
-    if (!code) return;
-    try {
-      await fetchAPI(`/api/countries/${encodeURIComponent(code)}/living-costs`);
-      await render(code);
-      showToast("Living costs refreshed", "success");
-    } catch (e) {
-      showToast(e.message || "Refresh failed", "error");
-    }
-  });
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const code = qp("code");
-    if (!code) {
-      document.getElementById("title").textContent = "Country not selected";
-      document.getElementById("sub").textContent = "Open a country from the country guide list.";
-      return;
-    }
-    render(code).catch((e) => showToast(e.message || "Load failed", "error"));
-  });
-})();
+async function load() {
+  if (!code) return draw($("#body"), empty("Choose a country", "Open one from the list.", ["Countries", "/countries"]));
+  const { country: c } = await api(`/api/countries/${encodeURIComponent(code)}`);
+  const inr = (n) => n * c.exchange_rate_to_inr;
+  document.title = `Studying in ${c.name} · Cairnway`;
+  $("#title").textContent = c.name;
+  $("#sub").textContent = `${c.currency} 1 = ₹${number(c.exchange_rate_to_inr, 2)}, rate of ${day(c.exchange_rate_updated_at)}. Rules checked on ${day(c.rules_checked_on)}.`;
+  draw($("#acts"), html`<button class="btn line small" id="rates" type="button">Update the rate</button><a class="btn line small" href="/universities?country=${c.code}">Universities</a><a class="btn ink small" href="/earning?code=${c.code}">Part-time work</a>`);
+  $("#rates").addEventListener("click", (e) => run(e.target, async () => {
+    const { updated } = await post("/api/countries/refresh-rates");
+    toast(updated ? "Exchange rates are up to date" : "The rate service did not answer. Showing the saved rate.", updated ? "good" : "bad");
+    await load();
+  }));
+  const split = [["Shared rent", c.avg_rent_shared_1bhk], ["Groceries", c.avg_groceries_monthly], ["Transport", c.avg_transport_monthly], ["Phone and internet", c.avg_phone_internet_monthly]].filter(([, v]) => v);
+  const top = Math.max(...split.map(([, v]) => v));
+  const visa = webLink(c.visa_application_url);
+  return draw($("#body"), html`
+    <dl class="facts">
+      ${fact("Living money for a year", lakh(inr(c.living_cost_year_local)), c.rules.living_year)}
+      ${fact("Student visa fee", rupees(inr(c.student_visa_fee_local)), c.rules.visa_fee_local)}
+      ${fact("Work during term", c.work_hrs_week_during_study === null ? "Permit needed" : `${number(c.work_hrs_week_during_study, 1)} hours a week`, c.rules.work_hours)}
+      ${fact("Stay after a master's", c.post_study_work_months === null ? "No fixed route" : `${c.post_study_work_months} months`, c.rules.post_study_months)}
+    </dl>
+    <div class="split" style="margin-top:52px">
+      <section><h2>Visa</h2><p style="margin:12px 0 18px;max-width:58ch">You would apply for the <b>${c.student_visa_name}</b>. ${c.post_study_work_name ? html`After your degree, the route to work is the <b>${c.post_study_work_name}</b>.` : ""} Rules change, so read the official page before you pay for anything.</p>${visa ? html`<a class="btn ink small" href="${visa}" target="_blank" rel="noreferrer">Official visa page</a>` : ""}</section>
+      <section class="panel"><h2>A month of basics</h2><p class="quiet" style="margin:6px 0 18px">Our own planning estimate, before health cover and fun. <span class="origin estimate">Estimate</span></p>${bars(split.map(([name, v]) => ({ name, value: (v / top) * 100, text: `${money(v, c.currency)}, ${rupees(inr(v))}` })))}</section>
+    </div>
+    <section><h2 style="margin-bottom:10px">Settling in</h2><p class="quiet">General pointers, not checked against an official list. In an emergency call the number below, and confirm it when you land.</p><div class="scroll"><table><tbody>
+      ${row("Emergency number", c.emergency_number)}${row("Police, not urgent", c.police_number !== c.emergency_number && c.police_number)}
+      ${row("Indian embassy", webLink(c.indian_embassy_url) && html`<a href="${c.indian_embassy_url}" target="_blank" rel="noreferrer">${new URL(c.indian_embassy_url).hostname}</a>`)}
+      ${row("Banks", c.recommended_banks)}${row("To open an account", c.banking_setup_docs)}${row("Sending money", c.remittance_services)}
+      ${row("Phone networks", c.sim_card_providers)}${row("Transport passes", c.transport_passes)}${row("Groceries", c.grocery_stores)}
+      ${row("Healthcare", c.healthcare_system_type)}${row("Tax filing date", c.tax_filing_deadline)}${row("Cities with many jobs", c.top_cities_for_jobs)}
+    </tbody></table></div></section>`);
+}
+load().catch((err) => failed($("#body"), err));

@@ -15,13 +15,15 @@ const { freshRates } = require("./lib/forex");
 const { aiConfigured } = require("./lib/ai");
 const { emailConfigured } = require("./lib/email");
 const store = require("./lib/store");
+const { mountPages } = require("./lib/pages");
 const { version } = require("../package.json");
 
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(securityHeaders);
-app.use(express.static(path.join(__dirname, "public"), { maxAge: isProduction() ? "1h" : 0 }));
+app.use("/fonts", express.static(path.join(__dirname, "public", "fonts"), { maxAge: "30d" }));
+app.use(express.static(path.join(__dirname, "public"), { index: false })); // browsers check for a new version each time
 app.use(rateLimitMiddleware(1000, 15 * 60 * 1000));
 
 const googleConfigured = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
@@ -63,16 +65,7 @@ app.use(["/api", "/auth"], (req, res, next) => {
 });
 app.use(["/api", "/auth"], store.syncUser, loadUser);
 
-const sendView = (name) => (req, res) => res.sendFile(path.join(__dirname, "views", `${name}.html`));
-app.get(["/", "/landing"], sendView("landing"));
-for (const page of [
-  "login", "register", "reset-password", "onboarding", "dashboard", "profile", "resume", "portfolio",
-  "universities", "university-detail", "course-detail", "predict", "shortlist", "finance",
-  "scholarships", "countries", "country-detail", "earning", "community", "notifications", "admin", "sources",
-]) {
-  app.get(`/${page}`, sendView(page));
-}
-app.get("/home", (req, res) => res.redirect(req.session?.userId ? "/dashboard" : "/login"));
+mountPages(app);
 
 if (googleConfigured()) {
   passport.use(

@@ -1,17 +1,12 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.js": {
-      "maxDuration": 30,
+      "maxDuration": 60,
       "memory": 1024,
-      "includeFiles": "abroadready/database/**"
+      "includeFiles": "app/{database,views}/**"
     }
   },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index.js"
-    }
-  ],
-  "outputDirectory": "abroadready/public"
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.js" }],
+  "outputDirectory": "app/public"
 }

@@ -1,0 +1,710 @@
+{
+ "checked_on": "2026-12-30",
+ "countries": [
+  {
+   "code": "australia",
+   "name": "Australia",
+   "continent": "Oceania",
+   "currency": "AUD",
+   "currency_symbol": "A$",
+   "flag_emoji": "🇦🇺",
+   "student_visa_name": "Student visa (subclass 500)",
+   "visa_application_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+   "post_study_work_name": "Temporary Graduate visa (subclass 485)",
+   "top_cities_for_jobs": "Sydney, Melbourne, Brisbane, Perth",
+   "recommended_banks": "Commonwealth Bank, ANZ, NAB, Westpac",
+   "banking_setup_docs": "Passport, visa, proof of address, student ID",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "October 31",
+   "sim_card_providers": "Telstra, Optus, Vodafone",
+   "transport_passes": "Opal (NSW), Myki (VIC), city passes",
+   "grocery_stores": "Woolworths, Coles, Aldi, Costco",
+   "indian_embassy_url": "https://www.hcicanberra.gov.in/",
+   "emergency_number": "000",
+   "police_number": "131 444",
+   "healthcare_system_type": "Medicare (citizens) + private; students via OSHC",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 900.0,
+    "avg_groceries_monthly": 340.0,
+    "avg_transport_monthly": 140.0,
+    "avg_phone_internet_monthly": 65.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 2500,
+     "source": "https://migratio.com.au/blog/australia-student-visa-fee-2026",
+     "status": "secondary",
+     "note": "Charge from 1 July 2026, as reported by a migration firm citing the regulations. Confirm in the Home Affairs price estimator."
+    },
+    "post_study_months": {
+     "value": 24,
+     "source": null,
+     "status": "estimate",
+     "note": "Temporary Graduate visa (subclass 485). Length depends on qualification, and Indian nationals may get longer; confirm with Home Affairs."
+    },
+    "work_hours": {
+     "value": 24,
+     "source": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500",
+     "status": "official",
+     "note": "48 hours a fortnight while the course is in session."
+    },
+    "living_year": {
+     "value": 29710,
+     "source": "https://priyadogra.com/australia-student-visa-subclass-500-guide/",
+     "status": "secondary",
+     "note": "12-month living cost requirement as reported by an education consultant. Confirm with Home Affairs."
+    }
+   }
+  },
+  {
+   "code": "canada",
+   "name": "Canada",
+   "continent": "North America",
+   "currency": "CAD",
+   "currency_symbol": "C$",
+   "flag_emoji": "🇨🇦",
+   "student_visa_name": "Study permit",
+   "visa_application_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+   "post_study_work_name": "PGWP",
+   "top_cities_for_jobs": "Toronto, Vancouver, Montreal, Ottawa, Waterloo",
+   "recommended_banks": "RBC, TD, Scotiabank, CIBC, BMO",
+   "banking_setup_docs": "Passport, study permit, proof of address, SIN (if available)",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "April 30",
+   "sim_card_providers": "Rogers, Bell, Telus, Freedom Mobile",
+   "transport_passes": "City monthly passes (TTC/TransLink etc.)",
+   "grocery_stores": "Walmart, No Frills, Costco, Loblaws",
+   "indian_embassy_url": "https://www.hciottawa.gov.in/",
+   "emergency_number": "911",
+   "police_number": "911",
+   "healthcare_system_type": "Public provincial coverage + private supplements",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 950.0,
+    "avg_groceries_monthly": 320.0,
+    "avg_transport_monthly": 110.0,
+    "avg_phone_internet_monthly": 70.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 150,
+     "source": "https://ircc.canada.ca/English/information/fees/fees.asp",
+     "status": "official",
+     "note": "Biometrics are another CA$85."
+    },
+    "post_study_months": {
+     "value": 36,
+     "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+     "status": "official",
+     "note": "Master's programmes of at least 8 months can lead to a 3-year permit. Other programmes depend on length."
+    },
+    "work_hours": {
+     "value": 24,
+     "source": null,
+     "status": "estimate",
+     "note": "Off-campus limit in term time since November 2024; confirm on canada.ca."
+    },
+    "living_year": {
+     "value": 23448,
+     "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+     "status": "official",
+     "note": "One person outside Quebec, for applications from 1 September 2026. Tuition and travel are extra."
+    }
+   }
+  },
+  {
+   "code": "france",
+   "name": "France",
+   "continent": "Europe",
+   "currency": "EUR",
+   "currency_symbol": "€",
+   "flag_emoji": "🇫🇷",
+   "student_visa_name": "Long-stay student visa (VLS-TS)",
+   "visa_application_url": "https://france-visas.gouv.fr/en/web/france-visas/student",
+   "post_study_work_name": "APS / job search permit (varies)",
+   "top_cities_for_jobs": "Paris, Lyon, Toulouse, Grenoble",
+   "recommended_banks": "BNP Paribas, Société Générale, Crédit Agricole, N26",
+   "banking_setup_docs": "Passport, visa/residence, proof of address, university letter",
+   "remittance_services": "Wise, bank transfer",
+   "tax_filing_deadline": "May/June (varies by department)",
+   "sim_card_providers": "Orange, SFR, Bouygues, Free",
+   "transport_passes": "Navigo (Paris) and regional passes",
+   "grocery_stores": "Carrefour, Lidl, Auchan, Intermarché",
+   "indian_embassy_url": "https://www.eoiparis.gov.in/",
+   "emergency_number": "112",
+   "police_number": "17",
+   "healthcare_system_type": "Public (Assurance Maladie) + complementary",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 700.0,
+    "avg_groceries_monthly": 230.0,
+    "avg_transport_monthly": 75.0,
+    "avg_phone_internet_monthly": 50.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 50,
+     "source": "https://france-visas.gouv.fr/en/etudiant",
+     "status": "official",
+     "note": "For countries that apply through Campus France (Études en France); €99 elsewhere."
+    },
+    "post_study_months": {
+     "value": 12,
+     "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en&quest=0-1",
+     "status": "official"
+    },
+    "work_hours": {
+     "value": 18.5,
+     "source": "https://france-visas.gouv.fr/en/etudiant",
+     "status": "official",
+     "note": "The rule is 964 hours a year; this is the weekly average."
+    },
+    "living_year": {
+     "value": 10530,
+     "source": "https://www.singapour.campusfrance.org/student-visa-changes-effective-from-01-august-2026",
+     "status": "official",
+     "note": "€877.50 a month since 1 August 2026."
+    }
+   }
+  },
+  {
+   "code": "germany",
+   "name": "Germany",
+   "continent": "Europe",
+   "currency": "EUR",
+   "currency_symbol": "€",
+   "flag_emoji": "🇩🇪",
+   "student_visa_name": "National Visa (D) - Student",
+   "visa_application_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/visa/08-studium",
+   "post_study_work_name": "Job Seeker Residence Permit",
+   "top_cities_for_jobs": "Berlin, Munich, Hamburg, Frankfurt",
+   "recommended_banks": "Deutsche Bank, N26, Commerzbank, Sparkasse",
+   "banking_setup_docs": "Passport, address registration, residence permit (when issued)",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "July 31",
+   "sim_card_providers": "Telekom, Vodafone, O2",
+   "transport_passes": "Semesterticket often included with enrollment",
+   "grocery_stores": "Lidl, Aldi, Rewe, Edeka",
+   "indian_embassy_url": "https://indianembassyberlin.gov.in/",
+   "emergency_number": "112",
+   "police_number": "110",
+   "healthcare_system_type": "Public statutory + private",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 650.0,
+    "avg_groceries_monthly": 220.0,
+    "avg_transport_monthly": 70.0,
+    "avg_phone_internet_monthly": 45.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 75,
+     "source": null,
+     "status": "estimate",
+     "note": "National visa fee; confirm with the German mission."
+    },
+    "post_study_months": {
+     "value": 18,
+     "source": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying",
+     "status": "official"
+    },
+    "work_hours": {
+     "value": 20,
+     "source": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying",
+     "status": "official",
+     "note": "Or 140 full days / 280 half days a year."
+    },
+    "living_year": {
+     "value": 11904,
+     "source": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying",
+     "status": "official",
+     "note": "Blocked account amount for 2026."
+    }
+   }
+  },
+  {
+   "code": "ireland",
+   "name": "Ireland",
+   "continent": "Europe",
+   "currency": "EUR",
+   "currency_symbol": "€",
+   "flag_emoji": "🇮🇪",
+   "student_visa_name": "Long Stay (D) Study Visa",
+   "visa_application_url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/",
+   "post_study_work_name": "Third Level Graduate Programme",
+   "top_cities_for_jobs": "Dublin, Cork, Galway",
+   "recommended_banks": "AIB, Bank of Ireland, Revolut",
+   "banking_setup_docs": "Passport, proof of address, IRP appointment/letter",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "Varies",
+   "sim_card_providers": "Three, Vodafone, Eir",
+   "transport_passes": "Leap Card",
+   "grocery_stores": "Tesco, Lidl, Aldi, Dunnes Stores",
+   "indian_embassy_url": "https://www.indianembassydublin.gov.in/",
+   "emergency_number": "112",
+   "police_number": "999",
+   "healthcare_system_type": "Public + private",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 900.0,
+    "avg_groceries_monthly": 240.0,
+    "avg_transport_monthly": 110.0,
+    "avg_phone_internet_monthly": 55.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 60,
+     "source": "https://www.citizensinformation.ie/en/moving-country/visas-for-ireland/student-visas/",
+     "status": "official",
+     "note": "Single journey; €100 for multiple journeys."
+    },
+    "post_study_months": {
+     "value": 24,
+     "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/third-level-graduate-programme/",
+     "status": "official",
+     "note": "Master's level: 12 months, renewable for another 12. Honours bachelor's: 12 months."
+    },
+    "work_hours": {
+     "value": 20,
+     "source": "https://www.citizensinformation.ie/en/moving-country/visas-for-ireland/student-visas/",
+     "status": "official",
+     "note": "Up to 40 hours a week in set holiday periods."
+    },
+    "living_year": {
+     "value": 10000,
+     "source": "https://www.citizensinformation.ie/en/moving-country/visas-for-ireland/student-visas/",
+     "status": "official"
+    }
+   }
+  },
+  {
+   "code": "japan",
+   "name": "Japan",
+   "continent": "Asia",
+   "currency": "JPY",
+   "currency_symbol": "¥",
+   "flag_emoji": "🇯🇵",
+   "student_visa_name": "Student Visa",
+   "visa_application_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa10.html",
+   "post_study_work_name": "Designated Activities (job hunting)",
+   "top_cities_for_jobs": "Tokyo, Osaka, Nagoya, Fukuoka",
+   "recommended_banks": "Japan Post Bank, MUFG, SMBC, Mizuho",
+   "banking_setup_docs": "Residence card, address registration, passport",
+   "remittance_services": "Wise, bank transfer",
+   "tax_filing_deadline": "March 15",
+   "sim_card_providers": "Docomo, au, SoftBank, Rakuten",
+   "transport_passes": "IC cards (Suica/PASMO), commuter passes",
+   "grocery_stores": "Aeon, Seiyu, local supermarkets",
+   "indian_embassy_url": "https://www.indembassy-tokyo.gov.in/",
+   "emergency_number": "110",
+   "police_number": "110",
+   "healthcare_system_type": "Public national health insurance",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 70000.0,
+    "avg_groceries_monthly": 35000.0,
+    "avg_transport_monthly": 9000.0,
+    "avg_phone_internet_monthly": 6500.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": null,
+     "source": null,
+     "status": "estimate",
+     "note": "Ask the Japanese embassy or consulate for the current fee."
+    },
+    "post_study_months": {
+     "value": 12,
+     "source": "https://www.studyinjapan.go.jp/en/work-in-japan/employment/",
+     "status": "official",
+     "note": "Six months of Designated Activities status, normally extended once."
+    },
+    "work_hours": {
+     "value": 28,
+     "source": "https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/",
+     "status": "official",
+     "note": "Needs permission; up to 8 hours a day in long holidays."
+    },
+    "living_year": {
+     "value": 1368000,
+     "source": null,
+     "status": "estimate",
+     "note": "Cairnway planning estimate: shared rent, groceries and transport."
+    }
+   }
+  },
+  {
+   "code": "netherlands",
+   "name": "Netherlands",
+   "continent": "Europe",
+   "currency": "EUR",
+   "currency_symbol": "€",
+   "flag_emoji": "🇳🇱",
+   "student_visa_name": "MVV + Residence Permit (study)",
+   "visa_application_url": "https://ind.nl/en/study",
+   "post_study_work_name": "Orientation Year (zoekjaar)",
+   "top_cities_for_jobs": "Amsterdam, Rotterdam, Eindhoven, Utrecht",
+   "recommended_banks": "ING, ABN AMRO, Rabobank, bunq",
+   "banking_setup_docs": "Passport, BSN, proof of address, residence permit",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "May 1",
+   "sim_card_providers": "KPN, VodafoneZiggo, T-Mobile/Odido",
+   "transport_passes": "OV-chipkaart",
+   "grocery_stores": "Albert Heijn, Jumbo, Lidl, Aldi",
+   "indian_embassy_url": "https://www.indianembassy.nl/",
+   "emergency_number": "112",
+   "police_number": "0900-8844",
+   "healthcare_system_type": "Private insurance with regulated system",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 800.0,
+    "avg_groceries_monthly": 230.0,
+    "avg_transport_monthly": 85.0,
+    "avg_phone_internet_monthly": 55.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 254,
+     "source": "https://ind.nl/en/fees-costs-of-an-application",
+     "status": "official"
+    },
+    "post_study_months": {
+     "value": 12,
+     "source": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
+     "status": "official"
+    },
+    "work_hours": {
+     "value": 16,
+     "source": null,
+     "status": "estimate",
+     "note": "Usual term-time limit, and the employer needs a work permit; confirm with IND."
+    },
+    "living_year": {
+     "value": 13569,
+     "source": "https://ind.nl/en/required-amounts-income-requirements",
+     "status": "official",
+     "note": "€1,130.77 a month for higher education in 2026. The amount changes every 1 January."
+    }
+   }
+  },
+  {
+   "code": "newzealand",
+   "name": "New Zealand",
+   "continent": "Oceania",
+   "currency": "NZD",
+   "currency_symbol": "NZ$",
+   "flag_emoji": "🇳🇿",
+   "student_visa_name": "Fee Paying Student Visa",
+   "visa_application_url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+   "post_study_work_name": "Post-study work visa",
+   "top_cities_for_jobs": "Auckland, Wellington, Christchurch",
+   "recommended_banks": "ANZ, ASB, BNZ, Westpac",
+   "banking_setup_docs": "Passport, visa, proof of address, IRD number (if working)",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "July 7",
+   "sim_card_providers": "Spark, Vodafone/One NZ, 2degrees",
+   "transport_passes": "AT HOP (Auckland), Snapper (Wellington)",
+   "grocery_stores": "Countdown/Woolworths, New World, Pak’nSave",
+   "indian_embassy_url": "https://www.hciwellington.gov.in/",
+   "emergency_number": "111",
+   "police_number": "105",
+   "healthcare_system_type": "Public + private",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 800.0,
+    "avg_groceries_monthly": 320.0,
+    "avg_transport_monthly": 120.0,
+    "avg_phone_internet_monthly": 65.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 850,
+     "source": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+     "status": "official",
+     "note": "Fees start from this amount."
+    },
+    "post_study_months": {
+     "value": 36,
+     "source": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
+     "status": "official",
+     "note": "Master's degree with at least 30 weeks of full-time study in New Zealand."
+    },
+    "work_hours": {
+     "value": 25,
+     "source": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+     "status": "official"
+    },
+    "living_year": {
+     "value": 20000,
+     "source": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+     "status": "official"
+    }
+   }
+  },
+  {
+   "code": "singapore",
+   "name": "Singapore",
+   "continent": "Asia",
+   "currency": "SGD",
+   "currency_symbol": "S$",
+   "flag_emoji": "🇸🇬",
+   "student_visa_name": "Student’s Pass",
+   "visa_application_url": "https://www.ica.gov.sg/reside/STP/apply",
+   "post_study_work_name": "Long-Term Visit Pass (job search)",
+   "top_cities_for_jobs": "Singapore",
+   "recommended_banks": "DBS, OCBC, UOB, Standard Chartered",
+   "banking_setup_docs": "Passport, Student Pass, proof of address, university letter",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "April 15",
+   "sim_card_providers": "Singtel, StarHub, M1",
+   "transport_passes": "MRT/bus cards (SimplyGo/EZ-Link)",
+   "grocery_stores": "NTUC FairPrice, Cold Storage, Sheng Siong",
+   "indian_embassy_url": "https://www.hcisingapore.gov.in/",
+   "emergency_number": "999",
+   "police_number": "999",
+   "healthcare_system_type": "Mixed public-private",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 1200.0,
+    "avg_groceries_monthly": 320.0,
+    "avg_transport_monthly": 110.0,
+    "avg_phone_internet_monthly": 55.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 45,
+     "source": "https://www.ica.gov.sg/reside/STP/apply/ihl",
+     "status": "official",
+     "note": "Processing fee only. Issuance is charged separately."
+    },
+    "post_study_months": {
+     "value": null,
+     "source": null,
+     "status": "estimate",
+     "note": "Recent graduates can apply for a Long-Term Visit Pass to look for work. ICA does not publish a fixed length on its page."
+    },
+    "work_hours": {
+     "value": 16,
+     "source": "https://www.mom.gov.sg/newsroom/parliament-questions-and-replies/2021/0802-written-answer-by-minister-for-manpower-on-foreigners-on-student-pass-doing-part-time-work",
+     "status": "official"
+    },
+    "living_year": {
+     "value": 19560,
+     "source": null,
+     "status": "estimate",
+     "note": "Cairnway planning estimate: shared rent, groceries and transport."
+    }
+   }
+  },
+  {
+   "code": "sweden",
+   "name": "Sweden",
+   "continent": "Europe",
+   "currency": "SEK",
+   "currency_symbol": "kr",
+   "flag_emoji": "🇸🇪",
+   "student_visa_name": "Residence permit for studies",
+   "visa_application_url": "https://www.migrationsverket.se/English/Private-individuals/Studying-in-Sweden.html",
+   "post_study_work_name": "Job seeker permit",
+   "top_cities_for_jobs": "Stockholm, Gothenburg, Malmö",
+   "recommended_banks": "SEB, Swedbank, Handelsbanken, Nordea",
+   "banking_setup_docs": "Passport, residence permit, proof of address, personnummer (if issued)",
+   "remittance_services": "Wise, bank transfer",
+   "tax_filing_deadline": "May 2",
+   "sim_card_providers": "Telia, Telenor, Tele2, Tre",
+   "transport_passes": "SL (Stockholm) monthly cards; city passes",
+   "grocery_stores": "ICA, Coop, Willys, Lidl",
+   "indian_embassy_url": "https://www.indianembassystockholm.gov.in/",
+   "emergency_number": "112",
+   "police_number": "114 14",
+   "healthcare_system_type": "Public",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 5500.0,
+    "avg_groceries_monthly": 2500.0,
+    "avg_transport_monthly": 900.0,
+    "avg_phone_internet_monthly": 450.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 1500,
+     "source": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+     "status": "official"
+    },
+    "post_study_months": {
+     "value": 12,
+     "source": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+     "status": "official",
+     "note": "Up to 18 months after a doctorate."
+    },
+    "work_hours": {
+     "value": 15,
+     "source": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+     "status": "official",
+     "note": "For permits granted from 11 June 2026. June to August is exempt."
+    },
+    "living_year": {
+     "value": 127872,
+     "source": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+     "status": "official",
+     "note": "SEK 10,656 a month for 2026 applications."
+    }
+   }
+  },
+  {
+   "code": "dubai",
+   "name": "United Arab Emirates",
+   "continent": "Asia",
+   "currency": "AED",
+   "currency_symbol": "د.إ",
+   "flag_emoji": "🇦🇪",
+   "student_visa_name": "UAE Student Visa",
+   "visa_application_url": "https://u.ae/en/information-and-services/education/student-visa",
+   "post_study_work_name": "Work permit pathways",
+   "top_cities_for_jobs": "Dubai, Abu Dhabi",
+   "recommended_banks": "Emirates NBD, ADCB, Mashreq, HSBC",
+   "banking_setup_docs": "Passport, Emirates ID (after issuance), proof of address",
+   "remittance_services": "Wise, bank transfer, exchange houses",
+   "tax_filing_deadline": "N/A",
+   "sim_card_providers": "Etisalat, du",
+   "transport_passes": "Nol Card (Dubai)",
+   "grocery_stores": "Carrefour, Lulu, Union Coop",
+   "indian_embassy_url": "https://www.indembassyuae.gov.in/",
+   "emergency_number": "999",
+   "police_number": "999",
+   "healthcare_system_type": "Private + regulated insurance",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 4000.0,
+    "avg_groceries_monthly": 1200.0,
+    "avg_transport_monthly": 350.0,
+    "avg_phone_internet_monthly": 220.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 3200,
+     "source": "https://www.emirates247.com/uae-guide/dubai-student-visa-guide-requirements-costs-and-how-to-apply-in-2026/2678",
+     "status": "secondary",
+     "note": "Upper end of a press-reported AED 2,000 to 3,200 range, before a refundable deposit."
+    },
+    "post_study_months": {
+     "value": null,
+     "source": null,
+     "status": "estimate",
+     "note": "No general post-study permit found. Top graduates may qualify for a Golden visa (u.ae)."
+    },
+    "work_hours": {
+     "value": null,
+     "source": null,
+     "status": "estimate",
+     "note": "Part-time work needs a permit; ask your university."
+    },
+    "living_year": {
+     "value": 66600,
+     "source": null,
+     "status": "estimate",
+     "note": "Cairnway planning estimate: shared rent, groceries and transport."
+    }
+   }
+  },
+  {
+   "code": "uk",
+   "name": "United Kingdom",
+   "continent": "Europe",
+   "currency": "GBP",
+   "currency_symbol": "£",
+   "flag_emoji": "🇬🇧",
+   "student_visa_name": "Student visa",
+   "visa_application_url": "https://www.gov.uk/student-visa",
+   "post_study_work_name": "Graduate visa",
+   "top_cities_for_jobs": "London, Manchester, Cambridge, Edinburgh",
+   "recommended_banks": "Monzo, Starling, HSBC, Barclays, Lloyds",
+   "banking_setup_docs": "Passport, BRP/eVisa, proof of address, university letter",
+   "remittance_services": "Wise, Remitly, bank transfer",
+   "tax_filing_deadline": "Varies",
+   "sim_card_providers": "EE, O2, Vodafone, Three, giffgaff",
+   "transport_passes": "Oyster/Travelcard in London; railcards for students",
+   "grocery_stores": "Tesco, Sainsbury’s, ASDA, Lidl, Aldi",
+   "indian_embassy_url": "https://www.hcilondon.gov.in/",
+   "emergency_number": "999",
+   "police_number": "101",
+   "healthcare_system_type": "NHS (public) + private optional",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 900.0,
+    "avg_groceries_monthly": 250.0,
+    "avg_transport_monthly": 120.0,
+    "avg_phone_internet_monthly": 55.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 558,
+     "source": "https://www.gov.uk/student-visa",
+     "status": "official"
+    },
+    "post_study_months": {
+     "value": 18,
+     "source": "https://www.gov.uk/graduate-visa",
+     "status": "official",
+     "note": "For applications from 1 January 2027; 24 months if you apply on or before 31 December 2026. 36 months after a PhD."
+    },
+    "work_hours": {
+     "value": 20,
+     "source": null,
+     "status": "estimate",
+     "note": "Usual degree-level term-time limit; the exact limit is printed on your visa conditions."
+    },
+    "living_year": {
+     "value": 14130,
+     "source": "https://www.gov.uk/student-visa/money",
+     "status": "official",
+     "note": "£1,570 a month in London for up to 9 months; £1,203 a month elsewhere. Hold it for 28 days."
+    }
+   }
+  },
+  {
+   "code": "usa",
+   "name": "United States",
+   "continent": "North America",
+   "currency": "USD",
+   "currency_symbol": "$",
+   "flag_emoji": "🇺🇸",
+   "student_visa_name": "F-1 Student Visa",
+   "visa_application_url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+   "post_study_work_name": "OPT (Optional Practical Training)",
+   "top_cities_for_jobs": "San Francisco Bay Area, Seattle, New York, Austin, Boston",
+   "recommended_banks": "Chase, Bank of America, Wells Fargo, Capital One",
+   "banking_setup_docs": "Passport, I-20, proof of address, campus ID/SSN if available",
+   "remittance_services": "Wise, Remitly, Western Union, bank wire",
+   "tax_filing_deadline": "April 15",
+   "sim_card_providers": "T-Mobile, AT&T, Verizon, Mint Mobile",
+   "transport_passes": "City-specific metro/bus passes (e.g., MTA monthly)",
+   "grocery_stores": "Walmart, Target, Trader Joe’s, Costco",
+   "indian_embassy_url": "https://www.indianembassyusa.gov.in/",
+   "emergency_number": "911",
+   "police_number": "911",
+   "healthcare_system_type": "Private insurance-based",
+   "budget_split_estimate": {
+    "avg_rent_shared_1bhk": 1200.0,
+    "avg_groceries_monthly": 350.0,
+    "avg_transport_monthly": 90.0,
+    "avg_phone_internet_monthly": 80.0
+   },
+   "rules": {
+    "visa_fee_local": {
+     "value": 185,
+     "source": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+     "status": "official",
+     "note": "The separate SEVIS I-901 fee is $350 (ice.gov/sevis/i901/faq)."
+    },
+    "post_study_months": {
+     "value": 12,
+     "source": null,
+     "status": "estimate",
+     "note": "Optional Practical Training; the usual 12 months. A 24-month extension exists for eligible STEM degrees (studyinthestates.dhs.gov)."
+    },
+    "work_hours": {
+     "value": 20,
+     "source": null,
+     "status": "estimate",
+     "note": "On-campus limit in term time; confirm with the school's international office."
+    },
+    "living_year": {
+     "value": 19692,
+     "source": "https://collegescorecard.ed.gov/data/",
+     "status": "official",
+     "note": "Median off-campus living cost reported by 1,185 US schools with graduate programmes. Each school's own figure is on its page."
+    }
+   }
+  }
+ ]
+}

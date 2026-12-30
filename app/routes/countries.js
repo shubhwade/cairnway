@@ -42,7 +42,7 @@ router.get("/:code/earning", (req, res) => {
   const row = find(req.params.code);
   if (!row) return res.status(404).json({ error: "We do not cover that country yet" });
   const { rules } = withRules(row);
-  return res.json({ ok: true, country: { code: row.code, name: row.name, flag_emoji: row.flag_emoji, currency: row.currency }, work: rules.work_hours, afterStudy: rules.post_study_months, options: EARNING });
+  return res.json({ ok: true, country: { code: row.code, name: row.name, currency: row.currency }, work: rules.work_hours, afterStudy: rules.post_study_months, options: EARNING });
 });
 
 // General routes, the same in every country. The country's own legal limit is shown beside them.

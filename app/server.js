@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
@@ -10,11 +11,12 @@ const { getDB, onVercel } = require("./database/db");
 const { isProduction, sessionSecret, baseUrl } = require("./lib/config");
 const { loadUser, startSession, requireAuth, requireAdmin } = require("./lib/middleware");
 const { securityHeaders, rateLimitMiddleware, sameOrigin } = require("./lib/security");
-const { errorHandler, notFoundHandler } = require("./lib/errors");
+const { asyncHandler, errorHandler, notFoundHandler } = require("./lib/errors");
 const { freshRates } = require("./lib/forex");
 const { aiConfigured } = require("./lib/ai");
 const { emailConfigured } = require("./lib/email");
 const store = require("./lib/store");
+const carry = require("./lib/carry");
 const { mountPages } = require("./lib/pages");
 const { version } = require("../package.json");
 
@@ -24,20 +26,28 @@ app.set("trust proxy", 1);
 app.use(securityHeaders);
 app.use("/fonts", express.static(path.join(__dirname, "public", "fonts"), { maxAge: "30d" }));
 app.use(express.static(path.join(__dirname, "public"), { index: false })); // browsers check for a new version each time
+// The page's sliders run the server's own estimate code, so the two always agree.
+const estimateCode = `const code = { exports: {} };\n((module) => {\n${fs.readFileSync(path.join(__dirname, "lib", "admitEstimate.js"), "utf8")}\n})(code);\nexport const { estimateAdmission, RULES } = code.exports;\n`;
+app.get("/js/admit-math.js", (req, res) => res.type("js").send(estimateCode));
 app.use(rateLimitMiddleware(1000, 15 * 60 * 1000));
 
-const googleConfigured = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+// Links from Google or an email arrive without the browser's copy of the account.
+const googleConfigured = () => !carry.active() && Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 // Health and capabilities. Registered before sessions so it works even when
 // the server is missing its secret.
-app.get("/api/status", (req, res) => {
+app.get("/api/status", asyncHandler(async (req, res) => {
   const db = getDB();
+  const storeProblem = await store.problem();
   const count = (table) => db.prepare(`SELECT COUNT(*) FROM ${table}`).pluck().get();
   res.json({
     ok: true,
     version,
-    durable: !onVercel() || store.enabled(),
-    features: { ai: aiConfigured(), email: emailConfigured(), google: googleConfigured() },
+    durable: !onVercel() || (store.enabled() && !storeProblem),
+    // Written for the site's owner. It never holds a secret.
+    problem: storeProblem,
+    googleCallback: googleConfigured() ? `${baseUrl()}/auth/google/callback` : null,
+    features: { ai: aiConfigured(), email: !carry.active() && emailConfigured(), google: googleConfigured() },
     data: {
       universities: count("universities"),
       courses: count("courses"),
@@ -45,9 +55,8 @@ app.get("/api/status", (req, res) => {
       scholarships: count("scholarships"),
     },
   });
-});
+}));
 
-app.use(express.json({ limit: "1mb" }));
 app.use(
   cookieSession({
     name: "cairnway",
@@ -59,6 +68,8 @@ app.use(
   }),
 );
 app.use(sameOrigin);
+carry.mountCarry(app);
+app.use(express.json({ limit: "1mb" }));
 app.use(["/api", "/auth"], (req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   next();

@@ -1,7 +1,8 @@
-      <div class="head"><div><h1>Admit estimate</h1><p>Choose up to ten courses. You get a balanced view of your list, and every step behind each number.</p></div></div>
+      <div class="head"><div><h1>Admit estimate</h1><p>Choose up to ten courses. Compare your chances on one scale, then see what would move them.</p></div></div>
       <div class="split even">
         <section><label class="field"><span>Find a course</span><input id="search" type="search" placeholder="Subject, university or both" autocomplete="off" /></label><ul class="list" id="found" style="margin-top:14px" aria-live="polite"></ul></section>
-        <section class="panel"><div class="title"><h2>Your picks</h2><span id="tally" class="quiet"></span></div><ul class="list" id="picked"></ul><div class="row"><button class="btn ink" id="run" type="button" disabled>Estimate these</button></div></section>
+        <section><div class="title"><h2>Your picks</h2><span id="tally" class="quiet"></span></div><ul class="list" id="picked"></ul><div class="row"><button class="btn ink" id="run" type="button" disabled>Estimate these</button></div></section>
       </div>
-      <section id="results" aria-live="polite"></section>
-      <section><h2 style="margin-bottom:16px">Earlier estimates</h2><ul class="list" id="history" aria-busy="true"><li class="ghost"></li></ul></section>
+      <section id="results" aria-live="polite" hidden></section>
+      <section id="lab" hidden></section>
+      <section><div class="title"><h2>Earlier estimates</h2></div><div id="history" aria-busy="true"><div class="ghost"></div></div></section>

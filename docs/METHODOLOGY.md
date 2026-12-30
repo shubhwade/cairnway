@@ -75,6 +75,20 @@ Code: [`app/lib/resumeReview.js`](../app/lib/resumeReview.js)
 
 Without AI, fixed rules look for the usual sections, named skills, action words, measured results, links and a sensible length. The overall score is the average of academics, skills, experience and presentation. With an AI key, the model's review replaces a field only when it has the right shape.
 
+Each suggested fix is scored again on its own, and the page shows the points it would add. The fixes overlap, so the total for all of them is worked out together and is not the sum of the parts. These points appear only when the fixed rules wrote the review.
+
+## Analysis panels
+
+Code: [`app/public/js/odds.js`](../app/public/js/odds.js). The estimates that move with the sliders run the server's own [`admitEstimate.js`](../app/lib/admitEstimate.js) in the browser, so they cannot drift from it.
+
+- **At least one offer** is a range. The low end is your best single chance. The high end is `1 − (1 − p₁)(1 − p₂)…`, which treats decisions as independent. Universities look for similar things, so the truth lies between. **How many offers** uses the independent figure throughout.
+- **What would help most** raises one thing at a time (GRE by 10, one paper, one project, six months of work) and averages the change across your list.
+- **Loan gone in** takes two years at the course's yearly cost, uses savings first, adds simple interest for 30 months, then pays a fixed share of yearly pay before tax: `n = −ln(1 − B × i ÷ payment) ÷ ln(1 + i)`. If the payment is below the monthly interest, the page says never. Tax, raises and exchange rate moves are left out.
+- **What moves your payment** changes one term of the loan and keeps the rest.
+- **Pay ranges by field** use the median pay each programme reports, for fields with at least five. The bar holds the middle half and the line the middle 80%. Every programme counts once, whatever its size.
+- **Country ranking** scales each rule from 0 for the worst of the 13 to 1 for the best, multiplies by your weight and divides by the total weight. A missing rule scores 0.
+- **Hourly pay that would cover living costs** is a year's living money divided by the weekly limit times 52.
+
 ## Scholarship matches
 
 Code: [`app/lib/scholarshipMatcher.js`](../app/lib/scholarshipMatcher.js)

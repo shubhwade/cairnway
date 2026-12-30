@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS portfolios (
 CREATE TABLE IF NOT EXISTS countries (
   id INTEGER PRIMARY KEY,
   code TEXT UNIQUE NOT NULL,
-  name TEXT, continent TEXT, currency TEXT, currency_symbol TEXT, flag_emoji TEXT,
+  name TEXT, continent TEXT, currency TEXT, currency_symbol TEXT,
   exchange_rate_to_inr REAL, exchange_rate_updated_at TEXT,
   student_visa_name TEXT, visa_application_url TEXT, post_study_work_name TEXT,
   student_visa_fee_local REAL, work_hrs_week_during_study REAL,

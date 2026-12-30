@@ -4,11 +4,13 @@
  * SQLite stays the working database. On Vercel its file lives in a temporary
  * folder, so with a Redis REST store connected (Upstash, from Vercel's Storage
  * tab) each person's rows are saved as one snapshot after every change and
- * loaded again on whichever instance serves their next request. Without a
- * store nothing here runs, and a server with a real disk does not need it.
+ * loaded again on whichever instance serves their next request. A server with
+ * a real disk does not need it. Without a store, app/lib/carry.js steps in.
  */
 const crypto = require("crypto");
 const { getDB } = require("../database/db");
+const { tidy } = require("./config");
+const { UserError } = require("./errors");
 
 const PREFIX = "cairnway:";
 
@@ -29,27 +31,82 @@ const OWNED = [
   ["user_shortlists", "user_id = ?"],
 ];
 
+// Without a store there is nowhere to share posts, so your own travel with you.
+const OWN_POSTS = "post_id IN (SELECT id FROM community_posts WHERE user_id = ?)";
+const CARRIED = [...OWNED, ["community_posts", "user_id = ?"], ["community_comments", OWN_POSTS], ["community_votes", OWN_POSTS]];
+
 const versions = new Map(); // user id -> version this instance holds
 
-function config() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token } : null;
+/** Vercel lets you put a prefix before the names it adds, such as STORAGE_KV_REST_API_URL. */
+const setting = (name) => process.env[name] || process.env[Object.keys(process.env).find((k) => k.endsWith(`_${name}`) && process.env[k])];
+
+const ADVICE = "Copy both values from the REST part of your database's page at Upstash, then redeploy.";
+
+/** The connection, or what is wrong with the settings. Both are empty when nothing is set. */
+function settings() {
+  const url = tidy(setting("KV_REST_API_URL") || process.env.UPSTASH_REDIS_REST_URL).replace(/\/+$/, "");
+  const token = tidy(setting("KV_REST_API_TOKEN") || process.env.UPSTASH_REDIS_REST_TOKEN);
+  if (!url && !token) return {};
+  if (!url) return { problem: `KV_REST_API_URL is empty. ${ADVICE}` };
+  if (!token) return { problem: `KV_REST_API_TOKEN is empty. ${ADVICE}` };
+  if (/rediss?:\/\//.test(url)) return { problem: `KV_REST_API_URL holds a redis:// address. It must be the one that starts with https://. ${ADVICE}` };
+  if (/\s|:\/\//.test(token)) return { problem: `KV_REST_API_TOKEN holds an address or a command, not a token. ${ADVICE}` };
+  // The console shows the endpoint without https:// in front.
+  const full = /^https?:\/\//.test(url) ? url : `https://${url}`;
+  if (!URL.canParse(full) || /\s/.test(url)) return { problem: `KV_REST_API_URL is not a web address. ${ADVICE}` };
+  return { connection: { url: full, token } };
 }
 
-const enabled = () => Boolean(config());
+const enabled = () => Boolean(settings().connection);
+
+class StoreError extends UserError {
+  constructor(problem) {
+    super("This site cannot reach its account database right now, so nothing was saved. Please try again in a minute.", 503);
+    this.problem = problem;
+  }
+}
+
+/** Turns a refusal into something the site's owner can act on. It never repeats the token. */
+function explain(status, text) {
+  if (/NOPERM|READONLY|read.?only/i.test(text)) return `The database accepts reads but not changes, so this is its read-only token. Use the standard token as KV_REST_API_TOKEN. ${ADVICE}`;
+  if (status === 401 || status === 403 || /WRONGPASS|unauthorized/i.test(text)) return `The database refused KV_REST_API_TOKEN. ${ADVICE}`;
+  if (status === 404) return `KV_REST_API_URL does not lead to a database. ${ADVICE}`;
+  return `The database answered with an error (${status}).`;
+}
 
 async function command(...args) {
-  const { url, token } = config();
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(args.map(String)),
-    signal: AbortSignal.timeout(5000),
-  });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok || body.error) throw new Error(`Store refused ${args[0]}: ${body.error || response.status}`);
-  return body.result;
+  const { url, token } = settings().connection;
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(args.map(String)),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (err) {
+    const problem = err.name === "TimeoutError" ? "The database did not answer in time." : `Nothing answered at KV_REST_API_URL. Check that the database still exists. ${ADVICE}`;
+    console.error(`Store: ${problem} (${err.cause?.code || err.name})`);
+    throw new StoreError(problem);
+  }
+  const body = await response.json().catch(() => null);
+  if (response.ok && body && !body.error && "result" in body) return body.result;
+  const problem = body || !response.ok ? explain(response.status, String(body?.error || "")) : `KV_REST_API_URL answers, but not as a database. ${ADVICE}`;
+  console.error(`Store refused ${args[0]}: ${problem}`);
+  throw new StoreError(problem);
+}
+
+let checked = { until: 0 };
+/** Tries a real write, because a read-only token passes any other test. Null when all is well. */
+async function problem() {
+  const found = settings();
+  if (!found.connection) return found.problem || null;
+  const same = checked.url === found.connection.url && checked.token === found.connection.token;
+  if (!same || checked.until < Date.now()) {
+    const result = command("SET", `${PREFIX}check`, "1", "EX", "60").then(() => null, (err) => err.problem);
+    checked = { ...found.connection, until: Date.now() + 10000, result };
+  }
+  return checked.result;
 }
 
 const userKey = (id) => `${PREFIX}user:${id}`;
@@ -69,8 +126,25 @@ function insertRows(db, table, rows) {
   }
 }
 
-function deleteOwned(db, userId) {
-  for (const [table, where] of [...OWNED].reverse()) db.prepare(`DELETE FROM ${table} WHERE ${where}`).run(userId);
+function deleteOwned(db, userId, list = OWNED) {
+  for (const [table, where] of [...list].reverse()) db.prepare(`DELETE FROM ${table} WHERE ${where}`).run(userId);
+}
+
+const rowsOf = (db, userId, list) =>
+  Object.fromEntries(list.map(([table, where]) => [table, db.prepare(`SELECT * FROM ${table} WHERE ${where}`).all(userId)]));
+
+/** Everything one person's browser needs to carry. */
+const snapshot = (db, userId) => rowsOf(db, userId, CARRIED);
+
+function restore(db, tables) {
+  const [user] = tables.users;
+  db.transaction(() => {
+    // Another browser may have used the same address on this server.
+    const other = db.prepare("SELECT id FROM users WHERE email = ? AND id <> ?").pluck().get(user.email, user.id);
+    if (other) deleteOwned(db, other, CARRIED);
+    deleteOwned(db, user.id, CARRIED);
+    for (const [table] of CARRIED) insertRows(db, table, tables[table]);
+  })();
 }
 
 /** Make this instance's rows for one person match the stored snapshot. */
@@ -97,9 +171,7 @@ async function pullUser(userId) {
 async function pushUser(userId) {
   if (!enabled() || !userId) return;
   const db = getDB();
-  const tables = Object.fromEntries(
-    OWNED.map(([table, where]) => [table, db.prepare(`SELECT * FROM ${table} WHERE ${where}`).all(userId)]),
-  );
+  const tables = rowsOf(db, userId, OWNED);
   if (!tables.users.length) return;
   const version = crypto.randomUUID();
   await command("HSET", userKey(userId), "data", JSON.stringify(tables), "version", version);
@@ -185,7 +257,7 @@ function syncUser(req, res, next) {
       .catch((err) => {
         console.error("Could not save to the durable store:", err.message);
         versions.delete(userId);
-        const body = JSON.stringify({ error: "Your change could not be saved. Please try again." });
+        const body = JSON.stringify({ error: err.expose ? err.message : "Your change could not be saved. Please try again." });
         res.statusCode = 503;
         res.setHeader("Content-Type", "application/json; charset=utf-8");
         res.setHeader("Content-Length", Buffer.byteLength(body));
@@ -199,6 +271,6 @@ function syncUser(req, res, next) {
 }
 
 module.exports = {
-  enabled, syncUser, pullUser, pushUser, pullByEmail, claimEmail, removeUser,
-  pullPosts, pushPost, pullOutcomes, pushOutcome, deleteOwned, OWNED,
+  enabled, problem, syncUser, pullUser, pushUser, pullByEmail, claimEmail, removeUser,
+  pullPosts, pushPost, pullOutcomes, pushOutcome, deleteOwned, snapshot, restore, OWNED,
 };

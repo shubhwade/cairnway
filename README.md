@@ -2,35 +2,45 @@
 
 Cairnway helps Indian students plan a degree abroad. It estimates admission chances, matches scholarships, compares living costs in 13 countries and shows what an education loan really costs, and it tells you where every figure comes from.
 
-![Six stones, one for each part of a plan, drop into a balanced cairn](docs/images/cairn.gif)
+![A stack of engraved stones turns and lifts apart beside the words Plan your degree abroad](docs/images/home.gif)
 
-[![CI](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-1b2430)](LICENSE)
+[![CI](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhwade/cairnway/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-7d1736)](LICENSE)
 
-Hikers stack stones into a cairn so the next person can find the way. In Cairnway each part of your plan is a stone, and the dashboard shows which ones you have placed.
+Hikers stack stones into a cairn so the next person can find the way. In Cairnway each part of your plan is a stone, and your plan page shows which ones you have placed.
 
-![A finished plan on the dashboard](docs/images/dashboard.png)
+![A plan with chances, costs and the next step](docs/images/dashboard.png)
 
 ## What you can do
 
 | Stone | What it does |
 | --- | --- |
 | **Profile** | Scores your academics, tests, work, research and finances with a fixed, published formula. |
-| **Resume check** | Reads a PDF and lists what to fix first. It works without AI, and a key adds written advice. |
+| **Resume check** | Reads a PDF and lists what to fix first, with the points each fix is worth. It works without AI, and a key adds written advice. |
 | **Admit estimate** | Estimates up to ten courses at once and shows every step behind each number. |
 | **Scholarships** | Matches 48 awards to your countries and degree, with a link to each provider. |
 | **Loan plan** | Works out payments, study-period interest and total cost, compares lenders and tracks real loans. |
 | **Shortlist** | A board you drag cards across, from researching to decision. |
 
-There are also country guides, a side-by-side country comparison, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
+There are also country guides with a globe you can turn, part-time work limits, monthly budgets, a portfolio check, and a community with anonymous posts.
+
+## Questions it can answer
+
+- **Does this programme pay for its price?** Every US programme is plotted against the same field elsewhere, by cost and by pay after one and four years.
+- **When would the loan be gone?** Change your savings, rate and pay, and compare staying in the US, earning a quarter less and returning to India.
+- **What should I improve first?** Move your scores and watch the whole list respond, with the odds of each number of offers.
+- **Which country suits me?** Weight living costs, stay-back time, work hours and visa fees, and all 13 countries re-rank.
+- **What makes a loan expensive?** See which term moves the payment most, and what an extra ₹5,000 a month saves.
+
+![Pay against yearly cost for every programme in one field](docs/images/course.png)
 
 <table>
   <tr>
-    <td><img src="docs/images/estimate.png" alt="An admit estimate with each step explained" /></td>
+    <td><img src="docs/images/estimate.png" alt="Chances at several universities on one scale, with sliders for your scores" /></td>
     <td><img src="docs/images/loan.png" alt="Loan sliders beside the balance over time" /></td>
   </tr>
   <tr>
     <td><img src="docs/images/countries.png" alt="Germany, the UK and the US compared, each figure labelled with its source" /></td>
-    <td><img src="docs/images/shortlist.png" alt="Applications on the shortlist board" /></td>
+    <td><img src="docs/images/shortlist.png" alt="Applications on the shortlist board, compared side by side" /></td>
   </tr>
 </table>
 
@@ -77,7 +87,7 @@ Every country figure is labelled *official*, *reported* or *estimate*. Figures t
 
 ## How it is built
 
-- **Server:** Express and SQLite. With an Upstash Redis store connected, accounts also survive on hosts without a disk, such as Vercel.
+- **Server:** Express and SQLite. On hosts without a disk, such as Vercel, a free Upstash Redis database keeps the accounts. Until you connect one, each browser carries an encrypted copy of its own.
 - **Pages:** plain HTML, CSS and JavaScript modules, with no framework, no build step and no scripts from other sites.
 - **Security:** private resume files, escaped templates, a strict content policy and single-use reset links. See [SECURITY.md](SECURITY.md).
 
@@ -99,9 +109,10 @@ e2e/          one student's journey in a real browser
 npm test                # about 5 seconds, no network
 npm run lint
 npm run test:browser    # needs Chrome
+npm run test:servers    # the same journey, across three servers that share nothing
 ```
 
-GitHub runs all three on every pull request. The data refresh and release pipelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+GitHub runs them all on every pull request. The data refresh and release pipelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

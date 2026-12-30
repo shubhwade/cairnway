@@ -1,6 +1,6 @@
 const express = require("express");
 const { getDB } = require("../database/db");
-const { runPrediction } = require("../lib/predictions");
+const { runPrediction, basisFor } = require("../lib/predictions");
 const { asyncHandler } = require("../lib/errors");
 const { notify } = require("../lib/notify");
 
@@ -28,6 +28,11 @@ router.get("/", (req, res) => {
     .all(req.user.id);
   return res.json({ ok: true, predictions });
 });
+
+router.get("/basis", asyncHandler(async (req, res) => {
+  const ids = [...new Set(String(req.query.courses || "").split(",").map(Number))].filter((n) => Number.isInteger(n) && n > 0).slice(0, 12);
+  return res.json({ ok: true, ...(await basisFor(req.user.id, ids)) });
+}));
 
 router.get("/:id", (req, res) => {
   const row = getDB().prepare("SELECT * FROM admit_predictions WHERE id = ? AND user_id = ?").get(Number(req.params.id), req.user.id);

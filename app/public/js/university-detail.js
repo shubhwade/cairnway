@@ -9,6 +9,11 @@ async function load() {
   if (!slug) return draw($("#body"), empty("Choose a university", "Open one from the list.", ["Universities", "/universities"]));
   const { university: u, courses: found, saved } = await api(`/api/universities/${encodeURIComponent(slug)}`);
   courses = found;
+  const usual = found.length ? new Map((await api("/api/courses/fields")).fields.map((f) => [f.code, f.median])) : new Map();
+  const gaps = found.filter((c) => c.median_starting_salary_local && usual.has(c.cip_code)).map((c) => ({ ...c, gap: c.median_starting_salary_local - usual.get(c.cip_code) })).sort((a, b) => b.gap - a.gap);
+  const above = gaps.filter((c) => c.gap > 0).length;
+  const few = gaps.length > 12 ? [...gaps.slice(0, 6), ...gaps.slice(-6)] : gaps;
+  const widest = Math.max(...gaps.map((c) => Math.abs(c.gap)), 1);
   document.title = `${u.name} · Cairnway`;
   $("#title").textContent = u.name;
   $("#sub").textContent = [u.city, u.state_province, u.country_name].filter(Boolean).join(", ");
@@ -33,6 +38,7 @@ async function load() {
       <div><dt>Type</dt><dd style="text-transform:capitalize">${u.university_type || "Not published"}</dd></div>
     </dl>
     <p class="quiet" style="margin-top:20px">Tuition is the out-of-state undergraduate price. Master's fees differ by programme, so confirm them with the department. Source: <a href="https://collegescorecard.ed.gov/school/?${u.college_scorecard_id}" target="_blank" rel="noreferrer">College Scorecard</a>.</p>
+    ${gaps.length > 1 ? html`<section class="panel"><h2>Pay against the usual for each field</h2><p style="margin:8px 0 22px;max-width:64ch">${above} of ${gaps.length} programmes here pay more than the middle programme in the same field across the US.${gaps.length > 12 ? " The six furthest above and below are shown." : ""}</p><div class="gaps">${few.map((c) => html`<a class="${c.gap < 0 ? "under" : ""}" href="/course-detail?id=${c.id}"><b>${c.name}</b><span class="num">${c.gap < 0 ? "−" : "+"}${money(Math.abs(c.gap), "USD")}</span><i style="--n:${(Math.abs(c.gap) / widest) * 50}"></i></a>`)}</div></section>` : ""}
     <section><div class="title"><h2>${number(courses.length)} master's programmes</h2><label class="field"><span class="quiet">Find a programme</span><input type="search" id="narrow" /></label></div><ul class="list" id="courses">${courses.map(courseRow)}</ul></section>`);
 }
 on("input", "#narrow", (el) => {

@@ -2,6 +2,7 @@
  * One made-up student uses the whole site in a real browser.
  *
  *   npm run test:browser             checks every step
+ *   npm run test:servers             the same journey, across three servers that share nothing
  *   npm run screenshots              the same journey, and saves docs/images/*.png
  *
  * It needs Chrome. Set CHROME_PATH if yours is somewhere unusual.
@@ -14,17 +15,27 @@ const path = require("node:path");
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "cairnway-e2e-"));
 Object.assign(process.env, { DB_PATH: ":memory:", UPLOAD_DIR: temporary, SESSION_SECRET: "browser-test-only", CAIRNWAY_OFFLINE: "1" });
 for (const name of ["VERCEL", "NODE_ENV", "KV_REST_API_URL", "UPSTASH_REDIS_REST_URL", "GEMINI_API_KEY", "OPENAI_API_KEY", "HUGGINGFACE_API_KEY", "FIRECRAWL_API_KEY", "SMTP_HOST", "GOOGLE_CLIENT_ID", "CLOUDINARY_CLOUD_NAME", "BASE_URL"]) process.env[name] = "";
-const { app } = require("../app/server");
+const { startServers } = require("./many-servers");
 const { makePdf, SAMPLE_RESUME } = require("../tests/make-pdf");
 
 const SHOOT = process.argv.includes("--screenshots");
+const MANY = process.argv.includes("--servers");
 const IMAGES = path.join(__dirname, "..", "docs", "images");
 
-async function main() {
+async function startOne() {
+  const { app } = require("../app/server");
   const server = await new Promise((resolve) => {
     const s = app.listen(0, "127.0.0.1", () => resolve(s));
   });
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const stop = () => {
+    server.closeAllConnections();
+    server.close();
+  };
+  return { base: `http://127.0.0.1:${server.address().port}`, stop };
+}
+
+async function main() {
+  const { base, stop } = MANY ? await startServers() : await startOne();
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", baseURL: base });
   const page = await context.newPage();
@@ -49,11 +60,14 @@ async function main() {
     console.log(`ok  ${name}`);
   };
 
-  await step("the homepage works out a loan", async () => {
+  await step("the homepage says what Cairnway is and counts the catalogue", async () => {
     await page.goto("/");
-    await page.getByText("₹68,142").waitFor();
-    await page.getByText("Counted from the live catalogue just now.").waitFor();
+    await page.getByRole("heading", { level: 1, name: "Plan your degree abroad" }).waitFor();
+    await page.locator("#cairn").waitFor({ state: "attached" }); // hidden where the browser has no WebGL
+    await page.waitForLoadState("networkidle");
     await shoot("home");
+    await page.locator("[data-count=courses]").scrollIntoViewIfNeeded();
+    await page.locator("[data-count=courses]", { hasText: "13,720" }).waitFor();
   });
   await step("a new student signs up and fills in a profile", async () => {
     await page.goto("/dashboard");
@@ -100,7 +114,7 @@ async function main() {
     await says("review is ready");
     await go();
     await page.waitForURL("**/dashboard");
-    await page.getByRole("heading", { name: "Next stone" }).waitFor();
+    await page.getByRole("heading", { name: /^Next: / }).waitFor();
   });
   await step("courses are estimated together and shortlisted", async () => {
     await open("/predict");
@@ -118,12 +132,24 @@ async function main() {
     await page.getByRole("dialog").getByText("Starting point", { exact: true }).waitFor();
     await page.keyboard.press("Escape");
   });
+  await step("the list answers when scores change", async () => {
+    const one = page.locator("[data-one]"), before = await one.textContent();
+    await page.locator("#lab [name=bachelors_gpa]").fill("5");
+    if ((await one.textContent()) === before) throw new Error("the estimates did not move");
+    await page.getByRole("button", { name: "Back to my profile" }).click();
+    if ((await one.textContent()) !== before) throw new Error("the estimates did not return");
+  });
   await step("a course shows its estimate and accepts a result", async () => {
     await open("/course-detail?id=2114401101");
     await page.getByRole("button", { name: "Estimate my chances" }).click();
     await page.getByRole("heading", { name: "Your admit estimate" }).waitFor();
     await page.evaluate(() => scrollTo(0, 0));
     await shoot("estimate");
+    await page.locator("#peers circle").first().waitFor();
+    await page.getByRole("button", { name: "After 4 years" }).click();
+    await page.locator("#free [name=savings]").fill("100");
+    await page.locator("#against").evaluate((el) => scrollTo(0, el.offsetTop - 90));
+    if (SHOOT) await page.screenshot({ path: path.join(IMAGES, "course.png") });
     await page.getByRole("button", { name: "Add your result" }).click();
     await page.getByText("Admitted", { exact: true }).click();
     await page.getByRole("button", { name: "Add result" }).click();
@@ -139,10 +165,25 @@ async function main() {
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await says("Saved");
   });
+  await step("fields and universities are plotted", async () => {
+    await open("/courses");
+    await page.getByRole("tab", { name: "Fields compared" }).click();
+    await page.getByLabel("Find a field").fill("statistics");
+    await page.locator(".ranges a", { hasText: "Statistics" }).first().waitFor();
+    await open("/universities");
+    await page.getByRole("tab", { name: "Cost against selectivity" }).click();
+    await page.locator("#map-form [name=state]").selectOption("TX");
+    await page.locator("#dots circle").first().waitFor();
+  });
   await step("countries are compared", async () => {
     await open("/countries");
     await page.locator("#table table").waitFor();
     await shoot("countries");
+    await page.locator("#weights [name=living]").fill("10");
+    for (const name of ["stay", "hours", "visa"]) await page.locator(`#weights [name=${name}]`).fill("0");
+    await page.locator("#ranking li:first-child", { hasText: "Japan" }).waitFor();
+    await open("/country-detail?code=japan");
+    await page.locator("dd", { hasText: "Not published" }).waitFor();
     await open("/country-detail?code=uk");
     await page.getByText("Official visa page").waitFor();
     await open("/earning?code=uk");
@@ -161,7 +202,9 @@ async function main() {
     await open("/shortlist");
     await page.locator("[data-column=Applying] article").waitFor();
     await page.getByText("Deadline 15 January").waitFor();
-    await shoot("shortlist");
+    await page.getByRole("heading", { name: "Side by side" }).waitFor();
+    await page.locator(".abreast tbody tr").nth(2).waitFor();
+    await shoot("shortlist", { fullPage: true });
   });
   await step("a scholarship is saved", async () => {
     await open("/scholarships?view=matched");
@@ -175,6 +218,9 @@ async function main() {
     await says("largest loan");
     await page.locator("#chart svg").waitFor();
     await shoot("loan");
+    await page.getByRole("button", { name: "Keep these terms" }).click();
+    await page.locator("[data-rate='8.5'][data-years='10']").click();
+    await page.getByText("The sliders would cost").waitFor();
     await page.getByRole("tab", { name: "Lenders" }).click();
     await page.locator("#lenders li").first().waitFor();
     await page.getByRole("tab", { name: "Living costs" }).click();
@@ -207,7 +253,7 @@ async function main() {
   });
   await step("the plan is complete", async () => {
     await open("/dashboard");
-    await page.getByRole("heading", { name: "Every stone is placed" }).waitFor();
+    await page.getByRole("heading", { name: "All six are done" }).waitFor();
     await shoot("dashboard");
     await open("/resume");
     await shoot("resume");
@@ -237,8 +283,7 @@ async function main() {
     if (problems.length) throw new Error(problems.join("\n"));
   });
   await browser.close();
-  server.closeAllConnections();
-  server.close();
+  stop();
 }
 
 main()

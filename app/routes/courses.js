@@ -12,6 +12,7 @@ const SORTS = {
   cost: "c.coa_total_local ASC NULLS LAST, c.id",
   salary: "c.median_starting_salary_local DESC NULLS LAST, c.id",
 };
+const MIN_PEERS = 5; // fewer than this says little about a field
 const FROM = `FROM courses c JOIN universities u ON u.id = c.university_id JOIN countries co ON co.id = u.country_id`;
 
 function filters(query) {
@@ -43,11 +44,32 @@ router.get("/", (req, res) => {
       `SELECT c.id, c.name, c.degree, c.cip_code, c.graduates_count, c.stem_designated, c.coa_total_local, c.coa_total_inr,
               c.median_starting_salary_local, c.median_salary_4yr_local,
               u.name AS university_name, u.slug AS university_slug, u.city, u.state_province,
-              co.code AS country_code, co.flag_emoji, co.currency
+              co.code AS country_code, co.currency
        ${FROM} ${where} ORDER BY ${order} LIMIT ? OFFSET ?`,
     )
     .all(...values, limit, offset);
   return res.json({ ok: true, courses, total, page, pages: Math.ceil(total / limit) || 1 });
+});
+
+const at = (sorted, share) => (sorted.length ? sorted[Math.round((sorted.length - 1) * share)] : null);
+
+/** Pay and cost for each field of study, from the programmes that report them. */
+router.get("/fields", (req, res) => {
+  const fields = new Map();
+  for (const c of getDB().prepare("SELECT cip_code, name, graduates_count, coa_total_local AS cost, median_starting_salary_local AS pay FROM courses").all()) {
+    if (!fields.has(c.cip_code)) fields.set(c.cip_code, { code: c.cip_code, name: c.name, programmes: 0, graduates: 0, pay: [], cost: [] });
+    const f = fields.get(c.cip_code);
+    f.programmes += 1;
+    f.graduates += c.graduates_count || 0;
+    if (c.pay) f.pay.push(c.pay);
+    if (c.cost) f.cost.push(c.cost);
+  }
+  const rows = [...fields.values()].filter((f) => f.pay.length >= MIN_PEERS).map(({ pay, cost, ...f }) => {
+    pay.sort((a, b) => a - b);
+    cost.sort((a, b) => a - b);
+    return { ...f, reporting: pay.length, low: at(pay, 0.1), q1: at(pay, 0.25), median: at(pay, 0.5), q3: at(pay, 0.75), high: at(pay, 0.9), cost: at(cost, 0.5) };
+  });
+  return res.json({ ok: true, fields: rows.sort((a, b) => b.median - a.median) });
 });
 
 const findCourse = (id) => getDB().prepare("SELECT id FROM courses WHERE id = ?").get(Number(id));
@@ -64,6 +86,21 @@ router.get("/:id", (req, res) => {
   if (!course) return res.status(404).json({ error: "We could not find that course" });
   const saved = Boolean(req.user && db.prepare("SELECT 1 FROM saved_courses WHERE user_id = ? AND course_id = ?").get(req.user.id, course.id));
   return res.json({ ok: true, course, saved });
+});
+
+/** The same field at every other university, for pay against cost. */
+router.get("/:id/peers", (req, res) => {
+  const db = getDB();
+  const course = db.prepare("SELECT cip_code, name FROM courses WHERE id = ?").get(Number(req.params.id));
+  if (!course) return res.status(404).json({ error: "We could not find that course" });
+  const peers = db
+    .prepare(
+      `SELECT c.id, u.name AS university, u.undergrad_admission_rate AS rate, c.coa_total_local AS cost,
+              c.median_starting_salary_local AS pay1, c.median_salary_4yr_local AS pay4
+       ${FROM} WHERE c.cip_code = ? AND (c.median_starting_salary_local IS NOT NULL OR c.median_salary_4yr_local IS NOT NULL OR c.id = ?)`,
+    )
+    .all(course.cip_code, Number(req.params.id));
+  return res.json({ ok: true, field: course.name, peers });
 });
 
 router.get("/:id/crowdsourced", asyncHandler(async (req, res) => {

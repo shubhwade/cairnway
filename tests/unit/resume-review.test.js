@@ -29,3 +29,13 @@ test("an AI reply with the wrong shape cannot replace good fields", () => {
   assert.deepEqual(merged.strengths, base.strengths);
   assert.equal(merged.summary, base.summary);
 });
+
+test("each fix says what it is worth, and all of them together reach the promised score", () => {
+  const thin = reviewResume("I am a student looking for a chance to study abroad and learn many new things.");
+  assert.ok(thin.weaknesses.every((w, i, all) => w.gain >= 0 && (!i || all[i - 1].gain >= w.gain)));
+  assert.ok(thin.possibleScore > thin.overallScore && thin.possibleScore <= 100);
+  const { overallScore, weaknesses } = reviewResume(GOOD);
+  const link = weaknesses.find((w) => w.point === "No links");
+  assert.equal(link, undefined);
+  assert.equal(reviewResume(GOOD.replace("github.com/asha-example", "")).weaknesses.find((w) => w.point === "No links").gain, overallScore - reviewResume(GOOD.replace("github.com/asha-example", "")).overallScore);
+});

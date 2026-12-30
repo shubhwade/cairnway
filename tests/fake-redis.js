@@ -21,14 +21,22 @@ async function startFakeRedis() {
     HDEL: (key, field) => Number(data.get(key)?.delete(field) || false),
     HGETALL: (key) => [...(data.get(key) || [])].flat(),
   };
-  const state = { data, failing: false, seen: [] };
+  const state = { data, failing: false, readOnly: false, seen: [] };
   const server = http.createServer(async (req, res) => {
     let body = "";
     for await (const chunk of req) body += chunk;
     const [name, ...args] = JSON.parse(body);
     state.seen.push(name);
     res.setHeader("Content-Type", "application/json");
-    if (state.failing || req.headers.authorization !== "Bearer test-token") {
+    if (req.headers.authorization !== "Bearer test-token") {
+      res.statusCode = 401;
+      return res.end(JSON.stringify({ error: "WRONGPASS invalid or missing auth token" }));
+    }
+    if (state.readOnly && !/GET/.test(name)) {
+      res.statusCode = 400;
+      return res.end(JSON.stringify({ error: `NOPERM this user has no permissions to run the '${name.toLowerCase()}' command` }));
+    }
+    if (state.failing) {
       res.statusCode = 500;
       return res.end(JSON.stringify({ error: "unavailable" }));
     }

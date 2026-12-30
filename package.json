@@ -1,6 +1,6 @@
 {
   "name": "cairnway",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Study-abroad planner for Indian students: admit estimates, scholarships, living costs and loan planning",
   "license": "MIT",
@@ -20,6 +20,7 @@
     "lint": "eslint .",
     "check": "npm run lint && npm test",
     "test:browser": "node e2e/journey.js",
+    "test:servers": "node e2e/journey.js --servers",
     "screenshots": "node e2e/journey.js --screenshots"
   },
   "dependencies": {

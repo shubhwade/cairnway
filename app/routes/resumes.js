@@ -1,23 +1,13 @@
 const express = require("express");
-const multer = require("multer");
 const fs = require("fs");
 const { getDB } = require("../database/db");
-const { uploadDir, storeResume, readResume, deleteResumeFile } = require("../lib/files");
+const { resumeUpload, storeResume, readResume, deleteResumeFile } = require("../lib/files");
 const { analyzeResume } = require("../lib/resumeAnalyzer");
 const { asyncHandler, UserError } = require("../lib/errors");
 const { rateLimitMiddleware } = require("../lib/security");
 
 const router = express.Router();
 const uploadLimit = rateLimitMiddleware(20, 60 * 60 * 1000);
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: (req, file, cb) => cb(null, uploadDir()),
-    filename: (req, file, cb) => cb(null, require("crypto").randomBytes(16).toString("hex")),
-  }),
-  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
-  fileFilter: (req, file, cb) =>
-    file.mimetype === "application/pdf" ? cb(null, true) : cb(new UserError("Choose a PDF file")),
-});
 
 const LIST = `id, file_name, file_size, uploaded_at, is_primary, ai_score_overall, ai_score_academic, ai_score_skills,
               ai_score_presentation, ai_feedback_summary, analysis_status`;
@@ -30,7 +20,7 @@ router.get("/", (req, res) => {
 
 // The review is finished before replying: a serverless host may stop work the
 // moment a reply is sent.
-router.post("/upload", uploadLimit, upload.single("file"), asyncHandler(async (req, res) => {
+router.post("/upload", uploadLimit, resumeUpload, asyncHandler(async (req, res) => {
   if (!req.file) return res.status(400).json({ error: "Choose a PDF file" });
   const db = getDB();
   let storageId;

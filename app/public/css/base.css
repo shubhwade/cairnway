@@ -1,23 +1,39 @@
 /* Shared by every page: type, colour, buttons and motion preferences. */
-@font-face{font-family:"Instrument Sans";src:url("../fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
-:root{color-scheme:light;--sun:#ffd23f;--pale:#ffe795;--ink:#1b2430;--soft:#4b5563;--red:#e8482b;--paper:#fff;--line:#1b243024}
+@font-face{font-family:Geist;src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;
+  /* the theme: a strong ground, its dark and its tint, and one colour for the way */
+  --ground:#7d1736;--deep:#430b1d;--tint:#f0bfc4;--mist:#faf0ef;--way:#7fd0f5;--on-ground:#fdf1ef;
+  --bg:#fff;--raise:color-mix(in oklab,var(--tint) 14%,#fff);--raise2:color-mix(in oklab,var(--tint) 34%,#fff);--ink:color-mix(in oklab,var(--deep) 62%,#0c0d10);--soft:color-mix(in oklab,var(--deep) 58%,#aab0b4);--line:color-mix(in oklab,var(--deep) 14%,#fff);--line2:color-mix(in oklab,var(--deep) 36%,#fff);--accent:var(--ground);--sign:var(--way);--bad:#a8321f;--text:Geist,system-ui,sans-serif;
+  /* older names, still used by some pages */--sun:var(--raise2);--pale:var(--raise);--paper:var(--bg);--red:var(--accent)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
-h1,h2,.big{font-weight:700;font-stretch:82%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
-h3{font-size:21px;line-height:1.2}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:12px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+h1,h2,.big{font-weight:600;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--raise2);padding:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:650;text-decoration:none;transition:transform .2s,background .2s}
-/* The extra strip keeps the pointer on a button that has just lifted. */
-.btn:hover{transform:translateY(-3px)}.btn:hover::after{content:"";position:absolute;inset:0 0 -4px}.btn:active{transform:translateY(1px)}
-.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#2e3b4d}
-.btn.paper{background:#fff}
-.btn.small{min-height:44px;padding:0 18px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:99px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.btn.ink,.btn.sun{background:var(--deep);color:var(--bg)}.btn.ink:hover,.btn.sun:hover{background:var(--ground)}
+.btn.paper,.btn.line{background:transparent;border-color:var(--line2);color:var(--ink)}.btn.paper:hover,.btn.line:hover{border-color:var(--ink)}
+.btn.small{min-height:40px;padding:0 15px;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}.btn:hover,.btn:active{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}html{background:var(--bg);scroll-behavior:auto}}
+
+/* plots, on the homepage and in the app */
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dots{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.dots text{font:400 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+.dots .axis{font-weight:500;fill:var(--ink)}
+.dots .grid path{fill:none;stroke:var(--line)}.dots .grid .base{stroke:var(--line2)}.dots .grid .mid{stroke:var(--line2);stroke-dasharray:3 5}
+.dots .cloud circle{fill:var(--ink);fill-opacity:.42;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.dots .front circle{fill:var(--ink);stroke:var(--bg);stroke-width:2}.dots .front .hot circle{fill:var(--accent)}
+.dots .front text{font-weight:500;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.reading{min-height:3.2em;margin-top:12px;font-size:16px;color:var(--soft)}.reading b{color:var(--ink)}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button{min-height:40px;padding:7px 14px;border:1px solid var(--line2);border-radius:5px;background:none;color:inherit;font:500 15px/1.25 var(--text);text-align:left;cursor:pointer;transition:border-color .15s}
+.choices button:hover{border-color:var(--ink)}.choices button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}

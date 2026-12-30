@@ -12,7 +12,7 @@ Reply with JSON only: {"narrative": "two short, honest paragraphs", "actions": [
 
 const COURSE_SQL = `
   SELECT c.*, u.name AS university_name, u.slug AS university_slug, u.undergrad_admission_rate,
-         co.code AS country_code, co.currency
+         co.code AS country_code, co.currency, co.exchange_rate_to_inr
   FROM courses c
   JOIN universities u ON u.id = c.university_id
   JOIN countries co ON co.id = u.country_id
@@ -38,20 +38,15 @@ function plainActions(result) {
   return actions;
 }
 
-async function runPrediction(userId, courseId, { resumeId = null, withAi = true } = {}) {
-  const db = getDB();
-  const profile = db.prepare("SELECT * FROM student_profiles WHERE user_id = ?").get(userId);
-  const course = db.prepare(COURSE_SQL).get(courseId);
-  if (!profile) throw new UserError("Fill in your profile first");
-  if (!course) throw new UserError("That course does not exist", 404);
+const resumeScoreOf = (userId, resumeId = null) =>
+  resumeId
+    ? getDB().prepare("SELECT ai_score_overall FROM resumes WHERE id = ? AND user_id = ?").pluck().get(resumeId, userId)
+    : getDB().prepare("SELECT ai_score_overall FROM resumes WHERE user_id = ? AND is_primary = 1").pluck().get(userId);
 
-  const resumeScore = resumeId
-    ? db.prepare("SELECT ai_score_overall FROM resumes WHERE id = ? AND user_id = ?").pluck().get(resumeId, userId)
-    : db.prepare("SELECT ai_score_overall FROM resumes WHERE user_id = ? AND is_primary = 1").pluck().get(userId);
-
+/** Results reported for a course by students whose GPA is close to this one. */
+async function outcomesFor(courseId, gpa) {
   await store.pullOutcomes(courseId);
-  const gpa = gpaOnFour(profile);
-  const outcomes = db
+  return getDB()
     .prepare(
       `SELECT result FROM crowdsourced_data_points
        WHERE course_id = ? AND lower(result) IN ('admit', 'reject')
@@ -59,7 +54,38 @@ async function runPrediction(userId, courseId, { resumeId = null, withAi = true 
        ORDER BY submitted_at DESC LIMIT 200`,
     )
     .all(courseId, gpa, gpa);
+}
 
+/** What the page needs to work an estimate out again as a student moves the sliders. Saves nothing. */
+async function basisFor(userId, courseIds) {
+  const db = getDB();
+  const profile = db.prepare("SELECT * FROM student_profiles WHERE user_id = ?").get(userId);
+  const resumeScore = resumeScoreOf(userId) ?? null;
+  const courses = [];
+  for (const id of courseIds) {
+    const c = db.prepare(COURSE_SQL).get(id);
+    if (!c) continue;
+    const outcomes = await outcomesFor(id, gpaOnFour(profile || {}));
+    courses.push({
+      id: c.id, name: c.name, university: c.university_name, rate: c.undergrad_admission_rate, costYear: c.coa_total_inr,
+      pay1: c.median_starting_salary_local && c.median_starting_salary_local * c.exchange_rate_to_inr,
+      pay4: c.median_salary_4yr_local && c.median_salary_4yr_local * c.exchange_rate_to_inr,
+      outcomes,
+    });
+  }
+  return { profile, resumeScore, courses };
+}
+
+async function runPrediction(userId, courseId, { resumeId = null, withAi = true } = {}) {
+  const db = getDB();
+  const profile = db.prepare("SELECT * FROM student_profiles WHERE user_id = ?").get(userId);
+  const course = db.prepare(COURSE_SQL).get(courseId);
+  if (!profile) throw new UserError("Fill in your profile first");
+  if (!course) throw new UserError("That course does not exist", 404);
+
+  const resumeScore = resumeScoreOf(userId, resumeId);
+  const gpa = gpaOnFour(profile);
+  const outcomes = await outcomesFor(courseId, gpa);
   const result = estimateAdmission(profile, course, { resumeScore, outcomes });
   const funding = fundingCheck(profile, course.coa_total_inr);
   let narrative = plainNarrative(course, result);
@@ -122,4 +148,4 @@ async function runPrediction(userId, courseId, { resumeId = null, withAi = true 
   };
 }
 
-module.exports = { runPrediction };
+module.exports = { runPrediction, basisFor };

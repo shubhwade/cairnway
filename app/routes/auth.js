@@ -5,6 +5,7 @@ const bcrypt = require("bcryptjs");
 const { getDB } = require("../database/db");
 const email = require("../lib/email");
 const store = require("../lib/store");
+const carry = require("../lib/carry");
 const { makeToken, readToken } = require("../lib/tokens");
 const { validateInput, rateLimitMiddleware } = require("../lib/security");
 const { asyncHandler } = require("../lib/errors");
@@ -14,6 +15,7 @@ const router = express.Router();
 const strictLimit = rateLimitMiddleware(20, 15 * 60 * 1000);
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString("hex"), 10);
 
+const canEmail = () => !carry.active() && email.emailConfigured();
 const publicUser = (u) => ({
   id: u.id, email: u.email, name: u.name, avatar: u.avatar,
   email_verified: u.email_verified, onboarding_done: u.onboarding_done, is_admin: u.is_admin,
@@ -83,7 +85,7 @@ router.post("/register", strictLimit, asyncHandler(async (req, res) => {
   startSession(req, res, user);
 
   let verificationSent = false;
-  if (email.emailConfigured()) {
+  if (canEmail()) {
     verificationSent = await email
       .sendVerification(user.email, makeToken("verify", user.email, 24 * 60))
       .then(() => true, (err) => (console.error("Verification email failed:", err.message), false));
@@ -98,7 +100,10 @@ router.post("/login", strictLimit, asyncHandler(async (req, res) => {
   const user = findByEmail(address.value);
   // Compare against a dummy hash so timing does not reveal which emails exist.
   const matches = await bcrypt.compare(String(req.body.password || ""), user?.password_hash || DUMMY_HASH);
-  if (!user?.password_hash || !matches) return res.status(401).json({ error: "Wrong email or password" });
+  if (!user?.password_hash || !matches) {
+    const error = carry.active() && !user ? "No account with this email in this browser. This demo keeps each account in the browser that made it." : "Wrong email or password";
+    return res.status(401).json({ error });
+  }
   startSession(req, res, user);
   return res.json({ ok: true, user: publicUser(user) });
 }));
@@ -113,7 +118,7 @@ router.get("/me", (req, res) => res.json({ ok: true, user: req.user ? publicUser
 router.post("/magic-link", strictLimit, asyncHandler(async (req, res) => {
   const address = readEmail(req.body.email);
   if (badInput(res, [["Email", address]])) return;
-  if (!email.emailConfigured()) {
+  if (!canEmail()) {
     return res.status(503).json({ error: "Email sign-in is not set up on this site. Use your password instead." });
   }
   await store.pullByEmail(address.value);
@@ -151,7 +156,7 @@ router.post("/onboarding-complete", requireAuth, (req, res) => {
 
 router.post("/resend-verification", strictLimit, requireAuth, asyncHandler(async (req, res) => {
   if (req.user.email_verified) return res.status(400).json({ error: "Your email is already confirmed" });
-  if (!email.emailConfigured()) return res.status(503).json({ error: "Email is not set up on this site" });
+  if (!canEmail()) return res.status(503).json({ error: "Email is not set up on this site" });
   await email.sendVerification(req.user.email, makeToken("verify", req.user.email, 24 * 60));
   return res.json({ ok: true, message: "Check your inbox for the confirmation link." });
 }));
@@ -159,7 +164,7 @@ router.post("/resend-verification", strictLimit, requireAuth, asyncHandler(async
 router.post("/password-reset-request", strictLimit, asyncHandler(async (req, res) => {
   const address = readEmail(req.body.email);
   if (badInput(res, [["Email", address]])) return;
-  if (!email.emailConfigured()) return res.status(503).json({ error: "Email is not set up on this site, so it cannot send reset links." });
+  if (!canEmail()) return res.status(503).json({ error: "Email is not set up on this site, so it cannot send reset links." });
   await store.pullByEmail(address.value);
   const user = findByEmail(address.value);
   if (user) {
@@ -206,6 +211,7 @@ router.post("/delete-account", requireAuth, asyncHandler(async (req, res) => {
   })();
   for (const post of posts) await store.pushPost(post);
   await store.removeUser(id, req.user.email);
+  res.locals.forgetUser = true;
   req.session = null;
   return res.json({ ok: true });
 }));

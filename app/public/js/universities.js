@@ -1,5 +1,7 @@
-import { $, addToShortlist, api, countries, draw, empty, html, lakh, number, on, percent, webLink } from "./core.js";
+import { $, $$, addToShortlist, api, countries, draw, empty, failed, html, lakh, money, number, on, percent, webLink } from "./core.js";
 import { filterList } from "./filters.js";
+import { middle } from "./odds.js";
+import { scatter } from "./plots.js";
 
 const items = new Map();
 const add = (u) => {
@@ -36,3 +38,36 @@ countries().catch(() => []).then((list) => {
   });
 });
 draw($("#pages"), html``);
+
+// ---- Cost against selectivity ----
+let schools;
+function plot() {
+  if (!schools) return;
+  const { state, top } = Object.fromEntries(new FormData($("#map-form")));
+  const some = schools.filter((s) => (!state || s.state === state) && (!top || s.cost <= Number(top)));
+  if (some.length < 2) {
+    $("#map-says").textContent = "";
+    draw($("#dots"), empty("Too few to plot", "Choose another state or a higher cost."));
+    return;
+  }
+  const points = some.map((s) => ({ name: s.name, x: s.cost, y: s.rate, href: `/university-detail?slug=${encodeURIComponent(s.slug)}`, note: `${s.state}. ${money(s.cost, "USD")} a year, admits ${percent(s.rate)} of undergraduates, ${number(s.students)} graduate students.` }));
+  const mid = { x: middle(points.map((p) => p.x)), y: middle(points.map((p) => p.y)) };
+  $("#map-says").textContent = `${number(some.length)} universities. Half cost less than ${money(mid.x, "USD")} a year, and half admit more than ${percent(mid.y)}.`;
+  scatter($("#dots"), { points, middle: mid, label: "Universities by yearly cost and admission rate", x: { name: "Cost for a year, with living", format: (n) => `$${Math.round(n / 1000)}k` }, y: { name: "Undergraduate admission rate", format: percent } });
+}
+on("click", "[data-view]", async (el) => {
+  const open = el.dataset.view === "map";
+  for (const b of $$("[data-view]")) b.setAttribute("aria-selected", b === el);
+  $("#map").hidden = !open;
+  $("#browse").hidden = open;
+  if (!open || schools) return;
+  try {
+    ({ points: schools } = await api("/api/universities/map"));
+    $("[name=state]").insertAdjacentHTML("beforeend", String(html`${[...new Set(schools.map((s) => s.state))].sort().map((s) => html`<option>${s}</option>`)}`));
+    plot();
+  } catch (err) {
+    failed($("#dots"), err);
+  }
+});
+$("#map-form").addEventListener("input", plot);
+$("#map-form").addEventListener("submit", (e) => e.preventDefault());
